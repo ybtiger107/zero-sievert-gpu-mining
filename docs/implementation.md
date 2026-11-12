@@ -32,7 +32,7 @@ The detected physical level and active mining level are deliberately distinct. D
 
 ### Mining and price update
 
-While the historical maximum Rig level is above zero, the worker increments canonical progress once per worker normal step, capped at 162,000. On `enter_hub`, 162,000 steps marks output equal to the active level, resets progress, randomizes BTC price from 100,000 to 400,000, saves it, and applies it immediately. To avoid inventing an unsupported collection transition, the published lower-progress Hub behavior still clears ready output.
+While the historical maximum Rig level is above zero, the worker increments canonical progress once per worker normal step until 162,000. The worker skips the progress write while the stored value is already at the cap. On `enter_hub`, 162,000 steps marks output equal to the active level, resets progress, randomizes BTC price from 100,000 to 400,000, saves it, and applies it immediately. To avoid inventing an unsupported collection transition, the published lower-progress Hub behavior still clears ready output.
 
 ### Collection workaround
 
@@ -104,6 +104,6 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 
 - Frame/step counting assumes a stable update cadence and remains intentionally unchanged at 162,000 steps.
 - Worker lifetime and duplicate behavior across room/player lifecycles require Windows verification.
-- The inventory API's stash coverage is undocumented, so historical maximum remains the active level.
+- The bundled Windows reference describes InventoryItemExists as an inventory search and documents separate stash APIs. Verify actual behavior in issue #4. The historical maximum remains the active mining level.
 - Pending BTC can still be lost on a later Hub entry/load with incomplete progress because reliable chest-collection acknowledgement remains unresolved. This is the main remaining runtime blocker.
 - The NPC-kill chest handoff remains technical debt because the current API documents chest configuration but no direct chest spawn or collection callback.

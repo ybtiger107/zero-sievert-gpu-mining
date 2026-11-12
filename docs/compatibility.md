@@ -78,3 +78,13 @@ Static audit updated for Compatibility Restoration Phase 1 on 2026-10-06 and re-
 Release readiness: not ready. The static corrections are complete and the payload is ready for Windows runtime testing on build `26249078`. Issues #1–#4 must pass first, including a fresh save, a save from the published `v1.0.1` (GM-1, GM-12), and two save slots in one session.
 
 `python3 tools/static_check.py` rejects the original top-level `let` captures, the plain-global variant, `ScriptGet` names without a matching earlier `ScriptExpose`, `NpcCopy` onto an ID already created by `NpcCreate`, and drift in core invariants. It is a string-level check, not proof of Catspeak runtime behavior.
+
+## 2026-11-12 Windows validation
+
+Steam App 1782120 is installed at build `26535665`. The running game reached the main menu and displayed `1.4.13`. Its bundled Modding Documentation still labels itself Game `1.4.6` / Mod API `3`; the return value of `ModApiGetVersion()` was not sampled. Build `26249078` was compared through the previous audit findings. A direct comparison requires that build's `data.win`, Modding Documentation (including `exposed_values.txt`), and relevant vanilla data files.
+
+- Restoration source `4623dfe` and capped-progress correction `bc0f0ae` were inspected and packaged. The installed Workshop payload matches all 52 files from the baseline tag byte-for-byte.
+- Current reference data includes the copied NPC, loot chest IDs, Barman trader, and recipe ingredients. All 45 literal sprite paths resolve. FileData, callback scope, and inventory contracts were checked against the shipped documentation.
+- The static checker and modeled worker boundary cases passed. Standalone gameplay and process I/O are pending an isolated test profile. See the [Windows FileData investigation](windows-filedata-2026-11-12.md) for source evidence and the controlled test plan. Issues [#1](https://github.com/ybtiger107/zero-sievert-gpu-mining/issues/1), [#2](https://github.com/ybtiger107/zero-sievert-gpu-mining/issues/2), [#3](https://github.com/ybtiger107/zero-sievert-gpu-mining/issues/3), and [#4](https://github.com/ybtiger107/zero-sievert-gpu-mining/issues/4) remain INCONCLUSIVE.
+
+Readiness: READY FOR RUNTIME TESTING.
