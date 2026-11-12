@@ -38,7 +38,25 @@ The active run confirms write amplification and the controlled cap run verifies 
 
 The maintainer approved a checkpoint every 600 eligible steps and up to 600 unsettled steps of crash loss if the previous checkpoint remains readable. Normal save, shutdown, room/Hub, and slot transitions must flush the correct outgoing save. FileData provides no documented durable-write result or transaction, so an interrupted flush or corrupted file can exceed the approved bound. Settled rewards are outside that loss budget.
 
-A temporary probe wrote distinct slot tokens and persisted the outgoing token at worker step 60. After Save Progress and Exit, no worker cleanup/destroy or additive player cleanup marker reached that slot. A window close from the second slot persisted its player cleanup marker. Slot tokens did not cross during the menu-driven switch. These results rule out relying on the tested hooks alone. Verify a supported pre-save boundary that can flush the active slot before implementing. Room/raid and forced-exit checkpoint tests remain pending.
+A follow-up probe on the same Windows build displayed the saved owner and current FileData token before a lifecycle callback attempted its guarded marker write. The worker control confirmed that the popup and FileData read/write path worked. The runner log omitted even the control's debug output. The callback popup still depended on FileDataRead returning, so a missing popup alone leaves early callback failure or suppressed UI possible.
+
+| Path | Observed order and FileData result |
+| --- | --- |
+| Slot 2, Hub to Save Progress and Exit | Worker control read back token `19168117`. The game returned to the menu without a worker cleanup, worker destroy, or player cleanup popup. Slot 2 held the control and token only. |
+| Same process, load slot 3 | Worker control read back a distinct token, `6717003`. Slot 2 retained its original probe values. |
+| Slot 3, Hub to Alt+F4 | Additive player cleanup displayed matching owner and active token `6717003`. The marker appeared in the slot 3 file immediately after close. Slot 2 was unchanged at this point. |
+| Relaunch through Steam, before choosing a slot | Both save file timestamps advanced. Slot 3 still contained its token and worker control, but the cleanup marker was gone. Steam logged an upload on exit and reported nothing to download on relaunch. The cause of the rollback is unverified. |
+
+The bundled API 3 game-event list contains no documented pre-save, pre-slot-switch, or shutdown hook. `enter_hub` and `enter_raid` observe arrival; `player_spawn` observes instance creation. `raid_extracted` covers successful extraction before the results screen, and `mod_unload` covers mod-data refresh. None establishes the required order on the ordinary Hub save path. The window-close cleanup can address the outgoing slot during its invocation, but its write did not survive restart. Room transitions and forced process termination were outside this probe.
+
+| Approach | Fit with the current policy |
+| --- | --- |
+| Retain the current per-step progress write below the cap | Preserves current behavior and avoids a new in-memory loss window. The measured write cost remains. |
+| Periodic checkpoints plus a supported pre-save hook | Requires a hook that can access the outgoing slot and commit through the authoritative save on every normal transition. The restart result also requires a durability check before promising a crash-loss bound. |
+| Mutate a slot-scoped FileData struct in memory and let the engine serialize it | The API accepts structs, but does not document whether a mutation is visible to the normal save or survives reload. A diagnostic could test this without changing the production schema. Canonical scalar compatibility and ownership across transitions would still need proof. |
+| Periodic checkpoints plus the existing lifecycle callbacks | May reduce writes, but can lose the unsaved tail on ordinary save and window close. This requires a different loss policy. |
+
+No 600-step checkpoint was implemented. The local evidence directory is `C:\projects\_backups\zero-sievert-2026-11-12\save-boundary-v3`.
 
 The documented `container_opened(chest_instance, chest_id, first_open)` identifies an open, while `item_acquired(item_id, quantity)` supplies no source chest. `npc_died` provides NPC and killer details but supplies no collection receipt. The known incomplete-Hub pending clear can erase an outstanding reward. Leave acknowledgement changes pending evidence that ties item removal to the specific reward chest across reload. `InventoryItemExists` is documented as inventory-only. `StashItemExists` and `InventoryAndStashItemCount` cover unlocked stash pages separately. The historical maximum remains the active mining level after loss or sale.
 
