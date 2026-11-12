@@ -81,10 +81,9 @@ Release readiness: not ready. The static corrections are complete and the payloa
 
 ## 2026-11-12 Windows validation
 
-Steam App 1782120 is installed at build `26535665`. The running game reached the main menu and displayed `1.4.13`. Its bundled Modding Documentation still labels itself Game `1.4.6` / Mod API `3`; the return value of `ModApiGetVersion()` was not sampled. Build `26249078` was compared through the previous audit findings. A direct comparison requires that build's `data.win`, Modding Documentation (including `exposed_values.txt`), and relevant vanilla data files.
+Build `26535665` ran on Windows. The runtime probe returned game `1.4.13` and Mod API `3`. Bundled docs still label themselves Game 1.4.6 / Mod API 3. Build 26249078 was compared through the prior audit findings; its binaries and reference data were unavailable.
 
-- Restoration source `4623dfe` and capped-progress correction `bc0f0ae` were inspected and packaged. The installed Workshop payload matches all 52 files from the baseline tag byte-for-byte.
-- Current reference data includes the copied NPC, loot chest IDs, Barman trader, and recipe ingredients. All 45 literal sprite paths resolve. FileData, callback scope, and inventory contracts were checked against the shipped documentation.
-- The static checker and modeled worker boundary cases passed. Standalone gameplay and process I/O are pending an isolated test profile. See the [Windows FileData investigation](windows-filedata-2026-11-12.md) for source evidence and the controlled test plan. Issues [#1](https://github.com/ybtiger107/zero-sievert-gpu-mining/issues/1), [#2](https://github.com/ybtiger107/zero-sievert-gpu-mining/issues/2), [#3](https://github.com/ybtiger107/zero-sievert-gpu-mining/issues/3), and [#4](https://github.com/ybtiger107/zero-sievert-gpu-mining/issues/4) remain INCONCLUSIVE.
+- Exact `bc0f0ae` migrated a real legacy save and advanced progress. Active mining produced 753.6 MB of logical process writes over 5.019 seconds. The cap guard passed a same-scene A/B and settlement. An exact save/reload without collection cleared pending BTC. See [Windows FileData investigation](windows-filedata-2026-11-12.md).
+- Normal Save Progress and Exit left none of the tested lifecycle flush markers, despite a successful worker step control. The approved 600-step direction needs a verified pre-save boundary. Issues #1–#4 remain open. The static checker and 15 modeled worker boundary cases passed.
 
-Readiness: READY FOR RUNTIME TESTING.
+Readiness: RUNTIME TESTED WITH BLOCKERS.

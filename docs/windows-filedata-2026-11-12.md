@@ -2,7 +2,7 @@
 
 ## Evidence
 
-Build `26535665` displayed game version `1.4.13`. Its bundled API 3 reference describes FileData values, missing-key defaults, and mod-name isolation. It gives no guarantee about immediate disk writes, buffering, flushing, transaction boundaries, or save-slot switches. Source inspection establishes the calls below. No gameplay I/O sample was captured.
+Build `26535665` displayed game version `1.4.13`. Its bundled API 3 reference describes FileData values, missing-key defaults, and mod-name isolation. It gives no guarantee about immediate disk writes, buffering, flushing, transaction boundaries, or save-slot switches. Source inspection establishes the calls below. Windows runtime measurements follow.
 
 | Payload and path | Reads | Writes |
 | --- | --- | --- |
@@ -15,17 +15,30 @@ Build `26535665` displayed game version `1.4.13`. Its bundled API 3 reference de
 | Restored `enter_hub` | Initialize, reapply price, sync Rig, read progress and seen | Three settlement writes (pending, progress reset, price), or one pending clear on an incomplete visit, plus any normalization and Rig changes |
 | Restored `btc_obj` | Pending and level each step for sprites | No FileData writes; handoff flags and counter live on the instance |
 
-The Windows Workshop payload matched all 52 tracked files at `workshop-baseline-2026-10-06`. Restoration removed persistent handoff counters and spawn flags. It retained a hot progress write for active mining. The reported approximately 1.5 MB per frame would imply approximately 90 MB/s at 60 frames/s if each frame wrote that much. The report came from the task brief; the Workshop page was unavailable and the public search found no contributor patch to inspect. The engine's actual write rate, physical storage writes and frame-time impact remain unmeasured.
+The Windows Workshop payload matched all 52 tracked files at `workshop-baseline-2026-10-06`. Restoration removed persistent handoff counters and spawn flags. It retained a hot progress write for active mining. The reported approximately 1.5 MB per frame would imply approximately 90 MB/s at 60 frames/s if each frame wrote that much. The report came from the task brief; the Workshop page was unavailable and the public search found no contributor patch to inspect. The active and capped runs below establish logical process writes.
 
 ## Correction
 
-`bc0f0ae` skips the worker progress write when the clamped next value equals the stored value. For one active worker at exactly 162,000, source-level progress calls go from one per step to zero until settlement. Below the cap there is still one call per progress-changing step. The fix uses the existing per-step FileData state and adds no checkpoint window. Migration, settlement, pricing, the historical maximum, and NPC-to-chest handoff use the same paths. The Hub normalization and pending-clear writes remain candidates for a separate change. The existing checker and 15 modeled progress boundary cases passed; runtime save integrity for the correction is pending.
+`bc0f0ae` skips the worker progress write when the clamped next value equals the stored value. For one active worker at exactly 162,000, source-level progress calls go from one per step to zero until settlement. Below the cap there is still one call per progress-changing step. The fix uses the existing per-step FileData state and adds no checkpoint window. Migration, settlement, pricing, the historical maximum, and NPC-to-chest handoff use the same paths. The Hub normalization and pending-clear writes remain candidates for a separate change. The existing checker and 15 modeled progress boundary cases passed; the correction also passed the measured settlement and legacy migration cases below.
 
-## Checkpoint design and remaining evidence
+## Windows measurements
 
-Before buffering, verify FileData's actual persistence behavior and which hooks run before each save, room exit, slot load, mod reload, and graceful quit. `player_spawn` follows player creation and `enter_hub` can follow either a slot load or a transition. `mod_unload` covers menu-driven refresh only. API 3 timers survive rooms but reset on full mod reload, and their pause rules may differ from the worker. The bundled docs expose no stable save-slot identity or guaranteed pre-save and shutdown hook. A room-local counter alone cannot preserve progress through room changes. A shared counter without slot identity risks carrying progress into a different save.
+GetProcessIoCounters sampled total logical game-process writes. The slot JSON and file modification time were checked at both ends.
 
-If those lifecycle checks support a design, keep the worker-step counter and flush immediately for durable gameplay transitions and settlement. Choose an accepted checkpoint interval with the maintainer first. A checkpoint every N eligible steps can leave up to N-1 uncheckpointed steps at an abrupt exit between successfully persisted checkpoints. Engine buffering, interruption during the flush, or skipped lifecycle hooks could extend recovery loss. Measure these cases in isolated saves before promising a bound.
+| Runtime | Seconds | Write operations | Logical bytes | Slot evidence |
+| --- | ---: | ---: | ---: | --- |
+| Exact bc0f0ae, migrated legacy Rig 10, outdoor Hub at about 16–17 FPS | 5.019 | 133,129 | 753,623,543 | 102,407 → 102,489; 1,308,644-byte file mtime advanced |
+| Same slot and build paused | 5.017 | 22 | 3,446 | Progress and mtime unchanged |
+| 4623dfe with temporary 161,999-step/Rig 1 seed, Hub at cap | 5.006 | 61,754 | 322,319,651 | 162,000 at both ends; 153,090-byte file mtime advanced |
+| bc0f0ae with the same seed, Hub at cap | 5.003 | 630 | 9,611 | Same progress and size; mtime unchanged |
+
+The active run confirms write amplification and the controlled cap run verifies the guard. Exact physical writes, individual serialized sizes, and the reported 1.5 MB/frame remain unverified. Legacy level 10 and price 199,895 migrated. Loading the seeded cap with exact bc0f0ae settled one pending BTC for Rig 1 and rerolled the price from 100,000 to 234,491. Save and reload without collection cleared pending BTC while retaining the price. Chest contents and collection were not observed.
+
+## Checkpoint prerequisite
+
+The maintainer approved a checkpoint every 600 eligible steps and up to 600 unsettled steps of crash loss if the previous checkpoint remains readable. Normal save, shutdown, room/Hub, and slot transitions must flush the correct outgoing save. FileData provides no documented durable-write result or transaction, so an interrupted flush or corrupted file can exceed the approved bound. Settled rewards are outside that loss budget.
+
+A temporary probe wrote distinct slot tokens and persisted the outgoing token at worker step 60. After Save Progress and Exit, no worker cleanup/destroy or additive player cleanup marker reached that slot. A window close from the second slot persisted its player cleanup marker. Slot tokens did not cross during the menu-driven switch. These results rule out relying on the tested hooks alone. Verify a supported pre-save boundary that can flush the active slot before implementing. Room/raid and forced-exit checkpoint tests remain pending.
 
 The documented `container_opened(chest_instance, chest_id, first_open)` identifies an open, while `item_acquired(item_id, quantity)` supplies no source chest. `npc_died` provides NPC and killer details but supplies no collection receipt. The known incomplete-Hub pending clear can erase an outstanding reward. Leave acknowledgement changes pending evidence that ties item removal to the specific reward chest across reload. `InventoryItemExists` is documented as inventory-only. `StashItemExists` and `InventoryAndStashItemCount` cover unlocked stash pages separately. The historical maximum remains the active mining level after loss or sale.
 
