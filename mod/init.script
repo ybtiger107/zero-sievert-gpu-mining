@@ -169,8 +169,10 @@ ObjectSetScript("gpu_mining_3485717804_worker", "step_normal_event", func(_inst)
     let active_mining_level = sync_rig_state();
     if (active_mining_level > 0) {
         let progress_steps = FileDataRead("gpu_mining_3485717804_progress_steps");
-        progress_steps = Clamp(progress_steps + 1, 0, 162000);
-        FileDataWrite("gpu_mining_3485717804_progress_steps", progress_steps);
+        let next_progress_steps = Clamp(progress_steps + 1, 0, 162000);
+        if (next_progress_steps != progress_steps) {
+            FileDataWrite("gpu_mining_3485717804_progress_steps", next_progress_steps);
+        }
     }
 });
 
