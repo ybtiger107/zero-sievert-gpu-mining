@@ -53,8 +53,10 @@ The bundled API 3 game-event list contains no documented pre-save, pre-slot-swit
 | --- | --- |
 | Retain the current per-step progress write below the cap | Preserves current behavior and avoids a new in-memory loss window. The measured write cost remains. |
 | Periodic checkpoints plus a supported pre-save hook | Requires a hook that can access the outgoing slot and commit through the authoritative save on every normal transition. The restart result also requires a durability check before promising a crash-loss bound. |
-| Mutate a slot-scoped FileData struct in memory and let the engine serialize it | The API accepts structs, but does not document whether a mutation is visible to the normal save or survives reload. A diagnostic could test this without changing the production schema. Canonical scalar compatibility and ownership across transitions would still need proof. |
+| Mutate a slot-scoped FileData struct in memory and let the engine serialize it | Verified for Hub Save Progress and Exit and a subsequent Steam relaunch. Direct window close, room changes, memory ownership after a slot switch, and canonical scalar compatibility still need proof. The API documents struct values but gives no guarantee about this persistence behavior. |
 | Periodic checkpoints plus the existing lifecycle callbacks | May reduce writes, but can lose the unsaved tail on ordinary save and window close. This requires a different loss policy. |
+
+The struct probe made one FileDataWrite in slot 2 with `struct_trial.step=1`, then used StructSet on the value returned by FileDataRead to set the field to 2. Another FileDataRead saw 2 while the slot file still held 1. Save Progress and Exit wrote 2 to slot 2, and the value survived a normal menu quit and Steam relaunch before loading any slot. Slot 3's probe fields did not change. The probe did not measure write volume, prove reference ownership across transitions, or change the production schema.
 
 No 600-step checkpoint was implemented. The local evidence directory is `C:\projects\_backups\zero-sievert-2026-11-12\save-boundary-v3`.
 
