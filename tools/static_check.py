@@ -134,6 +134,20 @@ if GPU_MINING:
         errors.append("mining is not an additive obj_player step callback")
     if "gpu_mining_3485717804_worker" in init or '"player_spawn"' in init:
         errors.append("spatial mining worker or player_spawn spawn reintroduced")
+    # Mutable progress: the step callback mutates the progress struct and may
+    # only write it as the Hub checkpoint (every 600 eligible steps or cap).
+    step = re.search(r'ObjectAddScript\(\s*"obj_player",\s*"step_normal_event",\s*func', init)
+    if step:
+        body = init[step.end():init.find("\n});", step.end())]
+        writes = re.findall(r'FileDataWrite\(\s*"([^"]+)"', body)
+        if writes != ["gpu_mining_3485717804_progress"]:
+            errors.append(f"step callback writes {writes}, expected only the progress checkpoint")
+        for needle in ("progress.unsaved >= 600", "GameIsInRaid() == false",
+                       'StructSet(progress, "steps", next_progress_steps)'):
+            if needle not in body:
+                errors.append(f"step checkpoint policy missing: {needle}")
+    if "{ version : 1, steps : numeric_steps, mirror : numeric_steps, unsaved : 0 }" not in init:
+        errors.append("progress struct migration from the numeric key missing")
 
 for e in errors:
     print("FAIL:", e)
