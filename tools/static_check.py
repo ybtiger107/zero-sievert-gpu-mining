@@ -146,6 +146,15 @@ if GPU_MINING:
                        'StructSet(progress, "steps", next_progress_steps)'):
             if needle not in body:
                 errors.append(f"step checkpoint policy missing: {needle}")
+    # Pending BTC is an entitlement: never cleared on Hub entry, only reduced
+    # by acknowledged collection through the reward ledger events.
+    if re.search(r'FileDataWrite\(\s*"gpu_mining_3485717804_pending_btc",\s*0\s*\)', init):
+        errors.append("pending BTC is cleared unconditionally")
+    for event in ("loot_generated", "container_opened", "dialogue_started", "item_acquired", "item_dropped"):
+        if f'EventAssignFunction("{event}"' not in init:
+            errors.append(f"reward ledger event {event} missing")
+    if "Clamp(Max(outstanding_btc, active_mining_level), 0, 100)" not in init:
+        errors.append("settlement does not refill the outstanding reward to the active level")
     if "{ version : 1, steps : numeric_steps, mirror : numeric_steps, unsaved : 0 }" not in init:
         errors.append("progress struct migration from the numeric key missing")
 

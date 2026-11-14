@@ -99,7 +99,7 @@ ScriptExpose("GpuMining3485717804InitializeState", func() {
         if (pending_btc == undefined) {
             pending_btc = 0;
         }
-        pending_btc = Clamp(Round(pending_btc), 0, 10);
+        pending_btc = Clamp(Round(pending_btc), 0, 100);
         if (pending_btc != saved_pending_btc) {
             FileDataWrite("gpu_mining_3485717804_pending_btc", pending_btc);
         }
@@ -248,8 +248,9 @@ ObjectAddScript("obj_player", "step_normal_event", func(_inst) {
     }
 });
 
--- Preserve the published Hub settlement and pending-clearing behavior until a
--- reliable chest collection acknowledgement can be verified at runtime.
+-- Hub settlement. pending_btc is the outstanding reward entitlement: the BTC
+-- the reward chest should hold. It is no longer cleared on Hub entry; it is
+-- reduced only by acknowledged collection (see the reward ledger below).
 EventAssignFunction("enter_hub", func() {
     let initialize_state = ScriptGet("GpuMining3485717804InitializeState");
     let sync_rig_state = ScriptGet("GpuMining3485717804SyncRigState");
@@ -263,10 +264,17 @@ EventAssignFunction("enter_hub", func() {
     let progress_steps = progress.steps;
 
     if (progress_steps >= 162000) {
-        FileDataWrite("gpu_mining_3485717804_pending_btc", active_mining_level);
+        -- Reset the cycle in memory before the first write, so the pending
+        -- write commits the reset and the reward together and a completed
+        -- cycle cannot be settled twice. A completed cycle refills the
+        -- reward chest to the active level: uncollected BTC is kept, and
+        -- rewards do not stack beyond one cycle's quantity.
         StructSet(progress, "steps", 0);
         StructSet(progress, "mirror", 0);
         StructSet(progress, "unsaved", 0);
+        let outstanding_btc = FileDataRead("gpu_mining_3485717804_pending_btc");
+        FileDataWrite("gpu_mining_3485717804_pending_btc",
+            Clamp(Max(outstanding_btc, active_mining_level), 0, 100));
         FileDataWrite("gpu_mining_3485717804_progress_steps", 0);
         FileDataWrite("gpu_mining_3485717804_progress", progress);
 
@@ -275,9 +283,6 @@ EventAssignFunction("enter_hub", func() {
         ItemSetPriceValue("btc", new_btc_price);
     }
     if (progress_steps < 162000) {
-        if (FileDataRead("gpu_mining_3485717804_pending_btc") != 0) {
-            FileDataWrite("gpu_mining_3485717804_pending_btc", 0);
-        }
         -- Hub-entry checkpoint and numeric compatibility mirror for older mod
         -- versions. Skipped when nothing changed since the last one.
         if (progress_steps != progress.mirror or progress.unsaved != 0) {
@@ -351,4 +356,75 @@ ObjectSetScript("btc_obj", "step_normal_event", func(_inst) {
         }
     }
     _inst.kill_delay += 1;
+});
+
+-- Reward ledger. The reward chest is the bitcoin_chest dropped by the killed
+-- NPC. It does not survive Hub re-entry or save reload (Windows v8), so its
+-- uncollected BTC must stay in pending_btc and be placed again next visit.
+-- Collection is acknowledged from documented events only:
+-- loot_generated identifies this visit's reward chest instance;
+-- container_opened marks whether the most recently opened container is that
+-- chest; dialogue_started (trades, quests) clears the mark; item_acquired of
+-- btc while the mark is set takes BTC out of the entitlement, and
+-- item_dropped of btc into that chest instance puts it back.
+-- The state lives on the Hub player instance, which is recreated per room.
+ObjectAddScript("obj_player", "create_event", func(_inst) {
+    _inst.gpu_mining_3485717804_reward_chest = undefined;
+    _inst.gpu_mining_3485717804_reward_open = false;
+});
+
+EventAssignFunction("loot_generated", func(chest_instance, chest_id, loot_array) {
+    if (chest_id == "bitcoin_chest" and GameIsInRaid() == false) {
+        let player = GetInstanceOfObject("obj_player");
+        if (player != -1) {
+            player.gpu_mining_3485717804_reward_chest = chest_instance;
+            player.gpu_mining_3485717804_reward_open = false;
+        }
+    }
+});
+
+EventAssignFunction("container_opened", func(chest_instance, chest_id, first_open) {
+    let player = GetInstanceOfObject("obj_player");
+    if (player != -1) {
+        let reward_open = false;
+        if (chest_id == "bitcoin_chest" and GameIsInRaid() == false) {
+            if (player.gpu_mining_3485717804_reward_chest == chest_instance) {
+                reward_open = true;
+            }
+        }
+        player.gpu_mining_3485717804_reward_open = reward_open;
+    }
+});
+
+EventAssignFunction("dialogue_started", func(npc_instance, speaker_id) {
+    let player = GetInstanceOfObject("obj_player");
+    if (player != -1) {
+        player.gpu_mining_3485717804_reward_open = false;
+    }
+});
+
+EventAssignFunction("item_acquired", func(item_id, quantity) {
+    if (item_id != "btc" or GameIsInRaid()) {
+        return;
+    }
+    let player = GetInstanceOfObject("obj_player");
+    if (player != -1) {
+        if (player.gpu_mining_3485717804_reward_open) {
+            let pending_btc = FileDataRead("gpu_mining_3485717804_pending_btc");
+            FileDataWrite("gpu_mining_3485717804_pending_btc", Clamp(pending_btc - quantity, 0, 100));
+        }
+    }
+});
+
+EventAssignFunction("item_dropped", func(item_id, quantity, chest_instance) {
+    if (item_id != "btc" or GameIsInRaid()) {
+        return;
+    }
+    let player = GetInstanceOfObject("obj_player");
+    if (player != -1) {
+        if (player.gpu_mining_3485717804_reward_chest == chest_instance) {
+            let pending_btc = FileDataRead("gpu_mining_3485717804_pending_btc");
+            FileDataWrite("gpu_mining_3485717804_pending_btc", Clamp(pending_btc + quantity, 0, 100));
+        }
+    }
 });
