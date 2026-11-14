@@ -99,11 +99,11 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 
 - The lookup reads the undocumented `npc_name` instance variable and kills via undocumented `hp`; the October 2026 AI rewrite could change either.
 - `bitcoin_npc` is created by `NpcCopy` from `trader_faction1` without `NpcCreate`, which is the Mod API 3 contract (the destination ID must be new).
-- FileData is isolated by mod name in Mod API 3. Visibility of legacy keys from older builds and save-slot scope are runtime uncertainties.
+- FileData is isolated by mod name. Fresh reads after supported slot switches retrieved their own save data in the Windows probe. Cached references across slots remain unverified.
 - Helper names exposed with `ScriptExpose` are visible to every mod; they are namespaced with the Workshop ID.
 
 - Frame/step counting assumes a stable update cadence and remains intentionally unchanged at 162,000 steps.
-- Worker lifetime and duplicate behavior across room/player lifecycles require Windows verification.
+- The current worker spawn path stepped in Hub and during Forest setup, then stopped before playable Forest in the Windows probe. A manually spawned worker at the player stepped during the bounded sample. Destruction, deactivation and duplicate behavior across transitions remain open. See the [Windows FileData investigation](windows-filedata-2026-11-12.md#forest-v5-worker-and-raid-exits).
 - The bundled Windows reference describes InventoryItemExists as an inventory search and documents separate stash APIs. Verify actual behavior in issue #4. The historical maximum remains the active mining level.
 - Pending BTC can still be lost on a later Hub entry/load with incomplete progress because reliable chest-collection acknowledgement remains unresolved. This is the main remaining runtime blocker.
 - The NPC-kill chest handoff remains technical debt because the current API documents chest configuration but no direct chest spawn or collection callback.
