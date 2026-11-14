@@ -13,7 +13,7 @@ Static audit updated for Compatibility Restoration Phase 1 on 2026-10-06 and re-
 
 - Referenced vanilla containers, bosses, trader, NPC template, ingredients, and core objects are present in captured current game data.
 - All referenced PNG assets exist in the published payload.
-- Current documentation supports the Phase 1 APIs used for custom objects, object scripts, `player_spawn`, inventory checks, file data, and NPC/chest configuration.
+- Current documentation supports the Phase 1 APIs used for custom objects, object scripts, additive object scripts, inventory checks, file data, and NPC/chest configuration.
 
 ## Verified Incompatible
 
@@ -23,10 +23,10 @@ Static audit updated for Compatibility Restoration Phase 1 on 2026-10-06 and re-
 ## Suspicious / Needs Investigation
 
 - A user reported “Crash with new version” on 2026-09-16; no stack trace or author response was visible.
-- `player_spawn` callback composition and worker lifetime/duplication need runtime validation. The direct `obj_player.step_normal_event` assignment is removed.
+- Mining runs as an additive `obj_player` step callback; the spatially deactivated `player_spawn` worker is removed (Windows v6/v7).
 - Ready-output clearing and the NPC-kill chest handoff still need runtime validation because collection acknowledgement is not documented.
 - Users reported rigs becoming unpickable when dropped and mining not completing after the stated time.
-- Published custom content IDs remain global for save/content compatibility; canonical persistence and the new worker are namespaced.
+- Published custom content IDs remain global for save/content compatibility; canonical persistence is namespaced.
 
 ## Windows Runtime Test Required
 
@@ -44,9 +44,9 @@ Static audit updated for Compatibility Restoration Phase 1 on 2026-10-06 and re-
 ## Cross-Mod Compatibility Risks
 
 - The direct player-step replacement risk is removed.
-- `player_spawn` is still a shared hook and its multi-mod registration semantics are undocumented.
+- The additive `obj_player` step callback coexists with vanilla and other mods' callbacks by contract; a failing callback from another mod does not stop it.
 - Non-namespaced published item, object, NPC, chest, and sprite identifiers; legacy FileData keys may remain in existing saves but are no longer written.
-- New canonical FileData keys and worker ID are namespaced; published content IDs are intentionally unchanged in Phase 1.
+- New canonical FileData keys are namespaced; published content IDs are intentionally unchanged in Phase 1.
 - Shared loot tables and Bar trader stock.
 - Fixed bunker coordinates and copied NPC template.
 
@@ -67,7 +67,7 @@ Static audit updated for Compatibility Restoration Phase 1 on 2026-10-06 and re-
 | GM-3 | P2 | `btc_obj` create/step | `btc_inst` was unset when the first NPC lookup failed (an unset instance read), and the lookup was never retried, which stalled reward delivery (known issue 10). | Published | Fixed: explicit init and per-step retry |
 | GM-4 | P3 | rig-state sync helper | Restoration dropped the published reset of the superseded tier's sprite, so a stale BTC-ready sprite could persist for that tier. | Restoration | Fixed |
 | GM-5 | P1 | `enter_hub` pending clearing | Pending BTC is cleared by the next Hub entry with incomplete progress, including save load. Uncollected BTC can therefore be lost. This is the published anti-duplication behavior. | Published | Open: needs a collection acknowledgement (issue #2) |
-| GM-6 | P2 | worker / `player_spawn` | Worker duplication and lifetime are unverified; a duplicate would multiply mining speed. | Restoration | Open: issue #1 |
+| GM-6 | P2 | worker / `player_spawn` | Worker duplication and lifetime are unverified; a duplicate would multiply mining speed. | Restoration | Fixed in `e9d1566`: worker removed; additive player callback measured 120/120 in Hub and playable Forest |
 | GM-7 | P2 | NPC lookup / kill | Depends on the undocumented `npc_name` and `hp` instance variables. The October AI rewrite is the main risk. | Published | Open: issues #2 and #3 |
 | GM-8 | P2 | `InventoryItemExists` | Stash coverage is undocumented, so mining uses the historical maximum and continues after the Rig is lost. | Intentional compromise | Open: issue #4 |
 | GM-9 | — | `bitcoin_npc` | `NpcCopy` without `NpcCreate` is the correct Mod API 3 usage: `NpcCopy` creates the destination ID, which must be new. | Published | No change needed |
@@ -87,3 +87,10 @@ Build `26535665` ran on Windows. The runtime probe returned game `1.4.13` and Mo
 - Normal Save Progress and Exit left none of the tested lifecycle flush markers, despite a successful worker step control. The approved 600-step direction needs a verified pre-save boundary. Issues #1–#4 remain open. The static checker and 15 modeled worker boundary cases passed.
 
 Readiness: RUNTIME TESTED WITH BLOCKERS.
+
+## 2026-11-14 mutable progress (`8f33148`)
+
+- Progress authority moved to the `gpu_mining_3485717804_progress` Struct; ordinary steps mutate memory only. Hub checkpoint every 600 eligible steps or at the cap; no raid writes. The numeric key keeps its Real type as a mirror written at Hub entry and settlement.
+- Windows active Hub, slot 3, level 10: 36,975,850 logical bytes and 14,071 write operations in 40.018 s, versus 753,623,543 bytes in 5.019 s for the per-step baseline. Details and lifecycle results are in the [Windows FileData investigation](windows-filedata-2026-11-12.md#gpu-v7-additive-callback-and-mutable-progress).
+- Downgrading to an older version resumes from the numeric mirror (last Hub entry or settlement).
+- Still open: pending BTC clearing (GM-5, issue #2), stash coverage (issue #4), NPC variable dependencies (GM-7), and the original September crash report. Extraction and death with this exact build, plus legacy (pre-canonical) saves under this build, were not run again.

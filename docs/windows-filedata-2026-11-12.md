@@ -114,3 +114,26 @@ For the assisted extraction run, the near-player worker was allowed through 12 s
 Keep the canonical numeric key and existing legacy path in production. The separate mutable structure is viable for the tested normal Hub save and the two raid-to-Hub flows. A raid `FileDataWrite` alone cannot meet the observed requirement for on-disk checkpoints in playable Forest. Saving at native boundaries alone would leave potentially more than 600 unsettled steps at risk in a long raid once the worker is fixed. A separate journal would need a game-supported storage API, explicit slot identity and safe replay semantics. The shipped documentation reviewed here gives no supported route for that design. First isolate worker spawn timing versus position using the same template and independently marked controls, including after moving away from the spawn. Then seek a supported in-raid persistence mechanism that preserves native rollback, and compare abandonment with changed numeric progress before deciding its policy. Raid subrooms, exact extraction callback ordering, crash or interrupted writes during a raid, and reward regressions still need verification. No production checkpoint candidate or active-mining after measurement was produced.
 
 Reproducible scripts, on-screen readouts transcribed in `observations.md`, and filtered save snapshots are in `C:\projects\_backups\zero-sievert-2026-11-12\raid-lifecycle-v5`.
+
+## GPU v7: additive callback and mutable progress
+
+Windows 1.4.13, Mod API 3, build 26535665. Candidates were installed as local `GPU Mining System` (FileData is isolated by mod name) with the Workshop copy held aside. A test-only reporter added after the production callback sampled 120 player steps on F6. Evidence: `C:\projects\_backups\zero-sievert-2026-11-12\raid-worker-v6` and `gpu-v7`.
+
+Four-worker comparison (v6): `player_spawn` ran with the player at `(0, 0)`, so both early workers were at `(0, 0)`. They stepped 57 times during Forest setup and then stopped. A late worker at `(0, 0)` stayed at 0. A late worker at the player (3072,1328) counted 120/120. It counted 0 at 4433.92,1297.14 (about 1360 px away) and 120 again after the player returned. This shows spatial deactivation. It rules out creation timing, room destruction or lookup error as the cause.
+
+| Check | Result |
+| --- | --- |
+| `e9d1566` additive callback | Hub 103087→103207 and playable Forest (3264,3632) 103759→103879: delta 120 each |
+| Migration, slot 3 numeric 103292 | Structure created with steps = mirror = 103292; 103580→103700, unsaved 408 |
+| Active Hub logical writes | 40.018 s: 14,071 operations, 36,975,850 bytes (0.92 MB/s); disk steps 103892→106292, only at 600-step multiples; numeric key unchanged |
+| Per-step baseline (`bc0f0ae`, same slot) | 5.019 s: 133,129 operations, 753,623,543 bytes (150 MB/s) at 16–17 FPS |
+| Forced kill in Hub | Disk steps 107492 = 103292 + 7×600, unsaved 0; reload resumed at 107492 with mirror synced |
+| Playable Forest | 108926→109046 delta 120, unsaved 954, no raid write |
+| Lose Progress and Exit | Reload resumed at the native departure value 108179 |
+| Slot 2 (numeric 685) | Separate migration, delta 120; Save Progress and Exit stored live steps 1808 |
+| Cap and settlement, slot 2 | Test-only seed 161940: Hub reached 162000 (delta 0, cap checkpoint). Reload: pending 1, price 234491→143030, numeric = mirror = 0, one Hub checkpoint at 600 |
+| Slot 3 after slot 2 | 108708→108828, mirror 108582, price 199895 unchanged |
+
+About 9.2 MB of logical writes per Hub checkpoint matches about 9.4 MB per step in the baseline. Only the call frequency changed (1 per 600 eligible steps instead of 1 per step). The measured step rate (about 60 per second) is higher than the baseline's 16–17 FPS. This is consistent with the per-step write overhead being removed, but it was not isolated as the cause.
+
+Not run with this exact build: native extraction and genuine death (earlier probes showed both carry the live structure into the Hub), legacy pre-canonical saves, a Steam relaunch after a checkpoint, and multi-mod callback coexistence. A Steam Cloud download replaced a locally edited slot 2 fixture at launch, so the cap was seeded in memory instead.
