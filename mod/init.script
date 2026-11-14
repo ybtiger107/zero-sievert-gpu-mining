@@ -152,15 +152,15 @@ ScriptExpose("GpuMining3485717804FindNpcInstance", func(npc_name) {
 });
 
 -- Canonical state is initialized and normalized from enter_hub (new game,
--- save load, raid return) and, as a fallback, by the worker. This is
+-- save load, raid return) and, as a fallback, by the mining step. This is
 -- idempotent and does not depend on when init.script runs relative to a save.
 
--- Dedicated mining worker. The documented player_spawn event creates one for
--- each room/player lifecycle; duplicate and lifetime behavior still requires
--- Windows runtime verification.
-ObjectCreate("gpu_mining_3485717804_worker");
-ObjectSetType("gpu_mining_3485717804_worker", "obj_mod_generic");
-ObjectSetScript("gpu_mining_3485717804_worker", "step_normal_event", func(_inst) {
+-- Mining step. A separate worker object spawned at (0, 0) was deactivated
+-- outside the player's active region in playable Forest (Windows probe v6),
+-- so mining runs as an additive obj_player step callback instead. It is
+-- registered once at load, does not replace vanilla or other mods' player
+-- callbacks, and runs once per player normal step.
+ObjectAddScript("obj_player", "step_normal_event", func(_inst) {
     if (FileDataRead("gpu_mining_3485717804_state_version") == undefined) {
         let initialize_state = ScriptGet("GpuMining3485717804InitializeState");
         initialize_state();
@@ -174,10 +174,6 @@ ObjectSetScript("gpu_mining_3485717804_worker", "step_normal_event", func(_inst)
             FileDataWrite("gpu_mining_3485717804_progress_steps", next_progress_steps);
         }
     }
-});
-
-EventAssignFunction("player_spawn", func() {
-    ObjectSpawn("gpu_mining_3485717804_worker", 0, 0);
 });
 
 -- Preserve the published Hub settlement and pending-clearing behavior until a

@@ -128,6 +128,12 @@ if GPU_MINING:
             errors.append(f"legacy migration key '{legacy}' not read")
     if re.search(r'ObjectSetScript\(\s*"obj_player"', init):
         errors.append("direct obj_player script override reintroduced")
+    # Mining must not depend on a separately spawned object: it is deactivated
+    # away from the player in raids (Windows probe v6).
+    if not re.search(r'ObjectAddScript\(\s*"obj_player",\s*"step_normal_event"', init):
+        errors.append("mining is not an additive obj_player step callback")
+    if "gpu_mining_3485717804_worker" in init or '"player_spawn"' in init:
+        errors.append("spatial mining worker or player_spawn spawn reintroduced")
 
 for e in errors:
     print("FAIL:", e)
