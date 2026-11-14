@@ -24,7 +24,7 @@ Static audit updated for Compatibility Restoration Phase 1 on 2026-10-06 and re-
 
 - A user reported “Crash with new version” on 2026-09-16; no stack trace or author response was visible.
 - Mining runs as an additive `obj_player` step callback; the spatially deactivated `player_spawn` worker is removed (Windows v6/v7).
-- Ready-output clearing and the NPC-kill chest handoff still need runtime validation because collection acknowledgement is not documented.
+- The NPC-kill chest handoff remains; collection is acknowledged through documented events (see GM-5).
 - Users reported rigs becoming unpickable when dropped and mining not completing after the stated time.
 - Published custom content IDs remain global for save/content compatibility; canonical persistence is namespaced.
 
@@ -66,7 +66,7 @@ Static audit updated for Compatibility Restoration Phase 1 on 2026-10-06 and re-
 | GM-2 | P3 | `mod/init.script` initialization | State was initialized and the BTC price applied only from top-level `init` code. Mod API 3 examples do read and write FileData from `init`, so the earlier claim that FileData is unavailable there is withdrawn. Initializing on `enter_hub` with a worker fallback is kept because it is idempotent and also covers whatever save-slot semantics FileData has. | Restoration (`8f49357`) | Kept as hardening; save-slot semantics unverified |
 | GM-3 | P2 | `btc_obj` create/step | `btc_inst` was unset when the first NPC lookup failed (an unset instance read), and the lookup was never retried, which stalled reward delivery (known issue 10). | Published | Fixed: explicit init and per-step retry |
 | GM-4 | P3 | rig-state sync helper | Restoration dropped the published reset of the superseded tier's sprite, so a stale BTC-ready sprite could persist for that tier. | Restoration | Fixed |
-| GM-5 | P1 | `enter_hub` pending clearing | Pending BTC is cleared by the next Hub entry with incomplete progress, including save load. Uncollected BTC can therefore be lost. This is the published anti-duplication behavior. | Published | Open: needs a collection acknowledgement (issue #2) |
+| GM-5 | P1 | `enter_hub` pending clearing | Pending BTC is cleared by the next Hub entry with incomplete progress, including save load. Uncollected BTC can therefore be lost. This is the published anti-duplication behavior. | Published | Fixed in `8226533`: entitlement kept until acknowledged collection via `loot_generated`, `container_opened`, `item_acquired` and `item_dropped`; settlement refills to `Max(outstanding, level)` |
 | GM-6 | P2 | worker / `player_spawn` | Worker duplication and lifetime are unverified; a duplicate would multiply mining speed. | Restoration | Fixed in `e9d1566`: worker removed; additive player callback measured 120/120 in Hub and playable Forest |
 | GM-7 | P2 | NPC lookup / kill | Depends on the undocumented `npc_name` and `hp` instance variables. The October AI rewrite is the main risk. | Published | Open: issues #2 and #3 |
 | GM-8 | P2 | `InventoryItemExists` | Stash coverage is undocumented, so mining uses the historical maximum and continues after the Rig is lost. | Intentional compromise | Open: issue #4 |
@@ -93,4 +93,5 @@ Readiness: RUNTIME TESTED WITH BLOCKERS.
 - Progress authority moved to the `gpu_mining_3485717804_progress` Struct; ordinary steps mutate memory only. Hub checkpoint every 600 eligible steps or at the cap; no raid writes. The numeric key keeps its Real type as a mirror written at Hub entry and settlement.
 - Windows active Hub, slot 3, level 10: 36,975,850 logical bytes and 14,071 write operations in 40.018 s, versus 753,623,543 bytes in 5.019 s for the per-step baseline. Details and lifecycle results are in the [Windows FileData investigation](windows-filedata-2026-11-12.md#gpu-v7-additive-callback-and-mutable-progress).
 - Downgrading to an older version resumes from the numeric mirror (last Hub entry or settlement).
-- Still open: pending BTC clearing (GM-5, issue #2), stash coverage (issue #4), NPC variable dependencies (GM-7), and the original September crash report. Extraction and death with this exact build, plus legacy (pre-canonical) saves under this build, were not run again.
+- Extraction and death with `84add0e` preserved the live structure and synchronized the mirror (Windows v8). Pending BTC loss (GM-5) is fixed in `8226533`.
+- Still open: stash coverage (issue #4), NPC variable dependencies (GM-7), the original September crash report, and a runtime test of a genuine legacy (pre-canonical) save under this build.

@@ -32,11 +32,19 @@ The detected physical level and active mining level are deliberately distinct. D
 
 ### Mining and price update
 
-While the historical maximum Rig level is above zero, the mining step increments the authoritative progress once per player normal step until 162,000. The increment only mutates the in-memory progress structure (see State and Persistence). On `enter_hub`, 162,000 steps marks output equal to the active level, resets the structure, the mirror and the numeric key to 0, randomizes BTC price from 100,000 to 400,000, saves it, and applies it immediately. To avoid inventing an unsupported collection transition, the published lower-progress Hub behavior still clears ready output.
+While the historical maximum Rig level is above zero, the mining step increments the authoritative progress once per player normal step until 162,000. The increment only mutates the in-memory progress structure (see State and Persistence). On `enter_hub`, 162,000 steps marks output equal to the active level, resets the structure, the mirror and the numeric key to 0, randomizes BTC price from 100,000 to 400,000, saves it, and applies it immediately. The cycle reset is made in memory before the first settlement write, so that write commits the reset and the reward together. `pending_btc` is set to `Max(outstanding, active level)`: uncollected BTC is kept, and a completed cycle refills the chest to the active level instead of stacking. Hub entry without a completed cycle no longer clears it.
 
 ### Collection workaround
 
-On Hub entry, a `bitcoin_npc` copied from `trader_faction1` and `btc_obj` appear at `(320, 900)` when a Rig has been seen. The object updates ready sprites. After a short instance-local step counter, it configures `bitcoin_chest`, kills the NPC, and relies on its dropped chest to expose mined BTC. `btc_inst` is explicitly initialized, and if the NPC is not visible when the object is created the lookup is retried each step until found instead of stalling permanently. Spawn status and kill delay are no longer persisted. The chest is configured even when pending BTC is `0`, as in the published payload, so a Hub visit without a completed cycle produces an empty "Mined Bitcoin" chest.
+On Hub entry, a `bitcoin_npc` copied from `trader_faction1` and `btc_obj` appear at `(320, 900)` when a Rig has been seen. The object updates ready sprites. After a short instance-local step counter, it configures `bitcoin_chest`, kills the NPC, and relies on its dropped chest to expose mined BTC. `btc_inst` is explicitly initialized, and if the NPC is not visible when the object is created the lookup is retried each step until found instead of stalling permanently. Spawn status and kill delay are no longer persisted. The chest is configured even when pending BTC is `0`, as in the published payload, so a visit with nothing outstanding produces an empty "Mined Bitcoin" chest.
+
+The dropped chest does not survive Hub re-entry or save reload (Windows v8), so `pending_btc` is the outstanding entitlement and is placed again on every visit. A reward ledger uses documented events only:
+
+- `loot_generated` for `bitcoin_chest` outside raids stores that chest instance on the Hub player.
+- `container_opened` marks whether the most recently opened container is that instance; `dialogue_started` (trades, quests) clears the mark.
+- `item_acquired` of `btc` while marked subtracts the quantity; `item_dropped` of `btc` into that instance adds it.
+
+Each change is written immediately in the Hub. The mark has no close event, so a BTC grant from another mod while the reward chest is still the last opened container would be counted as collection. No vanilla Hub source grants BTC that way: there is no trader stock or recipe output for `btc`, and stash moves do not trigger `item_acquired`.
 
 ### BTC risk choice
 
@@ -48,7 +56,7 @@ BTC uses the persisted dynamic value, which is restored explicitly after item cr
 | --- | --- |
 | Inventory/stash rig | Rig tiers are barter items, not base modules |
 | Active-play progress | Additive player step callback mutates the namespaced progress structure |
-| Higher tier yields more | Pending BTC is assigned the historical maximum Rig level; chest count uses that value |
+| Higher tier yields more | A completed cycle refills pending BTC to at least the historical maximum Rig level; chest count uses that value |
 | Cycle-based volatile price | `RandomRange(100000, 400000)` on hub finalization |
 | Fixed-value risk control | BTC USB recipe and 250,000₽ item value |
 | Visible ready state | Separate `rig ... btc` and `rig chest ... btc` sprites |
@@ -119,5 +127,5 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 - Frame/step counting assumes a stable update cadence and remains intentionally unchanged at 162,000 steps.
 - The former `(0, 0)` worker was spatially deactivated in playable raids; the additive player callback replaced it (Windows 120/120 in Hub and Forest). See the [Windows FileData investigation](windows-filedata-2026-11-12.md#gpu-v7-additive-callback-and-mutable-progress).
 - The bundled Windows reference describes InventoryItemExists as an inventory search and documents separate stash APIs. Verify actual behavior in issue #4. The historical maximum remains the active mining level.
-- Pending BTC can still be lost on a later Hub entry/load with incomplete progress because reliable chest-collection acknowledgement remains unresolved. This is the main remaining runtime blocker.
+- Pending BTC is kept until acknowledged collection (`8226533`). The ledger relies on the documented event order observed on Windows and on no other BTC grant while the reward chest is the last opened container. A crash between taking BTC and the next save was not tested.
 - The NPC-kill chest handoff remains technical debt because the current API documents chest configuration but no direct chest spawn or collection callback.

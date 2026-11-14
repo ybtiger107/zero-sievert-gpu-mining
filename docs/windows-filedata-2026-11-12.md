@@ -137,3 +137,30 @@ Four-worker comparison (v6): `player_spawn` ran with the player at `(0, 0)`, so 
 About 9.2 MB of logical writes per Hub checkpoint matches about 9.4 MB per step in the baseline. Only the call frequency changed (1 per 600 eligible steps instead of 1 per step). The measured step rate (about 60 per second) is higher than the baseline's 16–17 FPS. This is consistent with the per-step write overhead being removed, but it was not isolated as the cause.
 
 Not run with this exact build: native extraction and genuine death (earlier probes showed both carry the live structure into the Hub), legacy pre-canonical saves, a Steam relaunch after a checkpoint, and multi-mod callback coexistence. A Steam Cloud download replaced a locally edited slot 2 fixture at launch, so the cap was seeded in memory instead.
+
+## GPU v8: extraction, death and pending BTC
+
+Windows 1.4.13, Mod API 3, build 26535665, slot 3 (Rig level 10). The candidates were installed as the local `GPU Mining System`. A separate `GPU Diag Events` mod logged events into its own per-slot FileData, so it did not take over the production event slots. Evidence: `C:\projects\_backups\zero-sievert-2026-11-12\gpu-v8`.
+
+| Check (`84add0e`) | Result |
+| --- | --- |
+| Extraction | Forest unsaved 2471 (no raid write); `raid_extracted` 130152; Hub 130680 with mirror = numeric = steps; F6 delta 120; reload 131116 |
+| Death (rookie bandits) | `player_death` 133447; Hub 133658 with mirror synchronized; F6 delta 120 |
+
+The player keeps stepping on the exit and death screens. That is why Hub values exceed the event values.
+
+Pending BTC loss with `84add0e`: settlement put 10 BTC into chest instance 200682 (`loot_generated` listed 10 `btc` entries). The player took 3. After Save Progress and Exit and a reload, `pending_btc` was 0, the new chest 200922 was generated with 0 items, and the 7 BTC were gone. Every Hub entry generated a new chest instance, and no earlier chest reappeared. Taking an item fires `item_acquired btc x1`; putting it back fires `item_removed` and `item_dropped` with the same chest instance; reopening reports `first_open` false.
+
+| Check (ledger, `8226533` logic) | Result |
+| --- | --- |
+| Settlement | pending 10, price changed once |
+| Take 2, return 1 | pending 9 |
+| Reload before full collection | New chest held 9 |
+| Hub re-entry after death | `loot_generated` n=9 |
+| Second cycle with 9 outstanding (additive build) | pending 19, one price change |
+| Take all | 19 acquisitions, pending 0; reload: empty chest, no regeneration |
+| Refill build: 4 outstanding + cycle | pending 10 (not 14), one price change |
+| Refill build: 13 outstanding (3 player BTC returned) + cycle | pending 13, one price change |
+| Slot 2 | Own pending 1 and price 143030 |
+
+Not tested: a crash between taking BTC and the next save, BTC grants by other mods while the reward chest is the last opened container, a Hub re-entry by extraction with BTC outstanding (death re-entry was tested), and a genuine legacy pre-canonical save.
