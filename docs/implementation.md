@@ -10,7 +10,7 @@ This describes the repository implementation after Compatibility Restoration Pha
 - `mod/scripts/rig.script`: `miner_0` through `miner_10`, sprites, values, weights, and sequential recipes.
 - `mod/scripts/chest.script`: `bitcoin_chest` and bunker/ready sprites.
 - `mod/sprite/`: item, rig, ready-rig, and chest artwork.
-- `mod/meta.ini`: version `v1.0.1`, Workshop ID, and author ID.
+- `mod/meta.ini`: version `v1.1.0`, Workshop ID, and author ID.
 
 ## Important Flows and Event Hooks
 
