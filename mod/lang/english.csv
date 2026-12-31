@@ -33,4 +33,4 @@ gpu3485717804.again_a,"People there still leave old rigs running. If you pass by
 gpu3485717804.mine,How does mining work?
 gpu3485717804.mine_a,"It only mines while you are out on raids; in the bunker it rests. One card needs about 45 minutes for a Bitcoin, ten cards about 15. The rig in your room only holds 2 to 5 Bitcoin, depending on the cards. When it is full, it stops, so take some out now and then."
 gpu3485717804.sell,What should I do with Bitcoin?
-gpu3485717804.sell_a,"While Bitcoin is in the rig, its price moves between 100,000 and 400,000 rubles. Once you take one out, its value is fixed at that moment's price. The price changes while you are out on raids. Don't wait too long for a perfect one: a full rig stops mining. Bitcoin you find elsewhere is always worth 250,000."
+gpu3485717804.sell_a,"While Bitcoin is in the rig, its price moves between 100,000 and 400,000 rubles. Once you take one out, its value is fixed at that moment's price. The price changes after every 45 minutes you spend on raids. Don't wait too long for a perfect one: a full rig stops mining. Bitcoin you find elsewhere is always worth 250,000."

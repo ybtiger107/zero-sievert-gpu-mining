@@ -288,11 +288,11 @@ EventAssignFunction("enter_hub", func() {
         store_mined(progress);
         progress = get_progress();
     }
-    -- The market moves while the player is away: a new price after at least 15
-    -- minutes in raids, in steps of 10,000. Loading a save or walking in and out
-    -- of a raid does not change it.
-    if (progress.price_due >= 54000) {
-        StructSet(progress, "price_due", 0);
+    -- The market moves while the player is away: a new price for every 45 minutes
+    -- (162000 steps) in raids, in steps of 10,000. Time beyond that counts for the
+    -- next one. Loading a save or walking in and out of a raid changes nothing.
+    if (progress.price_due >= 162000) {
+        StructSet(progress, "price_due", progress.price_due - (Floor(progress.price_due / 162000) * 162000));
         FileDataWrite("gpu_mining_3485717804_btc_price", IrandomRange(10, 40) * 10000);
         FileDataWrite("gpu_mining_3485717804_progress", progress);
         progress = get_progress();

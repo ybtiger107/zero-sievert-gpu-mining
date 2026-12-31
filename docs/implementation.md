@@ -85,7 +85,7 @@ Five `gpu3485717804_rig_light` objects stand on the five cards of the second she
 
 BTC inside the rig follows the price; its value is fixed when it is taken out. The price is one of 31 steps from 100,000 to 400,000. A value belongs to an item definition, so there is one item per step, `btc3485717804_10` to `btc3485717804_40`. BTC found elsewhere (`btc`) is always worth 250,000, as is the USB wallet, which can no longer be made.
 
-The price changes on Hub entry after at least 15 minutes (54,000 steps) in raids, counted in `price_due`. Reloading a save or stepping in and out of a raid does not change it.
+The price changes on Hub entry for every 45 minutes (162,000 steps) in raids, counted in `price_due`; the rest counts for the next change. Reloading a save or stepping in and out of a raid does not change it.
 
 This limits speculation to the 2 to 5 BTC in the rig, and waiting costs mining time once it is full. In a simulation with a new price per visit, always taking everything earned 5 to 9% less than the best possible timing, while waiting only for the top tenth of prices earned 60 to 70% less.
 

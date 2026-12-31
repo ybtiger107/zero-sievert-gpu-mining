@@ -120,8 +120,8 @@ if GPU_MINING:
         errors.append("mining speeds are not 3^((n-1)/9)")
     if "let capacities = [0, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5]" not in init:
         errors.append("rig capacities changed")
-    if "IrandomRange(10, 40) * 10000" not in init or "progress.price_due >= 54000" not in init:
-        errors.append("BTC price is not 100000..400000 in steps of 10000 after 15 minutes in raids")
+    if "IrandomRange(10, 40) * 10000" not in init or "progress.price_due >= 162000" not in init:
+        errors.append("BTC price is not 100000..400000 in steps of 10000 every 45 minutes in raids")
     # The value of a BTC is fixed when it leaves the rig; a found one is 250000.
     if 'ItemSetPriceValue("btc"' in init or 'ItemSetPriceValue("btc", 250000)' not in items:
         errors.append("the value of found BTC is not fixed at 250000")
