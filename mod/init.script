@@ -176,6 +176,9 @@ ScriptExpose("GpuMining3485717804InitializeState", func() {
         StructSet(progress, "mined", mined);
         StructSet(progress, "price_due", 0);
         FileDataWrite("gpu_mining_3485717804_progress", progress);
+        -- Earlier prices were any number; now they are steps of 10,000.
+        FileDataWrite("gpu_mining_3485717804_btc_price",
+            Round(FileDataRead("gpu_mining_3485717804_btc_price") / 10000) * 10000);
     }
 });
 
