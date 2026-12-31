@@ -51,7 +51,7 @@ The greeting shows the state. The game copies it to each NPC instance, so `text_
 
 ### Rig in the Zakov apartments
 
-On `map_generated` for `MAP_city`, one chest is created in a random ordinary room of the apartment block: 11 rooms on the ground floor, 13 upstairs. Left out are the four middle rooms of the ground floor (the boss Dvornik always appears in or between them), the quest room and the side entrance room.
+In a raid on Zakov, one chest is created in a random ordinary room of the apartment block: 11 rooms on the ground floor, 13 upstairs. Left out are the four middle rooms of the ground floor (the boss Dvornik always appears in or between them), the quest room and the side entrance room.
 
 - Without a rig installed, in the bag or in the stash: chest `gpu3485717804_rig` with a guaranteed `miner_0`. It disappears once emptied.
 - Otherwise: chest `gpu3485717804_old_rig` with a `gpu` (10%) and a `btc` (40%), rolled separately. Its sprite shows what is still in it: `loot_generated` counts the contents, and `item_acquired` after `container_opened` on that chest updates it.
@@ -60,11 +60,11 @@ It is a real game chest. Every chest object reads its kind from the instance var
 
 The game fades chests out without line of sight (`obj_chest_general` step). The object `gpu3485717804_rig_view` draws the chest's current sprite behind it at all times, so the rig is visible through walls.
 
-The game packs interiors below the outdoor map in an order that is not guaranteed, so the floors are located at runtime from the staircase `obj_indoor_specific_city_block_apartment_1st_floor_stair_1` and its `tele_x`/`tele_y`. If it cannot be found, the chest goes to the dead-end alley in the north-east, `(4222, 1484)`.
+The game packs interiors below the outdoor map in an order that is not guaranteed, so a floor is located at runtime from any way onto it: the two staircases, the second entrance (ground floor) or the side entrance (upper floor). The main entrance is 57 pixels from the first staircase. Each of these consists of two objects whose `tele_x`/`tele_y` give the other end, so one end is enough, even the outdoor one.
 
 Rooms are furnished at random from nine variants per room type. `CollisionWalkable` always fails indoors (it only knows the outdoor grid), so each room type has four spots that were checked offline: 32x32 pixels of free floor in all nine variants, reachable from the door.
 
-`map_generated` runs before the game puts distant instances to sleep, so all instances can be found.
+The game puts instances more than 480x270 pixels from the view to sleep, starting before `map_generated`, and sleeping instances cannot be found by name. Placement on `map_generated` therefore failed in the game. An additive player step chooses the room once per raid and checks twice a second whether its floor can be located. Every way onto a floor locates it, so the chest is there before the player can reach the room.
 
 ### Mining and price update
 
@@ -116,7 +116,7 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 ## Vanilla Dependencies
 
 - NPC template `barman`, trader `no_trader`, faction `All Friend`
-- Area `MAP_city`, the apartment block rooms and staircase, chest objects such as `obj_chest_electronic_box`; bunker layout around `(320, 900)`
+- The Zakov apartment block rooms and staircase, chest objects such as `obj_chest_electronic_box`; bunker layout around `(320, 900)`
 - Loot containers/enemies: `electronic_box`, `cabinet`, `bag`, `safe`, `bandit_boss_valentin`, `killa`
 - Trader: `bar`
 - Recipe ingredients and crafting categories listed in `item.script`

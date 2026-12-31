@@ -177,14 +177,15 @@ if GPU_MINING:
     # Verified positions: see docs/implementation.md.
     if 'NpcSpawn("gpu3485717804_technician", 551, 1018)' not in init or 'ObjectSpawn("btc_obj", 320, 900)' not in init:
         errors.append("bunker positions changed")
-    for needle in ("area_id != MAP_city", "ground_x -= 377", "ground_y -= 434", "upper_x -= 376", "upper_y -= 364",
+    for needle in ("[[377, 434], [376, 1121], [337, 965], undefined]", "[[376, 364], [377, 1002], undefined, [1017, 1030]]",
+                   "CoopIsAuthority()",
                    'ChestAddSpecialItem("gpu3485717804_rig", "miner_0", 100)', "chest.tipo ="):
         if needle not in apartment:
             errors.append(f"apartment rig missing: {needle}")
     rooms = re.findall(r"\[([01]), ([0-3]), (\d+), (\d+)\]", apartment)
     if len(rooms) != 24 or len(set(rooms)) != 24 or [r[0] for r in rooms].count("0") != 11:
         errors.append("apartment rooms are not 11 on the ground floor and 13 upstairs")
-    if len(re.findall(r"\[\[(?:\d+, \d+\]?,? ?\[?){4}\]", apartment)) != 4 or "IrandomRange(0, 23)" not in apartment:
+    if len(re.findall(r"\[\[\d+, \d+\](?:, \[\d+, \d+\]){3}\]", apartment)) != 4 or "IrandomRange(0, 23)" not in apartment:
         errors.append("apartment spots are not four per room type")
     if 'ChestAddSpecialItem("electronic_box", "miner_0", 1)' not in rigs:
         errors.append("electronics box rig chance is not 1%")
@@ -197,6 +198,10 @@ if GPU_MINING:
         errors.append(f"event {event} is assigned more than once")
     if re.search(r"LOCAL TEST|KeyboardCheck", raw):
         errors.append("local test code in the payload")
+
+    # Distant instances sleep before map_generated runs, so nothing can be placed then.
+    if 'EventAssignFunction("map_generated"' in raw:
+        errors.append("placement on map_generated reintroduced")
 
     # Sprites named with a level must exist for every level.
     for level in range(11):

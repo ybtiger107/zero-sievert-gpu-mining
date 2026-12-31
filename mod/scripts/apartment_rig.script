@@ -39,36 +39,59 @@ ScriptExpose("GpuMining3485717804NeedsRig", func() {
     return true;
 });
 
--- A random spot { x, y } in one of the 24 ordinary rooms of the two floors. Left
--- out: the four middle rooms of the ground floor, where the boss Dvornik
--- appears, and the quest and side entrance rooms of the upper floor.
-ScriptExpose("GpuMining3485717804PickApartmentSpot", func() {
-    -- The game packs interiors below the outdoor map, so the floors are located
-    -- from a staircase. It stands at (377, 434) on the ground floor and at
-    -- (376, 364) upstairs; tele_x and tele_y are the other end plus 8. Floors
-    -- start on 16 pixel cells, so the last digit tells which end was found.
-    let stairs = GetInstanceOfObject("obj_indoor_specific_city_block_apartment_1st_floor_stair_1");
-    if (stairs == -1) {
-        return undefined;
+-- Where a floor of the apartment block starts in the room, as { x, y }, or
+-- undefined while none of its ways in is near. Floor 0 is the ground floor, 1 the
+-- upper floor. The game packs interiors below the outdoor map, which is 4800
+-- pixels high, in an order that is not guaranteed.
+ScriptExpose("GpuMining3485717804FindApartmentFloor", func(floor_id) {
+    -- Every way in: both staircases, the second entrance to the ground floor and
+    -- the side entrance to the upper floor. The main entrance is beside the
+    -- first staircase. Each consists of two objects that lead to each other.
+    let names = [
+        "obj_indoor_specific_city_block_apartment_1st_floor_stair_1",
+        "obj_indoor_specific_city_block_apartment_1st_floor_stair_2",
+        "obj_indoor_specific_city_block_apartment_2nd_entrance",
+        "obj_indoor_specific_city_block_apartment_side_entrance"
+    ];
+    -- Their places on the ground floor and on the upper floor.
+    let places = [
+        [[377, 434], [376, 1121], [337, 965], undefined],
+        [[376, 364], [377, 1002], undefined, [1017, 1030]]
+    ];
+    let floor_places = places[floor_id];
+    let i = 0;
+    while (i < 4) {
+        let place = floor_places[i];
+        let door = -1;
+        if (place != undefined) {
+            door = GetInstanceOfObject(names[i]);
+        }
+        if (door != -1) {
+            -- tele_x and tele_y are the other object plus 8, or 0 before the
+            -- two are connected.
+            if (door.tele_x > 0 and door.tele_y > 0) {
+                let door_x = door.x;
+                let door_y = door.y;
+                -- Floors start on 16 pixel cells. If this does not fit, or if it
+                -- is outdoors, it is the other end that stands on this floor.
+                let cells = (door_x - place[0]) / 16;
+                if (door_y < 4800 or cells != Floor(cells)) {
+                    door_x = door.tele_x - 8;
+                    door_y = door.tele_y - 8;
+                }
+                return { x : door_x - place[0], y : door_y - place[1] };
+            }
+        }
+        i += 1;
     }
-    if (stairs.tele_x <= 0 or stairs.tele_y <= 0) {
-        return undefined;
-    }
-    let ground_x = stairs.x;
-    let ground_y = stairs.y;
-    let upper_x = stairs.tele_x - 8;
-    let upper_y = stairs.tele_y - 8;
-    if ((stairs.x - (Floor(stairs.x / 16) * 16)) != 9) {
-        ground_x = stairs.tele_x - 8;
-        ground_y = stairs.tele_y - 8;
-        upper_x = stairs.x;
-        upper_y = stairs.y;
-    }
-    ground_x -= 377;
-    ground_y -= 434;
-    upper_x -= 376;
-    upper_y -= 364;
+    return undefined;
+});
 
+-- A random spot as { floor_id, x, y }, from the start of its floor, in one of the
+-- 24 ordinary rooms of the two floors. Left out: the four middle rooms of the
+-- ground floor, where the boss Dvornik appears, and the quest and side entrance
+-- rooms of the upper floor.
+ScriptExpose("GpuMining3485717804PickApartmentSpot", func() {
     -- { floor, room type, x, y }: where each room starts on its floor.
     let rooms = [
         [0, 0, 16, 336], [0, 0, 416, 336], [0, 0, 64, 1184], [0, 0, 336, 1184], [0, 0, 608, 1184],
@@ -90,10 +113,7 @@ ScriptExpose("GpuMining3485717804PickApartmentSpot", func() {
     let room = rooms[IrandomRange(0, 23)];
     let room_spots = spots[room[1]];
     let spot = room_spots[IrandomRange(0, 3)];
-    if (room[0] == 0) {
-        return { x : ground_x + room[2] + spot[0], y : ground_y + room[3] + spot[1] };
-    }
-    return { x : upper_x + room[2] + spot[0], y : upper_y + room[3] + spot[1] };
+    return { floor_id : room[0], x : room[2] + spot[0], y : room[3] + spot[1] };
 });
 
 -- Show what is left in the old rig.
@@ -136,38 +156,49 @@ ObjectSetScript("gpu3485717804_rig_view", "step_normal_event", func(_inst) {
 
 ObjectAddScript("obj_player", "create_event", func(_inst) {
     _inst.gpu_mining_3485717804_old_rig = undefined;
+    _inst.gpu_mining_3485717804_rig_placed = false;
+    _inst.gpu_mining_3485717804_rig_wait = 30;
+    _inst.gpu_mining_3485717804_rig_target = undefined;
+    _inst.gpu_mining_3485717804_rig_box = undefined;
 });
 
--- Everything is generated and still awake when this runs.
-EventAssignFunction("map_generated", func(area_id, map_generator, is_authority) {
-    if (area_id != MAP_city or is_authority == false) {
-        return;
-    }
+-- Puts the chest into the apartments. Returns false while that is not possible.
+-- The room is chosen once per raid, whichever way the player comes in.
+ScriptExpose("GpuMining3485717804PlaceApartmentRig", func(player) {
     -- Any box of the game can become this mod's chest: the kind of chest is
-    -- read from its variable "tipo" when the contents are made, later on.
-    let boxes = ["obj_chest_electronic_box", "obj_chest_bag", "obj_chest_medication_box", "obj_chest_safe"];
-    let box = -1;
-    let i = 0;
-    while (i < 4 and box == -1) {
-        box = GetInstanceOfObject(boxes[i]);
-        i += 1;
+    -- read from its variable "tipo" when the contents are made, later on. The
+    -- object of the first box the player comes near is remembered, since there
+    -- may be none beside the building.
+    if (player.gpu_mining_3485717804_rig_box == undefined) {
+        let boxes = ["obj_chest_bag", "obj_chest_electronic_box", "obj_chest_medication_box", "obj_chest_safe", "obj_chest_general"];
+        let box = -1;
+        let i = 0;
+        while (i < 5 and box == -1) {
+            box = GetInstanceOfObject(boxes[i]);
+            i += 1;
+        }
+        if (box == -1) {
+            return false;
+        }
+        player.gpu_mining_3485717804_rig_box = box.object_index;
     }
-    if (box == -1) {
-        return;
+    if (player.gpu_mining_3485717804_rig_target == undefined) {
+        let pick_spot = ScriptGet("GpuMining3485717804PickApartmentSpot");
+        player.gpu_mining_3485717804_rig_target = pick_spot();
     }
-    let pick_spot = ScriptGet("GpuMining3485717804PickApartmentSpot");
-    let needs_rig = ScriptGet("GpuMining3485717804NeedsRig");
-    let spot = pick_spot();
-    if (spot == undefined) {
-        -- A game update moved the building: use the dead-end alley with the
-        -- safes in the north-east, so that a rig can still be found.
-        spot = { x : 4222, y : 1484 };
+    let target = player.gpu_mining_3485717804_rig_target;
+    let find_floor = ScriptGet("GpuMining3485717804FindApartmentFloor");
+    let start = find_floor(target.floor_id);
+    if (start == undefined) {
+        return false;
     }
-    let chest = InstanceCreate(spot.x, spot.y, box.object_index);
+    let spot = { x : start.x + target.x, y : start.y + target.y };
+    let chest = InstanceCreate(spot.x, spot.y, player.gpu_mining_3485717804_rig_box);
     if (chest == undefined) {
-        return;
+        return false;
     }
     chest.tipo = "gpu3485717804_old_rig";
+    let needs_rig = ScriptGet("GpuMining3485717804NeedsRig");
     if (needs_rig()) {
         chest.tipo = "gpu3485717804_rig";
     }
@@ -175,6 +206,29 @@ EventAssignFunction("map_generated", func(area_id, map_generator, is_authority) 
     let view = GetInstanceOfObject("gpu3485717804_rig_view");
     if (view != -1) {
         view.gpu_chest = chest;
+    }
+    return true;
+});
+
+-- The game puts everything more than 480 x 270 pixels from the view to sleep,
+-- already before map_generated, and sleeping objects cannot be found. So the
+-- chest is placed when the player comes near a way onto its floor, from outside
+-- or inside. Nobody can get onto a floor without that. Checked twice a second.
+ObjectAddScript("obj_player", "step_normal_event", func(_inst) {
+    if (_inst.gpu_mining_3485717804_rig_placed) {
+        return;
+    }
+    _inst.gpu_mining_3485717804_rig_wait -= 1;
+    if (_inst.gpu_mining_3485717804_rig_wait > 0) {
+        return;
+    }
+    _inst.gpu_mining_3485717804_rig_wait = 30;
+    if (GameIsInRaid() == false or CoopIsAuthority() == false) {
+        return;
+    }
+    let place_rig = ScriptGet("GpuMining3485717804PlaceApartmentRig");
+    if (place_rig(_inst)) {
+        _inst.gpu_mining_3485717804_rig_placed = true;
     }
 });
 
