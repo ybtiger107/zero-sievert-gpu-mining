@@ -161,18 +161,65 @@ ScriptExpose("GpuMining3485717804InitializeState", func() {
             }
         }
     }
+
+    -- Added in 2.0.0: "mined" is BTC mined in a raid and not yet moved to
+    -- pending_btc, "price_due" asks for a new price on the next Hub entry. An
+    -- older save with a completed cycle still gets that cycle's old reward.
+    progress = FileDataRead("gpu_mining_3485717804_progress");
+    if (StructExists(progress, "mined") == false) {
+        let mined = 0;
+        if (progress.steps >= 162000) {
+            mined = Max(FileDataRead("gpu_mining_3485717804_max_rig_level") -
+                FileDataRead("gpu_mining_3485717804_pending_btc"), 0);
+            StructSet(progress, "steps", 0);
+        }
+        StructSet(progress, "mined", mined);
+        StructSet(progress, "price_due", 0);
+        FileDataWrite("gpu_mining_3485717804_progress", progress);
+    }
 });
 
 -- Return the active save's progress structure. It is read again on every
 -- call and never cached, so no reference survives a save-slot change.
 ScriptExpose("GpuMining3485717804GetProgress", func() {
     let progress = FileDataRead("gpu_mining_3485717804_progress");
-    if (progress == undefined) {
+    let ready = false;
+    if (progress != undefined) {
+        ready = StructExists(progress, "mined");
+    }
+    if (ready == false) {
         let initialize_state = ScriptGet("GpuMining3485717804InitializeState");
         initialize_state();
         progress = FileDataRead("gpu_mining_3485717804_progress");
     }
     return progress;
+});
+
+-- Mining speed. One BTC takes 162000 points of progress. One card makes one
+-- point per step, which is 45 minutes; every further card is 3^(1/9) = 1.13
+-- times faster, so ten cards need 15 minutes. Because the speed changes and not
+-- the goal, a new card never loses progress.
+ScriptExpose("GpuMining3485717804RigSpeed", func(level) {
+    let speeds = [0, 1, 1.1298, 1.2765, 1.4422, 1.6295, 1.8411, 2.0801, 2.3501, 2.6553, 3];
+    return speeds[Clamp(level, 0, 10)];
+});
+
+-- How much BTC the rig holds. It stops mining when it is full.
+ScriptExpose("GpuMining3485717804RigCapacity", func(level) {
+    let capacities = [0, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5];
+    return capacities[Clamp(level, 0, 10)];
+});
+
+-- Moves mined BTC into the rig's store. Only in the Hub, where writing is safe.
+-- The change is made in memory before the first write, so that write commits
+-- both sides together and no BTC can be stored twice.
+ScriptExpose("GpuMining3485717804StoreMinedBtc", func(progress) {
+    let mined = progress.mined;
+    StructSet(progress, "mined", 0);
+    StructSet(progress, "unsaved", 0);
+    FileDataWrite("gpu_mining_3485717804_pending_btc",
+        Clamp(FileDataRead("gpu_mining_3485717804_pending_btc") + mined, 0, 100));
+    FileDataWrite("gpu_mining_3485717804_progress", progress);
 });
 
 -- The rig is installed once it was handed to the technician. Saves from before
@@ -196,71 +243,80 @@ ScriptExpose("GpuMining3485717804IsInstalled", func() {
 --
 -- Persistence policy: each eligible step only mutates the in-memory progress
 -- structure. In the Hub, an explicit checkpoint is written every 600 eligible
--- steps and when the cycle reaches its cap. In raids nothing is written; the
--- native extraction, death and abandonment handling decides persistence.
+-- steps and whenever a BTC is mined. In raids nothing is written; the native
+-- extraction, death and abandonment handling decides persistence.
 ObjectAddScript("obj_player", "step_normal_event", func(_inst) {
+    let level = FileDataRead("gpu_mining_3485717804_max_rig_level");
+    if (level == undefined) {
+        return;
+    }
+    if (level <= 0) {
+        return;
+    }
     let get_progress = ScriptGet("GpuMining3485717804GetProgress");
+    let rig_capacity = ScriptGet("GpuMining3485717804RigCapacity");
     let progress = get_progress();
-    let active_mining_level = FileDataRead("gpu_mining_3485717804_max_rig_level");
-    if (active_mining_level > 0) {
-        let progress_steps = progress.steps;
-        let next_progress_steps = Clamp(progress_steps + 1, 0, 162000);
-        if (next_progress_steps != progress_steps) {
-            StructSet(progress, "steps", next_progress_steps);
-            StructSet(progress, "unsaved", progress.unsaved + 1);
-            if (progress.unsaved >= 600 or next_progress_steps >= 162000) {
-                if (GameIsInRaid() == false) {
-                    StructSet(progress, "unsaved", 0);
-                    FileDataWrite("gpu_mining_3485717804_progress", progress);
-                }
-            }
+    if (FileDataRead("gpu_mining_3485717804_pending_btc") + progress.mined < rig_capacity(level)) {
+        let rig_speed = ScriptGet("GpuMining3485717804RigSpeed");
+        let next_steps = progress.steps + rig_speed(level);
+        if (next_steps >= 162000) {
+            next_steps -= 162000;
+            StructSet(progress, "mined", progress.mined + 1);
+            StructSet(progress, "price_due", 1);
+        }
+        StructSet(progress, "steps", next_steps);
+        StructSet(progress, "unsaved", progress.unsaved + 1);
+    }
+    if (GameIsInRaid()) {
+        return;
+    }
+    if (progress.mined > 0) {
+        let store_mined = ScriptGet("GpuMining3485717804StoreMinedBtc");
+        store_mined(progress);
+    } else {
+        if (progress.unsaved >= 600) {
+            StructSet(progress, "unsaved", 0);
+            FileDataWrite("gpu_mining_3485717804_progress", progress);
         }
     }
 });
 
--- Hub settlement. pending_btc is the BTC the technician holds for the player. It
--- is reduced only by what he hands over (scripts/technician.script).
+-- Hub entry: BTC mined in the raid goes into the rig's store (pending_btc), which
+-- only shrinks by what the player takes out (scripts/hub_rig.script).
 EventAssignFunction("enter_hub", func() {
     let initialize_state = ScriptGet("GpuMining3485717804InitializeState");
-
+    let get_progress = ScriptGet("GpuMining3485717804GetProgress");
     initialize_state();
+
+    let progress = get_progress();
+    if (progress.mined > 0) {
+        let store_mined = ScriptGet("GpuMining3485717804StoreMinedBtc");
+        store_mined(progress);
+        progress = get_progress();
+    }
+    if (progress.price_due == 1) {
+        StructSet(progress, "price_due", 0);
+        FileDataWrite("gpu_mining_3485717804_btc_price", Round(RandomRange(100000, 400000)));
+        FileDataWrite("gpu_mining_3485717804_progress", progress);
+        progress = get_progress();
+    }
     ItemSetPriceValue("btc", FileDataRead("gpu_mining_3485717804_btc_price"));
 
-    let active_mining_level = FileDataRead("gpu_mining_3485717804_max_rig_level");
-    let progress = FileDataRead("gpu_mining_3485717804_progress");
-    let progress_steps = progress.steps;
-
-    if (progress_steps >= 162000) {
-        -- Reset the cycle in memory before the first write, so the pending
-        -- write commits the reset and the reward together and a completed
-        -- cycle cannot be settled twice. A completed cycle refills the
-        -- reward to the active level: uncollected BTC is kept, and
-        -- rewards do not stack beyond one cycle's quantity.
-        StructSet(progress, "steps", 0);
-        StructSet(progress, "mirror", 0);
+    -- Hub-entry checkpoint and numeric compatibility mirror for older mod
+    -- versions. Whole steps only: loading rounds the mirror, and a difference
+    -- would look like progress made by an older version.
+    let progress_steps = Round(progress.steps);
+    if (progress_steps != progress.mirror or progress.unsaved != 0) {
+        StructSet(progress, "steps", progress_steps);
+        StructSet(progress, "mirror", progress_steps);
         StructSet(progress, "unsaved", 0);
-        let outstanding_btc = FileDataRead("gpu_mining_3485717804_pending_btc");
-        FileDataWrite("gpu_mining_3485717804_pending_btc",
-            Clamp(Max(outstanding_btc, active_mining_level), 0, 100));
-        FileDataWrite("gpu_mining_3485717804_progress_steps", 0);
+        FileDataWrite("gpu_mining_3485717804_progress_steps", progress_steps);
         FileDataWrite("gpu_mining_3485717804_progress", progress);
-
-        let new_btc_price = Round(RandomRange(100000, 400000));
-        FileDataWrite("gpu_mining_3485717804_btc_price", new_btc_price);
-        ItemSetPriceValue("btc", new_btc_price);
-    }
-    if (progress_steps < 162000) {
-        -- Hub-entry checkpoint and numeric compatibility mirror for older mod
-        -- versions. Skipped when nothing changed since the last one.
-        if (progress_steps != progress.mirror or progress.unsaved != 0) {
-            StructSet(progress, "mirror", progress_steps);
-            StructSet(progress, "unsaved", 0);
-            FileDataWrite("gpu_mining_3485717804_progress_steps", progress_steps);
-            FileDataWrite("gpu_mining_3485717804_progress", progress);
-        }
     }
 
     ObjectSpawn("btc_obj", 320, 900);
+    let add_rig_prompt = ScriptGet("GpuMining3485717804AddRigPrompt");
+    add_rig_prompt();
 
     -- West of the table in the room below the bar, chosen by the maintainer. The
     -- rig stands in the player's room.

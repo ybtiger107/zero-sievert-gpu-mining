@@ -1,5 +1,5 @@
 -- The mining technician in the bunker. The player hands in a rig once, then
--- graphics cards, and collects the mined Bitcoin here.
+-- graphics cards. The mined Bitcoin is taken out of the rig (hub_rig.script).
 --
 -- Functions given to dialogue choices and pickers cannot use outside variables.
 -- The technician spoken to is kept on the player for the greeting.
@@ -68,17 +68,7 @@ ScriptExpose("GpuMining3485717804OpenRig", func() {
     let tiles = [];
 
     if (installed) {
-        let get_progress = ScriptGet("GpuMining3485717804GetProgress");
-        let progress = get_progress();
-        title = title + " " + String(level) + "/10 - " + String(Floor(progress.steps * 100 / 162000)) + "%";
-
-        let pending_btc = FileDataRead("gpu_mining_3485717804_pending_btc");
-        ArrayPush(tiles, {
-            id : "collect",
-            name : Translate("gpu3485717804.collect") + " (" + String(pending_btc) + ")",
-            sprite : "btc sprite",
-            locked : pending_btc <= 0
-        });
+        title = title + " " + String(level) + "/10";
 
         let gpu_count = InventoryItemCount("gpu");
         let gpu_name = Translate("gpu3485717804.install") + " (" + String(gpu_count) + ")";
@@ -112,9 +102,6 @@ ScriptExpose("GpuMining3485717804OpenRig", func() {
         tiles : tiles,
         on_pick : func(tile_id, tab_id, coat_id) {
             let action = undefined;
-            if (tile_id == "collect") {
-                action = ScriptGet("GpuMining3485717804CollectBtc");
-            }
             if (tile_id == "gpu") {
                 action = ScriptGet("GpuMining3485717804InstallGpu");
             }
@@ -136,9 +123,7 @@ ScriptExpose("GpuMining3485717804OpenRig", func() {
 
             -- Show the rig again only while something can still be done.
             if (done) {
-                let level = FileDataRead("gpu_mining_3485717804_max_rig_level");
-                if (FileDataRead("gpu_mining_3485717804_pending_btc") > 0 or
-                        (InventoryItemCount("gpu") > 0 and level < 10)) {
+                if (InventoryItemCount("gpu") > 0 and FileDataRead("gpu_mining_3485717804_max_rig_level") < 10) {
                     let open_rig = ScriptGet("GpuMining3485717804OpenRig");
                     open_rig();
                 }
@@ -162,6 +147,8 @@ ScriptExpose("GpuMining3485717804HandInRig", func() {
     if (rig.level > FileDataRead("gpu_mining_3485717804_max_rig_level")) {
         FileDataWrite("gpu_mining_3485717804_max_rig_level", rig.level);
     }
+    let add_rig_prompt = ScriptGet("GpuMining3485717804AddRigPrompt");
+    add_rig_prompt();
     return true;
 });
 
@@ -190,28 +177,6 @@ ScriptExpose("GpuMining3485717804InstallGpu", func() {
     return false;
 });
 
--- Bitcoin does not stack, so it is handed over one by one. What does not fit
--- stays with the technician.
-ScriptExpose("GpuMining3485717804CollectBtc", func() {
-    let pending_btc = FileDataRead("gpu_mining_3485717804_pending_btc");
-    let remaining_btc = pending_btc;
-    let has_space = true;
-    while (remaining_btc > 0 and has_space) {
-        has_space = InventoryAdd({ item : "btc", quantity : 1 });
-        if (has_space) {
-            remaining_btc -= 1;
-        }
-    }
-    if (remaining_btc != pending_btc) {
-        FileDataWrite("gpu_mining_3485717804_pending_btc", Clamp(remaining_btc, 0, 100));
-    }
-    if (remaining_btc > 0) {
-        ShowMessage(Translate("gpu3485717804.no_space"));
-        return false;
-    }
-    return true;
-});
-
 -- Greeting beside the choices. The game copies it to each NPC when the NPC is
 -- created, so the copy (text_hello) is changed as well.
 ScriptExpose("GpuMining3485717804UpdateGreeting", func(npc) {
@@ -223,7 +188,10 @@ ScriptExpose("GpuMining3485717804UpdateGreeting", func(npc) {
         if (level > 0) {
             line = Translate("gpu3485717804.hello");
             line = StringReplaceAll(line, "{n}", String(level));
-            line = StringReplaceAll(line, "{btc}", String(FileDataRead("gpu_mining_3485717804_pending_btc")));
+            let rig_speed = ScriptGet("GpuMining3485717804RigSpeed");
+            let rig_capacity = ScriptGet("GpuMining3485717804RigCapacity");
+            line = StringReplaceAll(line, "{min}", String(Round(45 / rig_speed(level))));
+            line = StringReplaceAll(line, "{max}", String(rig_capacity(level)));
             line = StringReplaceAll(line, "{price}", String(FileDataRead("gpu_mining_3485717804_btc_price")));
         }
     }

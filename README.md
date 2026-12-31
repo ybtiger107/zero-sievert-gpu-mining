@@ -20,25 +20,25 @@ The player searches for scarce hardware, commits money and materials to upgrades
 1. Find a mining rig. While the player has none, one is in a random room of the apartment block in Zakov, on either floor. Electronics boxes can also hold one (1%).
 2. Hand it in to the mining technician in the bunker, once.
 3. Find, buy, or craft GPUs and hand them in: one card is one level, up to 10.
-4. Accumulate a mining cycle during active gameplay.
-5. Return to the bunker to finalize the cycle and collect the BTC from the technician.
+4. Mine during active gameplay: a BTC takes 45 minutes with one card and 15 with ten.
+5. Take the BTC out of the rig in the player's room, all at once or one by one. The rig stops when it is full.
 6. Sell BTC at its current variable value or craft one BTC plus one USB into a fixed-value BTC USB.
 
 ## Core Features
 
-- A mining technician in the bunker who takes the rig and graphics cards and pays out BTC.
+- A mining technician in the bunker who takes the rig and graphics cards.
 - A guaranteed mining rig in the Zakov apartments while the player has none. Later visits find an old rig there that may hold a graphics card (3%) or BTC (20%).
 - GPU, BTC, and BTC USB items, recipes, loot, values, and sprites.
 - Persistent mining time, rig level, ready output, and BTC price.
 - Dynamic BTC price between 100,000₽ and 400,000₽ after a completed cycle.
 - BTC USB fixed at 250,000₽.
-- The bunker rig shows its level and whether BTC is ready.
+- The bunker rig shows its cards, holds 2 to 5 BTC and is emptied by the player.
 
 ## Core Invariants
 
 - The mining rig is found as an item and stands in the bunker once handed in. It is not a hideout module.
 - Progress requires an installed rig with at least one GPU and accumulated active play; offline real time is not promised.
-- Higher rig level yields more BTC per completed cycle.
+- More cards mine faster and let the rig hold more BTC.
 - BTC price changes only at cycle completion and remains stable until the next cycle.
 - BTC USB trades upside for a fixed value; it is a risk-control choice, not always the most profitable choice.
 - Hardware and direct BTC drops remain rare enough to support a long-term progression loop.
@@ -46,7 +46,7 @@ The player searches for scarce hardware, commits money and materials to upgrades
 
 ## Balance and Progression
 
-The published implementation uses ten GPU upgrades, a nominal 45-minute cycle, output equal to rig level, rare loot chances, a 2,000,000₽ GPU value, variable BTC, and a 250,000₽ BTC USB. These numbers are balance choices and may be tuned after compatibility is restored.
+The published implementation uses ten GPU upgrades, 15 to 45 minutes per BTC, rare loot chances, a 2,000,000₽ GPU value, variable BTC, and a 250,000₽ BTC USB. These numbers are balance choices and may be tuned after compatibility is restored.
 
 ## Current Implementation Summary
 
@@ -55,7 +55,7 @@ Version 2.0.0 replaces the crafting-table upgrades and the kill-an-NPC reward ch
 ## Known Limitations
 
 - Version 2.0.0 passed static checks only. In-game verification is pending.
-- Uncollected BTC does not stack beyond one cycle's quantity.
+- The rig stops mining when it is full.
 - Rigs upgraded in earlier versions (`miner_1` to `miner_10`) lose their sale value, because their level already counts for the bunker rig.
 - Mining counts game steps during active play, not elapsed time.
 

@@ -14,17 +14,21 @@ gpu3485717804.ask,Ich habe ein paar Fragen.
 gpu3485717804.bye,Bis dann.
 gpu3485717804.hello_none,"Bring mir ein Mining-Rig, dann baue ich es in deinem Zimmer auf."
 gpu3485717804.hello_empty,"Das Rig ist bereit. Bring mir eine Grafikkarte, dann fängt es an zu schürfen."
-gpu3485717804.hello,Das Rig läuft. Grafikkarten: {n}/10. Abholbereite Bitcoins: {btc}. Kurs: {price} Rubel.
-gpu3485717804.collect,Bitcoins abholen
+gpu3485717804.hello,"Das Rig läuft. Grafikkarten: {n}/10. Das ergibt alle {min} Minuten einen Bitcoin, und das Rig fasst bis zu {max}. Kurs: {price} Rubel."
+gpu3485717804.take_all,Alle Bitcoins nehmen
+gpu3485717804.take_one,Einen Bitcoin nehmen
+gpu3485717804.next,Nächster Bitcoin in {min} Min.
+gpu3485717804.stopped,Voll. Das Mining steht still.
+gpu3485717804.no_card,Keine Grafikkarte eingebaut
 gpu3485717804.install,Grafikkarte einbauen
 gpu3485717804.full,Rig ist voll
 gpu3485717804.hand_in,Mining-Rig abgeben
-gpu3485717804.no_space,Nicht genug Platz in deiner Tasche. Den Rest bewahre ich für dich auf.
+gpu3485717804.no_space,Nicht genug Platz in der Tasche. Der Rest bleibt im Rig.
 gpu3485717804.find,Wo finde ich ein Mining-Rig?
 gpu3485717804.find_a,"Versuch es im Wohnblock in Sakow. In einem der Zimmer steht ein Rig, aber ich weiß nicht, in welchem und auf welcher Etage. Sei im Erdgeschoss vorsichtig: Dvornik treibt sich mit einer Schrotflinte bei den mittleren Zimmern herum. Manchmal steckt auch ein Rig in Elektronikkisten."
 gpu3485717804.again,"Lohnt es sich, noch einmal zum Wohnblock zu gehen?"
 gpu3485717804.again_a,"Dort stehen immer noch alte Rigs herum. Wenn du wieder vorbeikommst, such danach. Mit etwas Glück steckt noch eine Grafikkarte oder ein Bitcoin drin."
 gpu3485717804.mine,Wie funktioniert das Mining?
-gpu3485717804.mine_a,"Es schürft, während du spielst, im Raid und im Bunker. Ein Zyklus dauert etwa 45 Minuten, und jede eingebaute Karte bringt 1 BTC. Abgerechnet wird, wenn du in den Bunker zurückkehrst. Nicht abgeholte Bitcoins sammeln sich nicht an, also hole sie vor dem Ende des nächsten Zyklus ab."
+gpu3485717804.mine_a,"Es schürft, während du spielst, im Raid und im Bunker. Eine Karte braucht etwa 45 Minuten für einen Bitcoin, zehn Karten etwa 15. Das Rig in deinem Zimmer fasst je nach Karten nur 2 bis 5 Bitcoins. Ist es voll, bleibt es stehen, also nimm ab und zu welche heraus."
 gpu3485717804.sell,Was mache ich mit Bitcoins?
 gpu3485717804.sell_a,"Der Kurs ändert sich mit jedem Zyklus und liegt zwischen 100.000 und 400.000 Rubel. Verkaufe, wenn er hoch ist, oder stelle einen Bitcoin-USB-Stick her, um 250.000 Rubel zu sichern."

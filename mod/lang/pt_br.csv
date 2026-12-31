@@ -14,17 +14,21 @@ gpu3485717804.ask,Tenho algumas perguntas.
 gpu3485717804.bye,Até mais.
 gpu3485717804.hello_none,Traga uma máquina de mineração e eu instalo no seu quarto.
 gpu3485717804.hello_empty,A máquina está pronta. Traga uma placa de vídeo e ela começa a minerar.
-gpu3485717804.hello,A máquina está funcionando. Placas de vídeo: {n}/10. Bitcoins prontos: {btc}. Preço: {price} rublos.
-gpu3485717804.collect,Coletar bitcoins
+gpu3485717804.hello,"A máquina está funcionando. Placas de vídeo: {n}/10. Isso dá um bitcoin a cada {min} minutos, e a máquina guarda até {max}. Preço: {price} rublos."
+gpu3485717804.take_all,Pegar todos os bitcoins
+gpu3485717804.take_one,Pegar um bitcoin
+gpu3485717804.next,Próximo bitcoin em {min} min
+gpu3485717804.stopped,Cheia. A mineração parou.
+gpu3485717804.no_card,Nenhuma placa de vídeo instalada
 gpu3485717804.install,Instalar placa de vídeo
 gpu3485717804.full,Máquina completa
 gpu3485717804.hand_in,Entregar máquina de mineração
-gpu3485717804.no_space,Não há espaço suficiente na sua bolsa. Eu guardo o resto para você.
+gpu3485717804.no_space,Não há espaço suficiente na bolsa. O resto fica na máquina.
 gpu3485717804.find,Onde encontro uma máquina de mineração?
 gpu3485717804.find_a,"Tente o bloco de apartamentos em Zakov. Há uma máquina em um dos quartos, mas não sei em qual nem em que andar. Cuidado no térreo: Dvornik ronda os quartos do meio com uma escopeta. Às vezes também aparece uma nas caixas de eletrônicos."
 gpu3485717804.again,Vale a pena voltar aos apartamentos?
 gpu3485717804.again_a,"Ainda há máquinas velhas por lá. Se passar de novo, procure uma. Com sorte, ainda tem uma placa de vídeo ou um bitcoin nela."
 gpu3485717804.mine,Como funciona a mineração?
-gpu3485717804.mine_a,"Ela minera enquanto você joga, nas incursões e no bunker. Um ciclo leva cerca de 45 minutos, e cada placa instalada rende 1 BTC. Você recebe ao voltar para o bunker. Bitcoins não coletados não se acumulam, então pegue-os antes do fim do próximo ciclo."
+gpu3485717804.mine_a,"Ela minera enquanto você joga, nas incursões e no bunker. Uma placa leva cerca de 45 minutos por bitcoin; dez placas, cerca de 15. A máquina no seu quarto só guarda de 2 a 5 bitcoins, conforme as placas. Quando enche, ela para, então esvazie-a de vez em quando."
 gpu3485717804.sell,O que faço com os bitcoins?
 gpu3485717804.sell_a,"O preço muda a cada ciclo, entre 100.000 e 400.000 rublos. Venda quando estiver alto ou fabrique um USB de Bitcoin para garantir 250.000 rublos."

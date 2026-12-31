@@ -14,17 +14,21 @@ gpu3485717804.ask,J'ai quelques questions.
 gpu3485717804.bye,Au revoir.
 gpu3485717804.hello_none,Apporte-moi une station de minage et je l'installerai dans ta chambre.
 gpu3485717804.hello_empty,La station est prête. Apporte-moi une carte graphique et elle commencera à miner.
-gpu3485717804.hello,La station tourne. Cartes graphiques : {n}/10. Bitcoins à récupérer : {btc}. Cours : {price} roubles.
-gpu3485717804.collect,Récupérer les bitcoins
+gpu3485717804.hello,"La station tourne. Cartes graphiques : {n}/10. Ça fait un bitcoin toutes les {min} minutes, et la station en contient jusqu'à {max}. Cours : {price} roubles."
+gpu3485717804.take_all,Prendre tous les bitcoins
+gpu3485717804.take_one,Prendre un bitcoin
+gpu3485717804.next,Prochain bitcoin dans {min} min
+gpu3485717804.stopped,Pleine. Le minage est arrêté.
+gpu3485717804.no_card,Aucune carte graphique installée
 gpu3485717804.install,Installer une carte graphique
 gpu3485717804.full,Station complète
 gpu3485717804.hand_in,Remettre la station de minage
-gpu3485717804.no_space,Pas assez de place dans ton sac. Je te garde le reste.
+gpu3485717804.no_space,Pas assez de place dans le sac. Le reste demeure dans la station.
 gpu3485717804.find,Où trouver une station de minage ?
 gpu3485717804.find_a,"Va voir l'immeuble d'appartements à Zakov. Il y a une station dans l'une des pièces, mais je ne sais ni laquelle ni à quel étage. Fais attention au rez-de-chaussée : Dvornik rôde autour des pièces du milieu avec un fusil à pompe. On en trouve parfois aussi dans les boîtes d'électronique."
 gpu3485717804.again,Ça vaut le coup de retourner aux appartements ?
 gpu3485717804.again_a,"Il y traîne encore de vieilles stations. Si tu repasses, cherche-en une. Avec un peu de chance, il y reste une carte graphique ou un bitcoin."
 gpu3485717804.mine,Comment fonctionne le minage ?
-gpu3485717804.mine_a,"La station mine pendant que tu joues, en raid comme au bunker. Un cycle dure environ 45 minutes et chaque carte installée rapporte 1 BTC. Tu es payé à ton retour au bunker. Les bitcoins non récupérés ne s'accumulent pas, alors passe avant la fin du cycle suivant."
+gpu3485717804.mine_a,"La station mine pendant que tu joues, en raid comme au bunker. Une carte met environ 45 minutes pour un bitcoin, dix cartes environ 15. La station dans ta chambre ne contient que 2 à 5 bitcoins selon les cartes. Une fois pleine, elle s'arrête, alors vide-la de temps en temps."
 gpu3485717804.sell,Que faire des bitcoins ?
 gpu3485717804.sell_a,"Le cours change à chaque cycle, entre 100 000 et 400 000 roubles. Vends quand il est haut, ou fabrique une clé USB Bitcoin pour garantir 250 000 roubles."

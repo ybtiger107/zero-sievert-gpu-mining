@@ -14,17 +14,21 @@ gpu3485717804.ask,Ho qualche domanda.
 gpu3485717804.bye,Addio.
 gpu3485717804.hello_none,Portami un impianto di mining e lo installerò nella tua stanza.
 gpu3485717804.hello_empty,L'impianto è pronto. Portami una scheda grafica e comincerà a estrarre.
-gpu3485717804.hello,L'impianto è in funzione. Schede grafiche: {n}/10. Bitcoin da ritirare: {btc}. Prezzo: {price} rubli.
-gpu3485717804.collect,Ritira i bitcoin
+gpu3485717804.hello,L'impianto è in funzione. Schede grafiche: {n}/10. Produce un bitcoin ogni {min} minuti e ne contiene fino a {max}. Prezzo: {price} rubli.
+gpu3485717804.take_all,Prendi tutti i bitcoin
+gpu3485717804.take_one,Prendi un bitcoin
+gpu3485717804.next,Prossimo bitcoin tra {min} min
+gpu3485717804.stopped,Pieno. L'estrazione è ferma.
+gpu3485717804.no_card,Nessuna scheda grafica installata
 gpu3485717804.install,Installa scheda grafica
 gpu3485717804.full,Impianto al completo
 gpu3485717804.hand_in,Consegna l'impianto
-gpu3485717804.no_space,Non hai abbastanza spazio nella borsa. Ti tengo io il resto.
+gpu3485717804.no_space,Non c'è abbastanza spazio nella borsa. Il resto rimane nell'impianto.
 gpu3485717804.find,Dove trovo un impianto di mining?
 gpu3485717804.find_a,"Prova al complesso residenziale di Zakov. In una delle stanze c'è un impianto, ma non so in quale né a che piano. Attento al piano terra: Dvornik si aggira tra le stanze centrali con un fucile a pompa. A volte se ne trova uno anche nelle casse di componenti elettronici."
 gpu3485717804.again,Vale la pena tornare agli appartamenti?
 gpu3485717804.again_a,"Lì ci sono ancora vecchi impianti. Se ripassi, cercane uno. Con un po' di fortuna c'è rimasta una scheda grafica o un bitcoin."
 gpu3485717804.mine,Come funziona il mining?
-gpu3485717804.mine_a,"Estrae mentre giochi, sia nei raid sia nel bunker. Un ciclo dura circa 45 minuti e ogni scheda installata rende 1 BTC. Vieni pagato quando torni nel bunker. I bitcoin non ritirati non si accumulano, quindi passa a prenderli prima della fine del ciclo successivo."
+gpu3485717804.mine_a,"Estrae mentre giochi, sia nei raid sia nel bunker. Una scheda impiega circa 45 minuti per un bitcoin, dieci schede circa 15. L'impianto nella tua stanza contiene solo da 2 a 5 bitcoin, a seconda delle schede. Quando è pieno si ferma, quindi svuotalo ogni tanto."
 gpu3485717804.sell,Cosa faccio con i bitcoin?
 gpu3485717804.sell_a,"Il prezzo cambia a ogni ciclo, tra 100.000 e 400.000 rubli. Vendi quando è alto, oppure crea una chiavetta USB Bitcoin per bloccare 250.000 rubli."

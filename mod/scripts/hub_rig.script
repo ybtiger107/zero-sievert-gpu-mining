@@ -1,5 +1,6 @@
--- The rig in the bunker. It only shows the installed level and whether Bitcoin
--- is ready; everything is done with the technician beside it.
+-- The rig in the player's room. It shows the installed cards and whether it holds
+-- Bitcoin, and is used with the [F] prompt like a person: it opens a screen to
+-- take the Bitcoin out. Cards are installed by the technician.
 let level = 0;
 while (level <= 10) {
     SpriteLoad("rig chest " + String(level), "sprite/rig_chest_" + String(level) + ".png", 1, 0, 16, 16);
@@ -30,4 +31,92 @@ ObjectSetScript("btc_obj", "step_normal_event", func(_inst) {
     }
     _inst.sprite_index = SpriteGet(sprite_id);
     _inst.visible = true;
+});
+
+-- The prompt belongs to the room, so it is added on every Hub entry and when the
+-- rig is handed in.
+ScriptExpose("GpuMining3485717804AddRigPrompt", func() {
+    let is_installed = ScriptGet("GpuMining3485717804IsInstalled");
+    if (is_installed() == false) {
+        return;
+    }
+    InteractableAdd("gpu3485717804_hub_rig", 320, 900, 24, Translate("gpu3485717804.rig"), func(_id, _player) {
+        let open_store = ScriptGet("GpuMining3485717804OpenStore");
+        open_store();
+    });
+});
+
+ScriptExpose("GpuMining3485717804OpenStore", func() {
+    let level = FileDataRead("gpu_mining_3485717804_max_rig_level");
+    let title = Translate("gpu3485717804.rig") + " " + String(level) + "/10";
+    let tiles = [];
+    if (level <= 0) {
+        ArrayPush(tiles, { id : "status", name : Translate("gpu3485717804.no_card"), sprite : "rig 0", locked : true });
+    } else {
+        let get_progress = ScriptGet("GpuMining3485717804GetProgress");
+        let rig_speed = ScriptGet("GpuMining3485717804RigSpeed");
+        let rig_capacity = ScriptGet("GpuMining3485717804RigCapacity");
+        let progress = get_progress();
+        let stored = FileDataRead("gpu_mining_3485717804_pending_btc");
+        let capacity = rig_capacity(level);
+        ArrayPush(tiles, {
+            id : "all",
+            name : Translate("gpu3485717804.take_all") + " (" + String(stored) + "/" + String(capacity) + ")",
+            sprite : "btc sprite",
+            locked : stored <= 0
+        });
+        ArrayPush(tiles, {
+            id : "one",
+            name : Translate("gpu3485717804.take_one"),
+            sprite : "btc sprite",
+            locked : stored <= 0
+        });
+        let status = Translate("gpu3485717804.stopped");
+        if (stored < capacity) {
+            -- 3600 steps are one minute.
+            let minutes = Ceil((162000 - progress.steps) / rig_speed(level) / 3600);
+            status = StringReplaceAll(Translate("gpu3485717804.next"), "{min}", String(minutes));
+        }
+        ArrayPush(tiles, { id : "status", name : status, sprite : "rig " + String(level), locked : true });
+    }
+    PickerOpen({
+        title : title,
+        tiles : tiles,
+        on_pick : func(tile_id, tab_id, coat_id) {
+            let take_btc = ScriptGet("GpuMining3485717804TakeBtc");
+            if (tile_id == "all") {
+                take_btc(100);
+            }
+            if (tile_id == "one") {
+                -- Show the rig again while there is more to take.
+                if (take_btc(1) and FileDataRead("gpu_mining_3485717804_pending_btc") > 0) {
+                    let open_store = ScriptGet("GpuMining3485717804OpenStore");
+                    open_store();
+                }
+            }
+        }
+    });
+});
+
+-- Takes up to count BTC out of the rig. BTC does not stack, so it goes into the
+-- bag one by one; what does not fit stays in the rig. Returns false then.
+ScriptExpose("GpuMining3485717804TakeBtc", func(count) {
+    let stored = FileDataRead("gpu_mining_3485717804_pending_btc");
+    let wanted = Min(count, stored);
+    let taken = 0;
+    let has_space = true;
+    while (taken < wanted and has_space) {
+        has_space = InventoryAdd({ item : "btc", quantity : 1 });
+        if (has_space) {
+            taken += 1;
+        }
+    }
+    if (taken > 0) {
+        FileDataWrite("gpu_mining_3485717804_pending_btc", Clamp(stored - taken, 0, 100));
+    }
+    if (taken < wanted) {
+        ShowMessage(Translate("gpu3485717804.no_space"));
+        return false;
+    }
+    return true;
 });

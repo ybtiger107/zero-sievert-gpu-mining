@@ -113,10 +113,13 @@ if GPU_MINING:
     technician = script("technician.script")
     apartment = script("apartment_rig.script")
 
-    for needle in ("Clamp(progress_steps + 1, 0, 162000)", "progress_steps >= 162000",
-                   "progress_steps < 162000"):
-        if needle not in init:
-            errors.append(f"cycle threshold check missing: {needle}")
+    # Mining speed: 45 minutes with one card, 15 with ten, evenly spaced factors.
+    speeds = re.search(r"let speeds = \[([^\]]+)\]", init)
+    speeds = [float(v) for v in speeds.group(1).split(",")] if speeds else []
+    if len(speeds) != 11 or speeds[0] != 0 or any(abs(speeds[n] - 3 ** ((n - 1) / 9)) > 1e-4 for n in range(1, 11)):
+        errors.append("mining speeds are not 3^((n-1)/9)")
+    if "let capacities = [0, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5]" not in init:
+        errors.append("rig capacities changed")
     if "RandomRange(100000, 400000)" not in init:
         errors.append("BTC settlement price range is not 100000..400000")
     if 'ItemSetPriceValue("btc_usb", 250000)' not in items:
@@ -156,21 +159,27 @@ if GPU_MINING:
         writes = re.findall(r'FileDataWrite\(\s*"([^"]+)"', body)
         if writes != ["gpu_mining_3485717804_progress"]:
             errors.append(f"step callback writes {writes}, expected only the progress checkpoint")
-        for needle in ("progress.unsaved >= 600", "GameIsInRaid() == false",
-                       'StructSet(progress, "steps", next_progress_steps)'):
+        for needle in ("progress.unsaved >= 600", 'StructSet(progress, "steps", next_steps)',
+                       "next_steps -= 162000", "< rig_capacity(level)"):
             if needle not in body:
                 errors.append(f"step checkpoint policy missing: {needle}")
-    # Pending BTC is held by the technician: never cleared on Hub entry, only
+        # Nothing may be written in a raid.
+        guard = body.find("if (GameIsInRaid()) {\n        return;")
+        if guard < 0 or guard > min(body.find("FileDataWrite"), body.find("store_mined(progress)")):
+            errors.append("step callback can write in a raid")
+    # Pending BTC is the rig's store: never cleared on Hub entry, only
     # reduced by what went into the bag.
     if re.search(r'FileDataWrite\(\s*"gpu_mining_3485717804_pending_btc",\s*0\s*\)', raw):
         errors.append("pending BTC is cleared unconditionally")
     writers = [p.name for p in scripts
                if re.search(r'FileDataWrite\(\s*"gpu_mining_3485717804_pending_btc"', p.read_text(encoding="utf-8"))]
-    if sorted(writers) != ["init.script", "technician.script"]:
+    if sorted(writers) != ["hub_rig.script", "init.script"]:
         errors.append(f"pending BTC is written in {writers}")
     for needle in ('has_space = InventoryAdd({ item : "btc", quantity : 1 })',
-                   'FileDataWrite("gpu_mining_3485717804_pending_btc", Clamp(remaining_btc, 0, 100))',
-                   'FileDataWrite("gpu_mining_3485717804_max_rig_level", Clamp(level + 1, 0, 10))',
+                   'FileDataWrite("gpu_mining_3485717804_pending_btc", Clamp(stored - taken, 0, 100))'):
+        if needle not in hub_rig:
+            errors.append(f"taking BTC out of the rig missing: {needle}")
+    for needle in ('FileDataWrite("gpu_mining_3485717804_max_rig_level", Clamp(level + 1, 0, 10))',
                    'FileDataWrite("gpu_mining_3485717804_installed", 1)'):
         if needle not in technician:
             errors.append(f"technician hand-over missing: {needle}")
@@ -244,8 +253,6 @@ if GPU_MINING:
     used = set(re.findall(r'Translate\("([^"]+)"\)', raw))
     if used != set(english):
         errors.append(f"text keys used and defined differ: {sorted(used ^ set(english))}")
-    if "Clamp(Max(outstanding_btc, active_mining_level), 0, 100)" not in init:
-        errors.append("settlement does not refill the outstanding reward to the active level")
     if "{ version : 1, steps : numeric_steps, mirror : numeric_steps, unsaved : 0 }" not in init:
         errors.append("progress struct migration from the numeric key missing")
 

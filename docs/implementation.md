@@ -9,8 +9,8 @@ Version 2.0.0 was checked statically against game 1.5.2 (build 27653889). It has
 - `mod/init.script`: exposed state helpers, canonical-state migration, mining step, Hub settlement, and spawning of the bunker rig and technician.
 - `mod/scripts/item.script`: GPU, BTC, and BTC USB definitions; loot tables; trader stock; recipes.
 - `mod/scripts/rig.script`: `miner_0` through `miner_10`.
-- `mod/scripts/hub_rig.script`: the rig shown in the bunker (`btc_obj`).
-- `mod/scripts/technician.script`: technician, conversation, rig screen, hand-in and Bitcoin collection.
+- `mod/scripts/hub_rig.script`: the rig in the bunker (`btc_obj`), its `[F]` prompt and the screen to take Bitcoin out.
+- `mod/scripts/technician.script`: technician, conversation and hand-in of the rig and graphics cards.
 - `mod/scripts/apartment_rig.script`: the rig chest in the Zakov apartments.
 - `mod/scripts/languages.script`, `mod/lang/`: text in 14 languages.
 - `tools/static_check.py`: static regression checks; not part of the Workshop payload.
@@ -43,9 +43,7 @@ The spot is west of the table in the room below the bar, chosen by the maintaine
 
 The sprite combines the vanilla 99PZCX armor (`s_pg_m3_idle`) and HFY Backpack (`s_item_backpack5_game`) in `mod/sprite/technician.png`.
 
-The first choice opens a picker showing level and cycle progress. Tiles: collect Bitcoin, install one graphics card, or hand in the rig while none is installed. The screen reopens only while something can still be done.
-
-BTC does not stack, so `InventoryAdd` is called once per BTC and `pending_btc` is reduced by the number that fit. The rest stays with the technician.
+The first choice opens a picker with the level. Tiles: install one graphics card, or hand in the rig while none is installed. The screen reopens only while something can still be done.
 
 The greeting shows the state. The game copies it to each NPC instance, so `text_hello` of the instance is changed too.
 
@@ -66,9 +64,20 @@ Rooms are furnished at random from nine variants per room type. `CollisionWalkab
 
 The game puts instances more than 480x270 pixels from the view to sleep, starting before `map_generated`, and sleeping instances cannot be found by name. Placement on `map_generated` therefore failed in the game. An additive player step chooses the room once per raid and checks twice a second whether its floor can be located. Every way onto a floor locates it, so the chest is there before the player can reach the room.
 
-### Mining and price update
+### Mining and storage
 
-While the rig level is above zero, the mining step increments the authoritative progress once per player normal step until 162,000. The increment only mutates the in-memory progress structure (see State and Persistence). On `enter_hub`, 162,000 steps marks output equal to the active level, resets the structure, the mirror and the numeric key to 0, randomizes BTC price from 100,000 to 400,000, saves it, and applies it immediately. The cycle reset is made in memory before the first settlement write, so that write commits the reset and the reward together. `pending_btc` is set to `Max(outstanding, active level)`: uncollected BTC is kept, and a completed cycle refills the reward to the active level instead of stacking. Hub entry without a completed cycle no longer clears it.
+One BTC takes 162,000 points of progress. The mining step adds `3^((n-1)/9)` points per player step with `n` cards, so the time falls by the same factor (1.13) with every card and a new card never loses progress.
+
+| Cards | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Minutes per BTC | 45.0 | 39.8 | 35.3 | 31.2 | 27.6 | 24.4 | 21.6 | 19.1 | 16.9 | 15.0 |
+| Rig holds | 2 | 2 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 5 |
+
+Mining stops while the rig is full. In the Hub a mined BTC goes to `pending_btc` at once. In a raid it is only counted in memory (`mined` in the progress structure) and stored on the next Hub entry, because nothing may be written during a raid. An older save with a completed, unsettled cycle still gets that cycle's old reward once.
+
+The rig in the bunker has an `InteractableAdd` row at `(320, 900)`, radius 24, that opens a picker: take all, take one, and the minutes to the next BTC. BTC does not stack, so `InventoryAdd` is called once per BTC and `pending_btc` is reduced by the number that fit.
+
+The BTC price is rolled again (100,000 to 400,000) on the first Hub entry after a BTC was mined. A redesign is planned.
 
 ### Loot chances and decay
 
@@ -84,10 +93,10 @@ BTC uses the persisted dynamic value, which is restored explicitly after item cr
 | --- | --- |
 | Rig in the bunker | `installed` and `max_rig_level` in FileData; the found rig is a barter item handed in once |
 | Active-play progress | Additive player step callback mutates the namespaced progress structure |
-| Higher tier yields more | A completed cycle refills pending BTC to at least the rig level |
-| Cycle-based volatile price | `RandomRange(100000, 400000)` on hub finalization |
+| More cards yield more | Mining speed `3^((n-1)/9)` and storage of 2 to 5 BTC |
+| Cycle-based volatile price | `RandomRange(100000, 400000)` on the first Hub entry after a BTC was mined |
 | Fixed-value risk control | BTC USB recipe and 250,000₽ item value |
-| Visible ready state | Separate `rig chest ... btc` sprites and the technician's greeting |
+| Visible ready state | Separate `rig chest ... btc` sprites and the rig screen |
 
 ## State and Persistence
 
@@ -101,12 +110,12 @@ Canonical `FileDataRead`/`FileDataWrite` keys use Real values:
 - `gpu_mining_3485717804_pending_btc` (`0..100`)
 - `gpu_mining_3485717804_btc_price` (`100000..400000`)
 
-Authoritative progress is the Struct `gpu_mining_3485717804_progress` = `{version: 1, steps: 0..162000, mirror, unsaved}`. `state_version` stays `1`: it still governs the scalar keys shared with earlier versions, and the progress authority has its own `version` field, so no scalar schema bump is needed.
+Authoritative progress is the Struct `gpu_mining_3485717804_progress` = `{version: 1, steps: 0..162000, mirror, unsaved, mined, price_due}`. `mirror` and the numeric key are always whole numbers. `state_version` stays `1`: it still governs the scalar keys shared with earlier versions, and the progress authority has its own `version` field, so no scalar schema bump is needed.
 
 - Each eligible step uses `StructSet` on the structure returned by a fresh `FileDataRead`; it never calls `FileDataWrite`. The structure is never cached across callbacks, so no reference survives a save-slot change.
-- Hub checkpoint: when `unsaved` reaches 600 eligible steps, or the cycle reaches 162,000, and `GameIsInRaid()` is false, `unsaved` is reset and the structure is written once. Counting is by eligible mining steps, not wall time, and `unsaved` lives in the per-slot structure.
+- Hub checkpoint: when `unsaved` reaches 600 eligible steps, or a BTC is mined, and `GameIsInRaid()` is false, `unsaved` is reset and the structure is written once. Counting is by eligible mining steps, not wall time, and `unsaved` lives in the per-slot structure.
 - Raids: no progress write. Native extraction and death carry the live structure into the Hub; Lose Progress and Exit restores the native departure snapshot.
-- `enter_hub`: if `steps != mirror` or `unsaved != 0`, sets `mirror = steps`, `unsaved = 0` and writes the numeric key and the structure (Hub-entry checkpoint). Settlement at 162,000 sets steps, mirror, unsaved and the numeric key to 0 in the same callback.
+- `enter_hub`: if `steps != mirror` or `unsaved != 0`, sets `mirror = steps`, `unsaved = 0` and writes the numeric key and the structure (Hub-entry checkpoint).
 - Normal saves serialize the live structure (Windows evidence), so Save Progress and Exit keeps the latest value.
 
 Migration: when the structure is missing or invalid it is created from the normalized numeric key, after the existing legacy migration for saves without `state_version`. When `numeric != mirror`, an older mod version changed the numeric key after the last mirror, so the numeric value is adopted. Repeated initialization writes nothing. Normalization writes a scalar only when its normalized value differs.
