@@ -11,7 +11,7 @@ Build `26535665` displayed game version `1.4.13`. Its bundled API 3 reference de
 | Published `btc_obj` | Two reads in create; kill counter and pending each step, plus up to five level reads for sprites | `Time BTC kill` per step until handoff completes, including every retry while the cached NPC is missing; a counter reset and `btc log` on handoff |
 | Restored init and `player_spawn` | No direct FileData access | No direct writes; spawn creates the worker |
 | Restored initialize helper | Version plus five legacy or five canonical values | Six numeric writes on migration, with version last; five unconditional normalization writes on subsequent Hub entries |
-| Restored worker | Version, seen, max level, and progress if level is positive; scans up to 11 inventory item IDs | Initialize if the version is missing. Write seen/max on discovery or upgrade. At `4623dfe`, write progress once per positive-level worker step, including when already capped |
+| Restored worker | Version, seen, max level, and progress if level is positive; scans up to 11 inventory item IDs | Initialize if the version is missing. Write seen/max on discovery or upgrade. At `9d2fa1e`, write progress once per positive-level worker step, including when already capped |
 | Restored `enter_hub` | Initialize, reapply price, sync Rig, read progress and seen | Three settlement writes (pending, progress reset, price), or one pending clear on an incomplete visit, plus any normalization and Rig changes |
 | Restored `btc_obj` | Pending and level each step for sprites | No FileData writes; handoff flags and counter live on the instance |
 
@@ -19,7 +19,7 @@ The Windows Workshop payload matched all 52 tracked files at `workshop-baseline-
 
 ## Correction
 
-`bc0f0ae` skips the worker progress write when the clamped next value equals the stored value. For one active worker at exactly 162,000, source-level progress calls go from one per step to zero until settlement. Below the cap there is still one call per progress-changing step. The fix uses the existing per-step FileData state and adds no checkpoint window. Migration, settlement, pricing, the historical maximum, and NPC-to-chest handoff use the same paths. The Hub normalization and pending-clear writes remain candidates for a separate change. The existing checker and 15 modeled progress boundary cases passed; the correction also passed the measured settlement and legacy migration cases below.
+`07a5297` skips the worker progress write when the clamped next value equals the stored value. For one active worker at exactly 162,000, source-level progress calls go from one per step to zero until settlement. Below the cap there is still one call per progress-changing step. The fix uses the existing per-step FileData state and adds no checkpoint window. Migration, settlement, pricing, the historical maximum, and NPC-to-chest handoff use the same paths. The Hub normalization and pending-clear writes remain candidates for a separate change. The existing checker and 15 modeled progress boundary cases passed; the correction also passed the measured settlement and legacy migration cases below.
 
 ## Windows measurements
 
@@ -27,12 +27,12 @@ GetProcessIoCounters sampled total logical game-process writes. The slot JSON an
 
 | Runtime | Seconds | Write operations | Logical bytes | Slot evidence |
 | --- | ---: | ---: | ---: | --- |
-| Exact bc0f0ae, migrated legacy Rig 10, outdoor Hub at about 16–17 FPS | 5.019 | 133,129 | 753,623,543 | 102,407 → 102,489; 1,308,644-byte file mtime advanced |
+| Exact 07a5297, migrated legacy Rig 10, outdoor Hub at about 16–17 FPS | 5.019 | 133,129 | 753,623,543 | 102,407 → 102,489; 1,308,644-byte file mtime advanced |
 | Same slot and build paused | 5.017 | 22 | 3,446 | Progress and mtime unchanged |
-| 4623dfe with temporary 161,999-step/Rig 1 seed, Hub at cap | 5.006 | 61,754 | 322,319,651 | 162,000 at both ends; 153,090-byte file mtime advanced |
-| bc0f0ae with the same seed, Hub at cap | 5.003 | 630 | 9,611 | Same progress and size; mtime unchanged |
+| 9d2fa1e with temporary 161,999-step/Rig 1 seed, Hub at cap | 5.006 | 61,754 | 322,319,651 | 162,000 at both ends; 153,090-byte file mtime advanced |
+| 07a5297 with the same seed, Hub at cap | 5.003 | 630 | 9,611 | Same progress and size; mtime unchanged |
 
-The active run confirms write amplification and the controlled cap run verifies the guard. Exact physical writes, individual serialized sizes, and the reported 1.5 MB/frame remain unverified. Legacy level 10 and price 199,895 migrated. Loading the seeded cap with exact bc0f0ae settled one pending BTC for Rig 1 and rerolled the price from 100,000 to 234,491. Save and reload without collection cleared pending BTC while retaining the price. Chest contents and collection were not observed.
+The active run confirms write amplification and the controlled cap run verifies the guard. Exact physical writes, individual serialized sizes, and the reported 1.5 MB/frame remain unverified. Legacy level 10 and price 199,895 migrated. Loading the seeded cap with exact 07a5297 settled one pending BTC for Rig 1 and rerolled the price from 100,000 to 234,491. Save and reload without collection cleared pending BTC while retaining the price. Chest contents and collection were not observed.
 
 ## Checkpoint prerequisite
 
@@ -123,10 +123,10 @@ Four-worker comparison (v6): `player_spawn` ran with the player at `(0, 0)`, so 
 
 | Check | Result |
 | --- | --- |
-| `e9d1566` additive callback | Hub 103087→103207 and playable Forest (3264,3632) 103759→103879: delta 120 each |
+| `1a253c4` additive callback | Hub 103087→103207 and playable Forest (3264,3632) 103759→103879: delta 120 each |
 | Migration, slot 3 numeric 103292 | Structure created with steps = mirror = 103292; 103580→103700, unsaved 408 |
 | Active Hub logical writes | 40.018 s: 14,071 operations, 36,975,850 bytes (0.92 MB/s); disk steps 103892→106292, only at 600-step multiples; numeric key unchanged |
-| Per-step baseline (`bc0f0ae`, same slot) | 5.019 s: 133,129 operations, 753,623,543 bytes (150 MB/s) at 16–17 FPS |
+| Per-step baseline (`07a5297`, same slot) | 5.019 s: 133,129 operations, 753,623,543 bytes (150 MB/s) at 16–17 FPS |
 | Forced kill in Hub | Disk steps 107492 = 103292 + 7×600, unsaved 0; reload resumed at 107492 with mirror synced |
 | Playable Forest | 108926→109046 delta 120, unsaved 954, no raid write |
 | Lose Progress and Exit | Reload resumed at the native departure value 108179 |
@@ -142,16 +142,16 @@ Not run with this exact build: native extraction and genuine death (earlier prob
 
 Windows 1.4.13, Mod API 3, build 26535665, slot 3 (Rig level 10). The candidates were installed as the local `GPU Mining System`. A separate `GPU Diag Events` mod logged events into its own per-slot FileData, so it did not take over the production event slots. Evidence: `C:\projects\_backups\zero-sievert-2026-11-12\gpu-v8`.
 
-| Check (`84add0e`) | Result |
+| Check (`a6ec2e5`) | Result |
 | --- | --- |
 | Extraction | Forest unsaved 2471 (no raid write); `raid_extracted` 130152; Hub 130680 with mirror = numeric = steps; F6 delta 120; reload 131116 |
 | Death (rookie bandits) | `player_death` 133447; Hub 133658 with mirror synchronized; F6 delta 120 |
 
 The player keeps stepping on the exit and death screens. That is why Hub values exceed the event values.
 
-Pending BTC loss with `84add0e`: settlement put 10 BTC into chest instance 200682 (`loot_generated` listed 10 `btc` entries). The player took 3. After Save Progress and Exit and a reload, `pending_btc` was 0, the new chest 200922 was generated with 0 items, and the 7 BTC were gone. Every Hub entry generated a new chest instance, and no earlier chest reappeared. Taking an item fires `item_acquired btc x1`; putting it back fires `item_removed` and `item_dropped` with the same chest instance; reopening reports `first_open` false.
+Pending BTC loss with `a6ec2e5`: settlement put 10 BTC into chest instance 200682 (`loot_generated` listed 10 `btc` entries). The player took 3. After Save Progress and Exit and a reload, `pending_btc` was 0, the new chest 200922 was generated with 0 items, and the 7 BTC were gone. Every Hub entry generated a new chest instance, and no earlier chest reappeared. Taking an item fires `item_acquired btc x1`; putting it back fires `item_removed` and `item_dropped` with the same chest instance; reopening reports `first_open` false.
 
-| Check (ledger, `8226533` logic) | Result |
+| Check (ledger, `6df1519` logic) | Result |
 | --- | --- |
 | Settlement | pending 10, price changed once |
 | Take 2, return 1 | pending 9 |
