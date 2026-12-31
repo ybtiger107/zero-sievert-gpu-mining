@@ -73,19 +73,19 @@ One BTC takes 162,000 points of progress. The mining step adds `3^((n-1)/9)` poi
 | Minutes per BTC | 45.0 | 39.8 | 35.3 | 31.2 | 27.6 | 24.4 | 21.6 | 19.1 | 16.9 | 15.0 |
 | Rig holds | 2 | 2 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 5 |
 
-Mining stops while the rig is full. In the Hub a mined BTC goes to `pending_btc` at once. In a raid it is only counted in memory (`mined` in the progress structure) and stored on the next Hub entry, because nothing may be written during a raid. An older save with a completed, unsettled cycle still gets that cycle's old reward once.
+The rig only mines during raids (versions 1.x also mined in the bunker) and stops while it is full. A mined BTC is counted in memory (`mined` in the progress structure) and moved to `pending_btc` on the next Hub entry, because nothing may be written during a raid. An older save with a completed, unsettled cycle still gets that cycle's old reward once.
 
 The rig in the bunker has an `InteractableAdd` row at `(320, 900)`, radius 24, that opens a picker: take all, take one, and the minutes to the next BTC. BTC does not stack, so `InventoryAdd` is called once per BTC and `pending_btc` is reduced by the number that fit.
 
 ### Lights
 
-Five `gpu3485717804_rig_light` objects stand on the five cards of the second shelf, where the ready light of 1.x was: green for a stored BTC, blinking green for the one being mined, blue for a free place, blinking red for a place the current number of cards does not provide. Without a card the light sits on a dark holder. `btc_obj` works out the frames and passes them over the player instance.
+Five `gpu3485717804_rig_light` objects stand on the five cards of the second shelf, where the ready light of 1.x was: green for a stored BTC, blinking green for the next one, blue for a free place, blinking red for a place the current number of cards does not provide. Without a card the light sits on a dark holder. `btc_obj` works out the frames and passes them over the player instance.
 
 ### Price
 
 BTC inside the rig follows the price; its value is fixed when it is taken out. The price is one of 31 steps from 100,000 to 400,000. A value belongs to an item definition, so there is one item per step, `btc3485717804_10` to `btc3485717804_40`. BTC found elsewhere (`btc`) is always worth 250,000, as is the USB wallet, which can no longer be made.
 
-The price changes on Hub entry after at least five minutes (18,000 steps) in raids, counted in `price_due`. Reloading a save or stepping in and out of a raid does not change it.
+The price changes on Hub entry after at least 15 minutes (54,000 steps) in raids, counted in `price_due`. Reloading a save or stepping in and out of a raid does not change it.
 
 This limits speculation to the 2 to 5 BTC in the rig, and waiting costs mining time once it is full. In a simulation with a new price per visit, always taking everything earned 5 to 9% less than the best possible timing, while waiting only for the top tenth of prices earned 60 to 70% less.
 
@@ -118,7 +118,6 @@ Canonical `FileDataRead`/`FileDataWrite` keys use Real values:
 Authoritative progress is the Struct `gpu_mining_3485717804_progress` = `{version: 1, steps: 0..162000, mirror, unsaved, mined, price_due}`. `mirror` and the numeric key are always whole numbers. `state_version` stays `1`: it still governs the scalar keys shared with earlier versions, and the progress authority has its own `version` field, so no scalar schema bump is needed.
 
 - Each eligible step uses `StructSet` on the structure returned by a fresh `FileDataRead`; it never calls `FileDataWrite`. The structure is never cached across callbacks, so no reference survives a save-slot change.
-- Hub checkpoint: when `unsaved` reaches 600 eligible steps, or a BTC is mined, and `GameIsInRaid()` is false, `unsaved` is reset and the structure is written once. Counting is by eligible mining steps, not wall time, and `unsaved` lives in the per-slot structure.
 - Raids: no progress write. Native extraction and death carry the live structure into the Hub; Lose Progress and Exit restores the native departure snapshot.
 - `enter_hub`: if `steps != mirror` or `unsaved != 0`, sets `mirror = steps`, `unsaved = 0` and writes the numeric key and the structure (Hub-entry checkpoint).
 - Normal saves serialize the live structure (Windows evidence), so Save Progress and Exit keeps the latest value.
@@ -127,7 +126,7 @@ Migration: when the structure is missing or invalid it is created from the norma
 
 Downgrade: handing in a rig also sets `rig_seen`, so version 1.1 still shows the bunker rig and mines at the saved level. Older versions ignore the structure and continue from the numeric mirror, which equals progress at the last Hub entry or settlement. Progress made after that under this version is lost on downgrade. If the older version then changes the numeric key, upgrading again adopts it. An older version that ends exactly on the old mirror value is indistinguishable and the structure wins.
 
-Durability: a Hub process kill or crash can lose up to about 600 eligible steps after the last completed checkpoint. A raid crash loses progress since the last game-managed durable save. Interrupted or corrupted disk writes are not handled.
+Durability: progress only changes in raids and is written on Hub entry. A raid crash loses progress since the last game-managed durable save. Interrupted or corrupted disk writes are not handled.
 
 On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values are rounded and clamped to their supported ranges. `Rig made` sets the canonical flag only when it equals `true` or `1`, and a positive migrated Rig level also sets that flag. An in-range `btc price` is rounded; otherwise the minimum default remains. This is key-specific normalization, not general type validation. Canonical state wins after the version key exists. On later canonical loads, `rig_seen` is normalized to numeric `0` or `1`, and a positive normalized `max_rig_level` forces it to `1` without fabricating a Rig level. The migration cannot recover pending BTC already erased by the published implementation. `Time BTC kill`, `Bitcoin NPC spawned`, `Bitcoin OBJ spawned`, and `btc log` are not migrated or used.
 

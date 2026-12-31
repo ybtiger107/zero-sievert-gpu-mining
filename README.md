@@ -20,7 +20,7 @@ The player searches for scarce hardware, commits money and materials to upgrades
 1. Find a mining rig. While the player has none, one is in a random room of the apartment block in Zakov, on either floor. Electronics boxes can also hold one (1%).
 2. Hand it in to the mining technician in the bunker, once.
 3. Find, buy, or craft GPUs and hand them in: one card is one level, up to 10.
-4. Mine during active gameplay: a BTC takes 45 minutes with one card and 15 with ten.
+4. Mine during raids: a BTC takes 45 minutes of raid time with one card and 15 with ten.
 5. Take the BTC out of the rig in the player's room, all at once or one by one. The rig stops when it is full.
 6. Taking BTC out fixes its value at the current price. Sell it any time after that.
 
@@ -37,7 +37,7 @@ The player searches for scarce hardware, commits money and materials to upgrades
 ## Core Invariants
 
 - The mining rig is found as an item and stands in the bunker once handed in. It is not a hideout module.
-- Progress requires an installed rig with at least one GPU and accumulated active play; offline real time is not promised.
+- Progress requires an installed rig with at least one GPU and time in raids; the bunker does not count and offline real time is not promised.
 - More cards mine faster and let the rig hold more BTC.
 - The price only matters for the 2 to 5 BTC in the rig, so it cannot be beaten by hoarding, and taking everything at once is never far from the best choice.
 - Hardware and direct BTC drops remain rare enough to support a long-term progression loop.
@@ -56,7 +56,7 @@ Version 2.0.0 replaces the crafting-table upgrades and the kill-an-NPC reward ch
 - Version 2.0.0 passed static checks only. In-game verification is pending.
 - The rig stops mining when it is full.
 - Rigs upgraded in earlier versions (`miner_1` to `miner_10`) lose their sale value, because their level already counts for the bunker rig.
-- Mining counts game steps during active play, not elapsed time.
+- Mining counts game steps during raids, not elapsed time.
 
 ## In-game language support
 

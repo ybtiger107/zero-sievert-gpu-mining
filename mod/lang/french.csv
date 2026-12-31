@@ -15,11 +15,11 @@ gpu3485717804.ask,J'ai quelques questions.
 gpu3485717804.bye,Au revoir.
 gpu3485717804.hello_none,Apporte-moi une station de minage et je l'installerai dans ta chambre.
 gpu3485717804.hello_empty,La station est prête. Apporte-moi une carte graphique et elle commencera à miner.
-gpu3485717804.hello,"La station tourne. Cartes graphiques : {n}/10. Ça fait un bitcoin toutes les {min} minutes, et la station en contient jusqu'à {max}. Cours : {price} roubles."
+gpu3485717804.hello,"La station tourne. Cartes graphiques : {n}/10. Ça fait un bitcoin toutes les {min} minutes de raid, et la station en contient jusqu'à {max}. Cours : {price} roubles."
 gpu3485717804.take_all,Prendre tous les bitcoins
 gpu3485717804.take_one,Prendre un bitcoin
 gpu3485717804.price,Cours du bitcoin : {price} roubles
-gpu3485717804.next,Prochain bitcoin dans {min} min
+gpu3485717804.next,Prochain bitcoin après {min} min de raid
 gpu3485717804.stopped,Pleine. Le minage est arrêté.
 gpu3485717804.no_card,Aucune carte graphique installée
 gpu3485717804.install,Installer une carte graphique
@@ -31,6 +31,6 @@ gpu3485717804.find_a,"Va voir l'immeuble d'appartements à Zakov. Il y a une sta
 gpu3485717804.again,Ça vaut le coup de retourner aux appartements ?
 gpu3485717804.again_a,"Il y traîne encore de vieilles stations. Si tu repasses, cherche-en une. Avec un peu de chance, il y reste une carte graphique ou un bitcoin."
 gpu3485717804.mine,Comment fonctionne le minage ?
-gpu3485717804.mine_a,"La station mine pendant que tu joues, en raid comme au bunker. Une carte met environ 45 minutes pour un bitcoin, dix cartes environ 15. La station dans ta chambre ne contient que 2 à 5 bitcoins selon les cartes. Une fois pleine, elle s'arrête, alors vide-la de temps en temps."
+gpu3485717804.mine_a,"La station ne mine que pendant tes raids ; au bunker, elle est au repos. Une carte met environ 45 minutes pour un bitcoin, dix cartes environ 15. La station dans ta chambre ne contient que 2 à 5 bitcoins selon les cartes. Une fois pleine, elle s'arrête, alors vide-la de temps en temps."
 gpu3485717804.sell,Que faire des bitcoins ?
 gpu3485717804.sell_a,"Tant que les bitcoins sont dans la station, leur cours varie entre 100 000 et 400 000 roubles. Quand tu en retires un, sa valeur est fixée au cours du moment. Le cours change pendant que tu es en raid. N'attends pas trop le cours parfait : une station pleine cesse de miner. Les bitcoins trouvés ailleurs valent toujours 250 000."

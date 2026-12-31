@@ -15,11 +15,11 @@ gpu3485717804.ask,Ich habe ein paar Fragen.
 gpu3485717804.bye,Bis dann.
 gpu3485717804.hello_none,"Bring mir ein Mining-Rig, dann baue ich es in deinem Zimmer auf."
 gpu3485717804.hello_empty,"Das Rig ist bereit. Bring mir eine Grafikkarte, dann fängt es an zu schürfen."
-gpu3485717804.hello,"Das Rig läuft. Grafikkarten: {n}/10. Das ergibt alle {min} Minuten einen Bitcoin, und das Rig fasst bis zu {max}. Kurs: {price} Rubel."
+gpu3485717804.hello,"Das Rig läuft. Grafikkarten: {n}/10. Das ergibt einen Bitcoin je {min} Minuten auf Raids, und das Rig fasst bis zu {max}. Kurs: {price} Rubel."
 gpu3485717804.take_all,Alle Bitcoins nehmen
 gpu3485717804.take_one,Einen Bitcoin nehmen
 gpu3485717804.price,Bitcoin-Kurs: {price} Rubel
-gpu3485717804.next,Nächster Bitcoin in {min} Min.
+gpu3485717804.next,Nächster Bitcoin nach {min} Min. auf Raids
 gpu3485717804.stopped,Voll. Das Mining steht still.
 gpu3485717804.no_card,Keine Grafikkarte eingebaut
 gpu3485717804.install,Grafikkarte einbauen
@@ -31,6 +31,6 @@ gpu3485717804.find_a,"Versuch es im Wohnblock in Sakow. In einem der Zimmer steh
 gpu3485717804.again,"Lohnt es sich, noch einmal zum Wohnblock zu gehen?"
 gpu3485717804.again_a,"Dort stehen immer noch alte Rigs herum. Wenn du wieder vorbeikommst, such danach. Mit etwas Glück steckt noch eine Grafikkarte oder ein Bitcoin drin."
 gpu3485717804.mine,Wie funktioniert das Mining?
-gpu3485717804.mine_a,"Es schürft, während du spielst, im Raid und im Bunker. Eine Karte braucht etwa 45 Minuten für einen Bitcoin, zehn Karten etwa 15. Das Rig in deinem Zimmer fasst je nach Karten nur 2 bis 5 Bitcoins. Ist es voll, bleibt es stehen, also nimm ab und zu welche heraus."
+gpu3485717804.mine_a,"Es schürft nur, während du auf Raids bist; im Bunker ruht es. Eine Karte braucht etwa 45 Minuten für einen Bitcoin, zehn Karten etwa 15. Das Rig in deinem Zimmer fasst je nach Karten nur 2 bis 5 Bitcoins. Ist es voll, bleibt es stehen, also nimm ab und zu welche heraus."
 gpu3485717804.sell,Was mache ich mit Bitcoins?
 gpu3485717804.sell_a,"Solange Bitcoins im Rig sind, schwankt ihr Kurs zwischen 100.000 und 400.000 Rubel. Nimmst du einen heraus, wird sein Wert zum aktuellen Kurs festgelegt. Der Kurs ändert sich, während du auf Raids bist. Warte nicht zu lange auf den perfekten Kurs: Ein volles Rig hört auf zu schürfen. Anderswo gefundene Bitcoins sind immer 250.000 wert."

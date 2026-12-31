@@ -18,7 +18,7 @@ ObjectSetScript("btc_obj", "create_event", func(_inst) {
 
 -- Lights on the five cards of the second shelf, from the left:
 --   green         a Bitcoin is stored
---   green, blinks the next Bitcoin is being mined
+--   green, blinks the next Bitcoin, mined during raids
 --   blue          free, mined after that
 --   red, blinks   not available with this number of cards
 -- The rig works out what they show; the light objects read it from the player.

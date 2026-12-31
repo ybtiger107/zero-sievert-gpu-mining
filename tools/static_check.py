@@ -120,8 +120,8 @@ if GPU_MINING:
         errors.append("mining speeds are not 3^((n-1)/9)")
     if "let capacities = [0, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5]" not in init:
         errors.append("rig capacities changed")
-    if "IrandomRange(10, 40) * 10000" not in init or "progress.price_due >= 18000" not in init:
-        errors.append("BTC price is not 100000..400000 in steps of 10000 after five minutes in raids")
+    if "IrandomRange(10, 40) * 10000" not in init or "progress.price_due >= 54000" not in init:
+        errors.append("BTC price is not 100000..400000 in steps of 10000 after 15 minutes in raids")
     # The value of a BTC is fixed when it leaves the rig; a found one is 250000.
     if 'ItemSetPriceValue("btc"' in init or 'ItemSetPriceValue("btc", 250000)' not in items:
         errors.append("the value of found BTC is not fixed at 250000")
@@ -164,16 +164,13 @@ if GPU_MINING:
     if step:
         body = init[step.end():init.find("\n});", step.end())]
         writes = re.findall(r'FileDataWrite\(\s*"([^"]+)"', body)
-        if writes != ["gpu_mining_3485717804_progress"]:
-            errors.append(f"step callback writes {writes}, expected only the progress checkpoint")
-        for needle in ("progress.unsaved >= 600", 'StructSet(progress, "steps", next_steps)',
-                       "next_steps -= 162000", "< rig_capacity(level)"):
+        if writes or "store_mined" in body:
+            errors.append(f"step callback writes {writes}: it may only change the structure in memory")
+        if "if (GameIsInRaid() == false) {\n        return;" not in body[:200]:
+            errors.append("mining is not limited to raids")
+        for needle in ('StructSet(progress, "steps", next_steps)', "next_steps -= 162000", ">= rig_capacity(level)"):
             if needle not in body:
-                errors.append(f"step checkpoint policy missing: {needle}")
-        # Nothing may be written in a raid.
-        guard = body.find("if (GameIsInRaid()) {\n        StructSet(progress, \"price_due\", progress.price_due + 1);\n        return;")
-        if guard < 0 or guard > min(body.find("FileDataWrite"), body.find("store_mined(progress)")):
-            errors.append("step callback can write in a raid")
+                errors.append(f"mining step missing: {needle}")
     # Pending BTC is the rig's store: never cleared on Hub entry, only
     # reduced by what went into the bag.
     if re.search(r'FileDataWrite\(\s*"gpu_mining_3485717804_pending_btc",\s*0\s*\)', raw):

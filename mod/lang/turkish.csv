@@ -15,11 +15,11 @@ gpu3485717804.ask,Birkaç sorum var.
 gpu3485717804.bye,Hoşça kal.
 gpu3485717804.hello_none,"Bana bir madencilik sistemi getir, odana kurayım."
 gpu3485717804.hello_empty,"Sistem hazır. Bana bir ekran kartı getir, kazmaya başlasın."
-gpu3485717804.hello,Sistem çalışıyor. Ekran kartı: {n}/10. Her {min} dakikada bir Bitcoin çıkarıyor ve sistemde en fazla {max} tane birikiyor. Fiyat: {price} ruble.
+gpu3485717804.hello,Sistem çalışıyor. Ekran kartı: {n}/10. Baskında geçen her {min} dakikada bir Bitcoin çıkarıyor ve sistemde en fazla {max} tane birikiyor. Fiyat: {price} ruble.
 gpu3485717804.take_all,Tüm Bitcoin'leri al
 gpu3485717804.take_one,Bir Bitcoin al
 gpu3485717804.price,Bitcoin fiyatı: {price} ruble
-gpu3485717804.next,Sonraki Bitcoin: {min} dk
+gpu3485717804.next,Sonraki Bitcoin: baskında {min} dk
 gpu3485717804.stopped,Dolu. Madencilik durdu.
 gpu3485717804.no_card,Takılı ekran kartı yok
 gpu3485717804.install,Ekran kartı tak
@@ -31,6 +31,6 @@ gpu3485717804.find_a,"Zakov'daki apartman blokunu dene. Odalardan birinde bir si
 gpu3485717804.again,Apartmanlara tekrar gitmeye değer mi?
 gpu3485717804.again_a,Orada hâlâ eski sistemler var. Yine yolun düşerse bir bak. Şansın varsa üzerinde bir ekran kartı ya da Bitcoin kalmıştır.
 gpu3485717804.mine,Madencilik nasıl işliyor?
-gpu3485717804.mine_a,"Sen oynarken hem baskınlarda hem sığınakta kazar. Bir kart bir Bitcoin'i yaklaşık 45 dakikada, on kart yaklaşık 15 dakikada çıkarır. Odandaki sistem kart sayısına göre yalnızca 2 ila 5 Bitcoin tutar. Dolunca durur, bu yüzden ara sıra boşalt."
+gpu3485717804.mine_a,"Yalnızca sen baskındayken kazar; sığınakta durur. Bir kart bir Bitcoin'i yaklaşık 45 dakikada, on kart yaklaşık 15 dakikada çıkarır. Odandaki sistem kart sayısına göre yalnızca 2 ila 5 Bitcoin tutar. Dolunca durur, bu yüzden ara sıra boşalt."
 gpu3485717804.sell,Bitcoin ile ne yapmalıyım?
 gpu3485717804.sell_a,"Bitcoin sistemdeyken fiyatı 100.000 ile 400.000 ruble arasında değişir. Birini aldığın anda değeri o anki fiyattan sabitlenir. Fiyat, sen baskındayken değişir. Kusursuz fiyatı çok bekleme: dolu sistem kazmayı bırakır. Başka yerde bulduğun Bitcoin her zaman 250.000 eder."

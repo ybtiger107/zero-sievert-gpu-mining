@@ -15,11 +15,11 @@ gpu3485717804.ask,Ho qualche domanda.
 gpu3485717804.bye,Addio.
 gpu3485717804.hello_none,Portami un impianto di mining e lo installerò nella tua stanza.
 gpu3485717804.hello_empty,L'impianto è pronto. Portami una scheda grafica e comincerà a estrarre.
-gpu3485717804.hello,L'impianto è in funzione. Schede grafiche: {n}/10. Produce un bitcoin ogni {min} minuti e ne contiene fino a {max}. Prezzo: {price} rubli.
+gpu3485717804.hello,L'impianto è in funzione. Schede grafiche: {n}/10. Produce un bitcoin ogni {min} minuti di raid e ne contiene fino a {max}. Prezzo: {price} rubli.
 gpu3485717804.take_all,Prendi tutti i bitcoin
 gpu3485717804.take_one,Prendi un bitcoin
 gpu3485717804.price,Prezzo del bitcoin: {price} rubli
-gpu3485717804.next,Prossimo bitcoin tra {min} min
+gpu3485717804.next,Prossimo bitcoin dopo {min} min di raid
 gpu3485717804.stopped,Pieno. L'estrazione è ferma.
 gpu3485717804.no_card,Nessuna scheda grafica installata
 gpu3485717804.install,Installa scheda grafica
@@ -31,6 +31,6 @@ gpu3485717804.find_a,"Prova al complesso residenziale di Zakov. In una delle sta
 gpu3485717804.again,Vale la pena tornare agli appartamenti?
 gpu3485717804.again_a,"Lì ci sono ancora vecchi impianti. Se ripassi, cercane uno. Con un po' di fortuna c'è rimasta una scheda grafica o un bitcoin."
 gpu3485717804.mine,Come funziona il mining?
-gpu3485717804.mine_a,"Estrae mentre giochi, sia nei raid sia nel bunker. Una scheda impiega circa 45 minuti per un bitcoin, dieci schede circa 15. L'impianto nella tua stanza contiene solo da 2 a 5 bitcoin, a seconda delle schede. Quando è pieno si ferma, quindi svuotalo ogni tanto."
+gpu3485717804.mine_a,"Estrae solo mentre sei in raid; nel bunker è a riposo. Una scheda impiega circa 45 minuti per un bitcoin, dieci schede circa 15. L'impianto nella tua stanza contiene solo da 2 a 5 bitcoin, a seconda delle schede. Quando è pieno si ferma, quindi svuotalo ogni tanto."
 gpu3485717804.sell,Cosa faccio con i bitcoin?
 gpu3485717804.sell_a,"Finché i bitcoin sono nell'impianto, il prezzo varia tra 100.000 e 400.000 rubli. Quando ne prendi uno, il suo valore resta fisso al prezzo di quel momento. Il prezzo cambia mentre sei in raid. Non aspettare troppo quello perfetto: un impianto pieno smette di estrarre. I bitcoin trovati altrove valgono sempre 250.000."

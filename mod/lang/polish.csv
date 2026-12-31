@@ -15,11 +15,11 @@ gpu3485717804.ask,Mam kilka pytań.
 gpu3485717804.bye,Na razie.
 gpu3485717804.hello_none,"Przynieś mi koparkę, a ustawię ją w twoim pokoju."
 gpu3485717804.hello_empty,"Koparka jest gotowa. Przynieś kartę graficzną, a zacznie wydobywać."
-gpu3485717804.hello,"Koparka działa. Karty graficzne: {n}/10. To jeden bitcoin co {min} min, a w koparce mieści się ich do {max}. Kurs: {price} rubli."
+gpu3485717804.hello,"Koparka działa. Karty graficzne: {n}/10. To jeden bitcoin co {min} min na rajdach, a w koparce mieści się ich do {max}. Kurs: {price} rubli."
 gpu3485717804.take_all,Weź wszystkie bitcoiny
 gpu3485717804.take_one,Weź jednego bitcoina
 gpu3485717804.price,Kurs bitcoina: {price} rubli
-gpu3485717804.next,Następny bitcoin za {min} min
+gpu3485717804.next,Następny bitcoin po {min} min na rajdach
 gpu3485717804.stopped,Pełna. Wydobycie stoi.
 gpu3485717804.no_card,Brak karty graficznej
 gpu3485717804.install,Zamontuj kartę graficzną
@@ -31,6 +31,6 @@ gpu3485717804.find_a,"Spróbuj w bloku mieszkalnym w Zakowie. W jednym z pokoi s
 gpu3485717804.again,Warto wracać do tego bloku?
 gpu3485717804.again_a,"Wciąż stoją tam stare koparki. Jeśli będziesz znów w okolicy, poszukaj. Przy odrobinie szczęścia została w niej karta graficzna albo bitcoin."
 gpu3485717804.mine,Jak działa wydobycie?
-gpu3485717804.mine_a,"Koparka pracuje, gdy grasz, na rajdach i w bunkrze. Jedna karta potrzebuje około 45 minut na bitcoina, dziesięć kart około 15. Koparka w twoim pokoju mieści tylko od 2 do 5 bitcoinów, zależnie od kart. Pełna przestaje pracować, więc co jakiś czas ją opróżniaj."
+gpu3485717804.mine_a,"Koparka pracuje tylko wtedy, gdy jesteś na rajdach; w bunkrze stoi. Jedna karta potrzebuje około 45 minut na bitcoina, dziesięć kart około 15. Koparka w twoim pokoju mieści tylko od 2 do 5 bitcoinów, zależnie od kart. Pełna przestaje pracować, więc co jakiś czas ją opróżniaj."
 gpu3485717804.sell,Co zrobić z bitcoinami?
 gpu3485717804.sell_a,"Dopóki bitcoiny są w koparce, ich kurs waha się od 100 000 do 400 000 rubli. Gdy któregoś wyjmiesz, jego wartość zostaje ustalona po kursie z tej chwili. Kurs zmienia się, gdy jesteś na rajdach. Nie czekaj zbyt długo na idealny: pełna koparka przestaje pracować. Bitcoiny znalezione gdzie indziej są zawsze warte 250 000."

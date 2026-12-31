@@ -210,7 +210,7 @@ ScriptExpose("GpuMining3485717804RigCapacity", func(level) {
     return capacities[Clamp(level, 0, 10)];
 });
 
--- Moves mined BTC into the rig's store. Only in the Hub, where writing is safe.
+-- Moves mined BTC into the rig's store. Only on Hub entry, where writing is safe.
 -- The change is made in memory before the first write, so that write commits
 -- both sides together and no BTC can be stored twice.
 ScriptExpose("GpuMining3485717804StoreMinedBtc", func(progress) {
@@ -241,11 +241,16 @@ ScriptExpose("GpuMining3485717804IsInstalled", func() {
 -- registered once at load, does not replace vanilla or other mods' player
 -- callbacks, and runs once per player normal step.
 --
--- Persistence policy: each eligible step only mutates the in-memory progress
--- structure. In the Hub, an explicit checkpoint is written every 600 eligible
--- steps and whenever a BTC is mined. In raids nothing is written; the native
--- extraction, death and abandonment handling decides persistence.
+-- The rig only mines while the player is out on a raid, so waiting in the bunker
+-- earns nothing. Versions 1.x mined in both places.
+--
+-- Persistence policy: a step only mutates the in-memory progress structure and
+-- never writes. The native extraction, death and abandonment handling decides
+-- what is kept, and the next Hub entry saves it.
 ObjectAddScript("obj_player", "step_normal_event", func(_inst) {
+    if (GameIsInRaid() == false) {
+        return;
+    }
     let level = FileDataRead("gpu_mining_3485717804_max_rig_level");
     if (level == undefined) {
         return;
@@ -256,29 +261,18 @@ ObjectAddScript("obj_player", "step_normal_event", func(_inst) {
     let get_progress = ScriptGet("GpuMining3485717804GetProgress");
     let rig_capacity = ScriptGet("GpuMining3485717804RigCapacity");
     let progress = get_progress();
-    if (FileDataRead("gpu_mining_3485717804_pending_btc") + progress.mined < rig_capacity(level)) {
-        let rig_speed = ScriptGet("GpuMining3485717804RigSpeed");
-        let next_steps = progress.steps + rig_speed(level);
-        if (next_steps >= 162000) {
-            next_steps -= 162000;
-            StructSet(progress, "mined", progress.mined + 1);
-        }
-        StructSet(progress, "steps", next_steps);
-        StructSet(progress, "unsaved", progress.unsaved + 1);
-    }
-    if (GameIsInRaid()) {
-        StructSet(progress, "price_due", progress.price_due + 1);
+    StructSet(progress, "price_due", progress.price_due + 1);
+    if (FileDataRead("gpu_mining_3485717804_pending_btc") + progress.mined >= rig_capacity(level)) {
         return;
     }
-    if (progress.mined > 0) {
-        let store_mined = ScriptGet("GpuMining3485717804StoreMinedBtc");
-        store_mined(progress);
-    } else {
-        if (progress.unsaved >= 600) {
-            StructSet(progress, "unsaved", 0);
-            FileDataWrite("gpu_mining_3485717804_progress", progress);
-        }
+    let rig_speed = ScriptGet("GpuMining3485717804RigSpeed");
+    let next_steps = progress.steps + rig_speed(level);
+    if (next_steps >= 162000) {
+        next_steps -= 162000;
+        StructSet(progress, "mined", progress.mined + 1);
     }
+    StructSet(progress, "steps", next_steps);
+    StructSet(progress, "unsaved", progress.unsaved + 1);
 });
 
 -- Hub entry: BTC mined in the raid goes into the rig's store (pending_btc), which
@@ -294,10 +288,10 @@ EventAssignFunction("enter_hub", func() {
         store_mined(progress);
         progress = get_progress();
     }
-    -- The market moves while the player is away: a new price after at least five
+    -- The market moves while the player is away: a new price after at least 15
     -- minutes in raids, in steps of 10,000. Loading a save or walking in and out
     -- of a raid does not change it.
-    if (progress.price_due >= 18000) {
+    if (progress.price_due >= 54000) {
         StructSet(progress, "price_due", 0);
         FileDataWrite("gpu_mining_3485717804_btc_price", IrandomRange(10, 40) * 10000);
         FileDataWrite("gpu_mining_3485717804_progress", progress);

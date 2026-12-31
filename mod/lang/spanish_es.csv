@@ -15,11 +15,11 @@ gpu3485717804.ask,Tengo algunas preguntas.
 gpu3485717804.bye,Adiós.
 gpu3485717804.hello_none,Tráeme un equipo de minería y lo instalaré en tu habitación.
 gpu3485717804.hello_empty,El equipo está listo. Tráeme una tarjeta gráfica y empezará a minar.
-gpu3485717804.hello,El equipo está en marcha. Tarjetas gráficas: {n}/10. Produce un bitcoin cada {min} minutos y guarda hasta {max}. Precio: {price} rublos.
+gpu3485717804.hello,El equipo está en marcha. Tarjetas gráficas: {n}/10. Produce un bitcoin por cada {min} minutos de incursión y guarda hasta {max}. Precio: {price} rublos.
 gpu3485717804.take_all,Coger todos los bitcoines
 gpu3485717804.take_one,Coger un bitcoin
 gpu3485717804.price,Precio del bitcoin: {price} rublos
-gpu3485717804.next,Siguiente bitcoin en {min} min
+gpu3485717804.next,Siguiente bitcoin tras {min} min de incursión
 gpu3485717804.stopped,Lleno. La minería se ha detenido.
 gpu3485717804.no_card,No hay tarjetas gráficas instaladas
 gpu3485717804.install,Instalar tarjeta gráfica
@@ -31,6 +31,6 @@ gpu3485717804.find_a,"Prueba en el edificio de apartamentos de Zakov. Hay un equ
 gpu3485717804.again,¿Merece la pena volver a los apartamentos?
 gpu3485717804.again_a,"Allí todavía quedan equipos viejos. Si vuelves a pasar, busca uno. Con suerte, tendrá una tarjeta gráfica o un bitcoin."
 gpu3485717804.mine,¿Cómo funciona la minería?
-gpu3485717804.mine_a,"Mina mientras juegas, tanto en las incursiones como en el búnker. Una tarjeta tarda unos 45 minutos en sacar un bitcoin; diez tarjetas, unos 15. El equipo de tu habitación solo guarda de 2 a 5 bitcoines, según las tarjetas. Cuando se llena, se detiene, así que vacíalo de vez en cuando."
+gpu3485717804.mine_a,"Solo mina mientras estás de incursión; en el búnker descansa. Una tarjeta tarda unos 45 minutos en sacar un bitcoin; diez tarjetas, unos 15. El equipo de tu habitación solo guarda de 2 a 5 bitcoines, según las tarjetas. Cuando se llena, se detiene, así que vacíalo de vez en cuando."
 gpu3485717804.sell,¿Qué hago con los bitcoines?
 gpu3485717804.sell_a,"Mientras los bitcoines están en el equipo, su precio se mueve entre 100.000 y 400.000 rublos. Al sacar uno, su valor queda fijado al precio de ese momento. El precio cambia mientras estás de incursión. No esperes demasiado al precio perfecto: un equipo lleno deja de minar. Los bitcoines que encuentres en otros sitios siempre valen 250.000."
