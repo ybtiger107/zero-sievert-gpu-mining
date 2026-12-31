@@ -83,11 +83,21 @@ Five `gpu3485717804_rig_light` objects stand on the five cards of the second she
 
 ### Price
 
-BTC inside the rig follows the price; its value is fixed when it is taken out. The price is one of 31 steps from 100,000 to 400,000. A value belongs to an item definition, so there is one item per step, `btc3485717804_10` to `btc3485717804_40`. BTC found elsewhere (`btc`) is always worth 250,000, as is the USB wallet, which can no longer be made.
+BTC inside the rig follows the price; its value is fixed when it is taken out. The price is one of 13 steps from 80,000 to 200,000. A value belongs to an item definition, so there is one item per step, `btc3485717804_8` to `btc3485717804_20`. BTC found elsewhere (`btc`) is always worth 140,000. The USB wallet can no longer be made and keeps its 250,000.
 
 The price changes on Hub entry for every 45 minutes (162,000 steps) in raids, counted in `price_due`; the rest counts for the next change. Reloading a save or stepping in and out of a raid does not change it.
 
-This limits speculation to the 2 to 5 BTC in the rig, and waiting costs mining time once it is full. In a simulation with a new price per visit, always taking everything earned 5 to 9% less than the best possible timing, while waiting only for the top tenth of prices earned 60 to 70% less.
+This limits speculation to the 2 to 5 BTC in the rig, and waiting costs mining time once it is full. In a simulation with 25-minute raids, the best possible timing earned 4 to 5% more than always taking everything, while taking only at the top prices earned about 60% less.
+
+### Economy
+
+Traders pay 25% of an item's value on the standard, survivor and hunter difficulties and share 50,000 rubles of cash per day. Player reports put a good late raid at 130,000 to 140,000 rubles. The values were set together for 25-minute raids and 5 (ordinary) or 11 (farming) electronics boxes per raid, which are assumptions:
+
+- The highest BTC price, 200,000, sells for 50,000: the traders' cash of one day, so every BTC can be sold.
+- Mining adds about 15% to late raid income with one card and 45% with ten.
+- A card (400,000) sells for 100,000. Installing it earns more after about 10 raid hours.
+- A card needs the parts of about 37 electronics boxes. Crafting and selling cards adds about 2,000 rubles per box, against 3,000 for the box itself.
+- From the first card to ten takes about 34 ordinary or 20 farming raids; most cards are crafted, about a fifth are found.
 
 ### Loot chances and decay
 
@@ -113,7 +123,7 @@ Canonical `FileDataRead`/`FileDataWrite` keys use Real values:
 - `gpu_mining_3485717804_max_rig_level` (`0..10`)
 - `gpu_mining_3485717804_installed` (`1` once a rig was handed in; absent before)
 - `gpu_mining_3485717804_pending_btc` (`0..100`)
-- `gpu_mining_3485717804_btc_price` (`100000..400000`)
+- `gpu_mining_3485717804_btc_price` (`80000..200000`; prices of 1.x are scaled into this range once)
 
 Authoritative progress is the Struct `gpu_mining_3485717804_progress` = `{version: 1, steps: 0..162000, mirror, unsaved, mined, price_due}`. `mirror` and the numeric key are always whole numbers. `state_version` stays `1`: it still governs the scalar keys shared with earlier versions, and the progress authority has its own `version` field, so no scalar schema bump is needed.
 
@@ -141,7 +151,7 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 
 ## Custom IDs
 
-- Items: `gpu`, `btc`, `btc3485717804_10` … `btc3485717804_40`, `btc_usb`, `miner_0` … `miner_10`
+- Items: `gpu`, `btc`, `btc3485717804_8` … `btc3485717804_20`, `btc_usb`, `miner_0` … `miner_10`
 - NPC and speaker: `gpu3485717804_technician`
 - Objects: `btc_obj`, `gpu3485717804_rig_light`, `gpu3485717804_rig_view`; chests `gpu3485717804_rig`, `gpu3485717804_old_rig`
 - Numerous sprite names such as `gpu sprite`, `rig 10`, and `rig light`

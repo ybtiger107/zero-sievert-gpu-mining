@@ -190,7 +190,7 @@ ScriptExpose("GpuMining3485717804TakeBtc", func(count) {
     let stored = FileDataRead("gpu_mining_3485717804_pending_btc");
     let wanted = Min(count, stored);
     let price = FileDataRead("gpu_mining_3485717804_btc_price");
-    let item_id = "btc3485717804_" + String(Clamp(Round(price / 10000), 10, 40));
+    let item_id = "btc3485717804_" + String(Clamp(Round(price / 10000), 8, 20));
     let taken = 0;
     let has_space = true;
     while (taken < wanted and has_space) {

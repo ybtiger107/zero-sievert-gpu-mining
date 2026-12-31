@@ -2,7 +2,7 @@ Descriptor,Text
 gpu3485717804.gpu,Scheda grafica
 gpu3485717804.gpu_desc,Scheda grafica ad alte prestazioni. Installala in un impianto di mining per estrarre bitcoin.
 gpu3485717804.btc,Bitcoin
-gpu3485717804.btc_desc,Un bitcoin trovato fuori dal tuo impianto. Il suo valore è fisso a 250.000 rubli.
+gpu3485717804.btc_desc,Un bitcoin trovato fuori dal tuo impianto. Il suo valore è fisso a 140.000 rubli.
 gpu3485717804.locked,Ritirato dal tuo impianto a {price} rubli. Il suo valore non cambia più.
 gpu3485717804.usb,Chiavetta Bitcoin
 gpu3485717804.usb_desc,Un portafoglio USB di una versione precedente con 1 BTC del valore di 250.000 rubli.
@@ -33,4 +33,4 @@ gpu3485717804.again_a,"Lì ci sono ancora vecchi impianti. Se ripassi, cercane u
 gpu3485717804.mine,Come funziona il mining?
 gpu3485717804.mine_a,"Estrae solo mentre sei in raid; nel bunker è a riposo. Una scheda impiega circa 45 minuti per un bitcoin, dieci schede circa 15. L'impianto nella tua stanza contiene solo da 2 a 5 bitcoin, a seconda delle schede. Quando è pieno si ferma, quindi svuotalo ogni tanto."
 gpu3485717804.sell,Cosa faccio con i bitcoin?
-gpu3485717804.sell_a,"Finché i bitcoin sono nell'impianto, il prezzo varia tra 100.000 e 400.000 rubli. Quando ne prendi uno, il suo valore resta fisso al prezzo di quel momento. Il prezzo cambia ogni 45 minuti passati in raid. Non aspettare troppo quello perfetto: un impianto pieno smette di estrarre. I bitcoin trovati altrove valgono sempre 250.000."
+gpu3485717804.sell_a,"Finché i bitcoin sono nell'impianto, il prezzo varia tra 80.000 e 200.000 rubli. Quando ne prendi uno, il suo valore resta fisso al prezzo di quel momento. Il prezzo cambia ogni 45 minuti passati in raid. Non aspettare troppo quello perfetto: un impianto pieno smette di estrarre. I bitcoin trovati altrove valgono sempre 140.000."

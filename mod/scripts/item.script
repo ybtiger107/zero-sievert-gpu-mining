@@ -3,7 +3,7 @@ ItemBarterCreate("gpu");
 ItemSetName("gpu", "Graphics Card");
 ItemSetDescription("gpu" , "This GPU is the most powerful GPU ever made, bringing game-changing capabilities to gamers and creators. Tackle the most advanced models and most challenging creative workloads with unprecedented AI horsepower." );
 ItemSetWeight("gpu" , 2 );
-ItemSetPriceValue("gpu", 2000000);
+ItemSetPriceValue("gpu", 400000);
 ItemSetStackLimit("gpu", 1);
 
 --gpu sprite
@@ -15,9 +15,9 @@ ItemSetSpriteIngame("gpu","gpu sprite");
 --Bitcoin base
 ItemBarterCreate("btc");
 ItemSetName("btc", "Bitcoin");
-ItemSetDescription("btc" , "A Bitcoin found outside your rig, worth 250,000 rubles." );
+ItemSetDescription("btc" , "A Bitcoin found outside your rig, worth 140,000 rubles." );
 ItemSetWeight("btc" , 0 );
-ItemSetPriceValue("btc", 250000);
+ItemSetPriceValue("btc", 140000);
 ItemSetStackLimit("btc", 1);
 
 --btc sprite
@@ -25,10 +25,10 @@ SpriteLoad("btc sprite","sprite/btc.png",1,0,0,0);
 ItemSetSpriteInventory("btc","btc sprite");
 ItemSetSpriteIngame("btc","btc sprite");
 
--- Bitcoin taken out of the rig: one item per price from 100,000 to 400,000 in
+-- Bitcoin taken out of the rig: one item per price from 80,000 to 200,000 in
 -- steps of 10,000, because the value belongs to the item.
-let price_step = 10;
-while (price_step <= 40) {
+let price_step = 8;
+while (price_step <= 20) {
     let locked_id = "btc3485717804_" + String(price_step);
     ItemBarterCreate(locked_id);
     ItemSetName(locked_id, "Bitcoin (" + String(price_step * 10) + ",000)");
@@ -75,16 +75,14 @@ ChestAddSpecialItem("bag","btc",0.61);
 -- Trader add Items
 TraderAddItem( "bar", "gpu", 1, 0)
 
--- GPU recipe
+-- GPU recipe. Everything comes from electronics boxes; about 37 of them hold the
+-- parts for one card.
 CraftingRecipeCreate(CraftingType_Extras,Base_Module_None,0,[
-    ["wires",40],
-    ["power_outlet",20],
-    ["usb", 16],
-    ["cpu",16],
-    ["power_bank",8],
-    ["ram",8],
-    ["military_circuit",8],
-    ["ssd",8],
-    ["gameboy",10],
-    ["gamestation",10]
+    ["military_circuit",3],
+    ["ram",3],
+    ["cpu",4],
+    ["ssd",2],
+    ["power_bank",1],
+    ["fan",4],
+    ["wires",8]
 ],["gpu",1]);

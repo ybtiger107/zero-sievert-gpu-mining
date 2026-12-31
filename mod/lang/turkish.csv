@@ -2,7 +2,7 @@ Descriptor,Text
 gpu3485717804.gpu,Ekran kartı
 gpu3485717804.gpu_desc,Yüksek performanslı bir ekran kartı. Bitcoin kazmak için madencilik sistemine tak.
 gpu3485717804.btc,Bitcoin
-gpu3485717804.btc_desc,Sisteminin dışında bulunan bir Bitcoin. Değeri 250.000 rublede sabittir.
+gpu3485717804.btc_desc,Sisteminin dışında bulunan bir Bitcoin. Değeri 140.000 rublede sabittir.
 gpu3485717804.locked,Fiyat {price} rubleyken sisteminden alındı. Değeri artık değişmez.
 gpu3485717804.usb,Bitcoin USB belleği
 gpu3485717804.usb_desc,Eski bir sürümden kalma USB cüzdan. İçinde 250.000 ruble değerinde 1 BTC var.
@@ -33,4 +33,4 @@ gpu3485717804.again_a,Orada hâlâ eski sistemler var. Yine yolun düşerse bir 
 gpu3485717804.mine,Madencilik nasıl işliyor?
 gpu3485717804.mine_a,"Yalnızca sen baskındayken kazar; sığınakta durur. Bir kart bir Bitcoin'i yaklaşık 45 dakikada, on kart yaklaşık 15 dakikada çıkarır. Odandaki sistem kart sayısına göre yalnızca 2 ila 5 Bitcoin tutar. Dolunca durur, bu yüzden ara sıra boşalt."
 gpu3485717804.sell,Bitcoin ile ne yapmalıyım?
-gpu3485717804.sell_a,"Bitcoin sistemdeyken fiyatı 100.000 ile 400.000 ruble arasında değişir. Birini aldığın anda değeri o anki fiyattan sabitlenir. Fiyat, baskında geçirdiğin her 45 dakikada bir değişir. Kusursuz fiyatı çok bekleme: dolu sistem kazmayı bırakır. Başka yerde bulduğun Bitcoin her zaman 250.000 eder."
+gpu3485717804.sell_a,"Bitcoin sistemdeyken fiyatı 80.000 ile 200.000 ruble arasında değişir. Birini aldığın anda değeri o anki fiyattan sabitlenir. Fiyat, baskında geçirdiğin her 45 dakikada bir değişir. Kusursuz fiyatı çok bekleme: dolu sistem kazmayı bırakır. Başka yerde bulduğun Bitcoin her zaman 140.000 eder."

@@ -30,8 +30,8 @@ The player searches for scarce hardware, commits money and materials to upgrades
 - A guaranteed mining rig in the Zakov apartments while the player has none. Later visits find an old rig there that may hold a graphics card (3%) or BTC (20%).
 - GPU, BTC, and BTC USB items, recipes, loot, values, and sprites.
 - Persistent mining time, rig level, ready output, and BTC price.
-- BTC in the rig follows a price between 100,000₽ and 400,000₽ that changes while the player raids; taking it out fixes its value.
-- BTC found elsewhere is worth 250,000₽.
+- BTC in the rig follows a price between 80,000₽ and 200,000₽ that changes while the player raids; taking it out fixes its value.
+- BTC found elsewhere is worth 140,000₽.
 - The bunker rig shows its cards, holds 2 to 5 BTC and is emptied by the player.
 
 ## Core Invariants
@@ -45,7 +45,7 @@ The player searches for scarce hardware, commits money and materials to upgrades
 
 ## Balance and Progression
 
-The published implementation uses ten GPU upgrades, 15 to 45 minutes per BTC, rare loot chances, a 2,000,000₽ GPU value, variable BTC, and 250,000₽ for found BTC. These numbers are balance choices and may be tuned after compatibility is restored.
+The published implementation uses ten GPU upgrades, 15 to 45 minutes per BTC, rare loot chances, a 400,000₽ GPU value, variable BTC, and 140,000₽ for found BTC. These numbers are balance choices and may be tuned after compatibility is restored.
 
 ## Current Implementation Summary
 

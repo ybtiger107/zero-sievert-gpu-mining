@@ -2,7 +2,7 @@ Descriptor,Text
 gpu3485717804.gpu,Tarjeta gráfica
 gpu3485717804.gpu_desc,Tarjeta gráfica de alto rendimiento. Instálala en un equipo de minería para minar bitcoins.
 gpu3485717804.btc,Bitcoin
-gpu3485717804.btc_desc,"Un bitcoin encontrado fuera de tu equipo. Su valor es fijo: 250,000 rublos."
+gpu3485717804.btc_desc,"Un bitcoin encontrado fuera de tu equipo. Su valor es fijo: 140,000 rublos."
 gpu3485717804.locked,Sacado de tu equipo a {price} rublos. Su valor ya no cambia.
 gpu3485717804.usb,USB de bitcoin
 gpu3485717804.usb_desc,"Una billetera USB de una versión anterior con 1 BTC por valor de 250,000 rublos."
@@ -33,4 +33,4 @@ gpu3485717804.again_a,"Ahí todavía quedan equipos viejos. Si vuelves a pasar, 
 gpu3485717804.mine,¿Cómo funciona la minería?
 gpu3485717804.mine_a,"Solo mina mientras estás de incursión; en el búnker descansa. Una tarjeta tarda unos 45 minutos en sacar un bitcoin; diez tarjetas, unos 15. El equipo de tu habitación solo guarda de 2 a 5 bitcoins, según las tarjetas. Cuando se llena, se detiene, así que vacíalo de vez en cuando."
 gpu3485717804.sell,¿Qué hago con los bitcoins?
-gpu3485717804.sell_a,"Mientras los bitcoins están en el equipo, su precio se mueve entre 100,000 y 400,000 rublos. Al sacar uno, su valor queda fijado al precio de ese momento. El precio cambia cada 45 minutos que pasas de incursión. No esperes demasiado el precio perfecto: un equipo lleno deja de minar. Los bitcoins que encuentres en otros lugares siempre valen 250,000."
+gpu3485717804.sell_a,"Mientras los bitcoins están en el equipo, su precio se mueve entre 80,000 y 200,000 rublos. Al sacar uno, su valor queda fijado al precio de ese momento. El precio cambia cada 45 minutos que pasas de incursión. No esperes demasiado el precio perfecto: un equipo lleno deja de minar. Los bitcoins que encuentres en otros lugares siempre valen 140,000."

@@ -2,7 +2,7 @@ Descriptor,Text
 gpu3485717804.gpu,Placa de vídeo
 gpu3485717804.gpu_desc,Placa de vídeo de alto desempenho. Instale-a em uma máquina de mineração para minerar bitcoins.
 gpu3485717804.btc,Bitcoin
-gpu3485717804.btc_desc,Um bitcoin encontrado fora da sua máquina. O valor dele é fixo em 250.000 rublos.
+gpu3485717804.btc_desc,Um bitcoin encontrado fora da sua máquina. O valor dele é fixo em 140.000 rublos.
 gpu3485717804.locked,Retirado da sua máquina a {price} rublos. O valor não muda mais.
 gpu3485717804.usb,Pen drive de bitcoin
 gpu3485717804.usb_desc,Uma carteira USB de uma versão anterior com 1 BTC no valor de 250.000 rublos.
@@ -33,4 +33,4 @@ gpu3485717804.again_a,"Ainda há máquinas velhas por lá. Se passar de novo, pr
 gpu3485717804.mine,Como funciona a mineração?
 gpu3485717804.mine_a,"Ela só minera enquanto você está em incursões; no bunker, fica parada. Uma placa leva cerca de 45 minutos por bitcoin; dez placas, cerca de 15. A máquina no seu quarto só guarda de 2 a 5 bitcoins, conforme as placas. Quando enche, ela para, então esvazie-a de vez em quando."
 gpu3485717804.sell,O que faço com os bitcoins?
-gpu3485717804.sell_a,"Enquanto os bitcoins estão na máquina, o preço varia entre 100.000 e 400.000 rublos. Ao retirar um, o valor dele fica fixo no preço daquele momento. O preço muda a cada 45 minutos que você passa em incursões. Não espere demais pelo preço perfeito: uma máquina cheia para de minerar. Bitcoins encontrados em outros lugares sempre valem 250.000."
+gpu3485717804.sell_a,"Enquanto os bitcoins estão na máquina, o preço varia entre 80.000 e 200.000 rublos. Ao retirar um, o valor dele fica fixo no preço daquele momento. O preço muda a cada 45 minutos que você passa em incursões. Não espere demais pelo preço perfeito: uma máquina cheia para de minerar. Bitcoins encontrados em outros lugares sempre valem 140.000."

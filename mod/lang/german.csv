@@ -2,7 +2,7 @@ Descriptor,Text
 gpu3485717804.gpu,Grafikkarte
 gpu3485717804.gpu_desc,"Eine leistungsstarke Grafikkarte. Baue sie in ein Mining-Rig ein, um Bitcoins zu schürfen."
 gpu3485717804.btc,Bitcoin
-gpu3485717804.btc_desc,"Ein Bitcoin, der nicht aus deinem Rig stammt. Sein Wert ist auf 250.000 Rubel festgelegt."
+gpu3485717804.btc_desc,"Ein Bitcoin, der nicht aus deinem Rig stammt. Sein Wert ist auf 140.000 Rubel festgelegt."
 gpu3485717804.locked,Bei einem Kurs von {price} Rubel aus deinem Rig genommen. Der Wert ändert sich nicht mehr.
 gpu3485717804.usb,Bitcoin-USB-Stick
 gpu3485717804.usb_desc,Eine USB-Wallet aus einer früheren Version mit 1 BTC im Wert von 250.000 Rubel.
@@ -33,4 +33,4 @@ gpu3485717804.again_a,"Dort stehen immer noch alte Rigs herum. Wenn du wieder vo
 gpu3485717804.mine,Wie funktioniert das Mining?
 gpu3485717804.mine_a,"Es schürft nur, während du auf Raids bist; im Bunker ruht es. Eine Karte braucht etwa 45 Minuten für einen Bitcoin, zehn Karten etwa 15. Das Rig in deinem Zimmer fasst je nach Karten nur 2 bis 5 Bitcoins. Ist es voll, bleibt es stehen, also nimm ab und zu welche heraus."
 gpu3485717804.sell,Was mache ich mit Bitcoins?
-gpu3485717804.sell_a,"Solange Bitcoins im Rig sind, schwankt ihr Kurs zwischen 100.000 und 400.000 Rubel. Nimmst du einen heraus, wird sein Wert zum aktuellen Kurs festgelegt. Der Kurs ändert sich nach jeweils 45 Minuten auf Raids. Warte nicht zu lange auf den perfekten Kurs: Ein volles Rig hört auf zu schürfen. Anderswo gefundene Bitcoins sind immer 250.000 wert."
+gpu3485717804.sell_a,"Solange Bitcoins im Rig sind, schwankt ihr Kurs zwischen 80.000 und 200.000 Rubel. Nimmst du einen heraus, wird sein Wert zum aktuellen Kurs festgelegt. Der Kurs ändert sich nach jeweils 45 Minuten auf Raids. Warte nicht zu lange auf den perfekten Kurs: Ein volles Rig hört auf zu schürfen. Anderswo gefundene Bitcoins sind immer 140.000 wert."
