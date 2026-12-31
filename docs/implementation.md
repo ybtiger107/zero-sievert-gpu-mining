@@ -58,6 +58,8 @@ On `map_generated` for `MAP_city`, one chest is created in a random ordinary roo
 
 It is a real game chest. Every chest object reads its kind from the instance variable `tipo` when it makes its contents, two steps after creation, so `InstanceCreate` with the object index of any existing box plus a new `tipo` is enough. `tipo` and the staircase below are undocumented.
 
+The game fades chests out without line of sight (`obj_chest_general` step). The object `gpu3485717804_rig_view` draws the chest's current sprite behind it at all times, so the rig is visible through walls.
+
 The game packs interiors below the outdoor map in an order that is not guaranteed, so the floors are located at runtime from the staircase `obj_indoor_specific_city_block_apartment_1st_floor_stair_1` and its `tele_x`/`tele_y`. If it cannot be found, the chest goes to the dead-end alley in the north-east, `(4222, 1484)`.
 
 Rooms are furnished at random from nine variants per room type. `CollisionWalkable` always fails indoors (it only knows the outdoor grid), so each room type has four spots that were checked offline: 32x32 pixels of free floor in all nine variants, reachable from the door.
@@ -124,7 +126,7 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 
 - Items: `gpu`, `btc`, `btc_usb`, `miner_0` … `miner_10`
 - NPC and speaker: `gpu3485717804_technician`
-- Object: `btc_obj`; chests `gpu3485717804_rig`, `gpu3485717804_old_rig`
+- Objects: `btc_obj`, `gpu3485717804_rig_view`; chests `gpu3485717804_rig`, `gpu3485717804_old_rig`
 - Numerous sprite names such as `gpu sprite`, `rig 10`, and `rig chest 10 btc`
 - Persistence keys listed above
 

@@ -112,6 +112,28 @@ ScriptExpose("GpuMining3485717804UpdateOldRig", func(chest) {
     chest.sprite_index = SpriteGet(sprite_id);
 });
 
+-- The game fades chests out while the player has no line of sight to them. This
+-- object draws the chest's current sprite just behind it at all times, so the
+-- rig can be seen through walls like the furniture.
+ObjectCreate("gpu3485717804_rig_view");
+ObjectSetScript("gpu3485717804_rig_view", "create_event", func(_inst) {
+    _inst.visible = false;
+    _inst.gpu_chest = undefined;
+});
+ObjectSetScript("gpu3485717804_rig_view", "step_normal_event", func(_inst) {
+    _inst.visible = false;
+    if (_inst.gpu_chest == undefined) {
+        return;
+    }
+    -- The chest is gone once the rig was taken out.
+    if (InstanceExists(_inst.gpu_chest) == false) {
+        return;
+    }
+    _inst.sprite_index = _inst.gpu_chest.sprite_index;
+    _inst.depth = _inst.gpu_chest.depth + 1;
+    _inst.visible = true;
+});
+
 ObjectAddScript("obj_player", "create_event", func(_inst) {
     _inst.gpu_mining_3485717804_old_rig = undefined;
 });
@@ -148,6 +170,11 @@ EventAssignFunction("map_generated", func(area_id, map_generator, is_authority) 
     chest.tipo = "gpu3485717804_old_rig";
     if (needs_rig()) {
         chest.tipo = "gpu3485717804_rig";
+    }
+    ObjectSpawn("gpu3485717804_rig_view", spot.x, spot.y);
+    let view = GetInstanceOfObject("gpu3485717804_rig_view");
+    if (view != -1) {
+        view.gpu_chest = chest;
     }
 });
 
