@@ -17,8 +17,10 @@ ChestSetItemCount("gpu3485717804_old_rig", 0, 0);
 ChestSetAlwaysSeen("gpu3485717804_old_rig", true);
 ChestSetItemsDecay("gpu3485717804_old_rig", false);
 ChestSetDestroyWhenEmpty("gpu3485717804_old_rig", false);
-ChestAddSpecialItem("gpu3485717804_old_rig", "gpu", 10);
-ChestAddSpecialItem("gpu3485717804_old_rig", "btc", 40);
+-- Rolled separately: card only 3.5%, Bitcoin only 28.5%, both 1.5%, empty 66.5%.
+-- A card is worth about eight Bitcoins, so both average 75,000 to 100,000 rubles.
+ChestAddSpecialItem("gpu3485717804_old_rig", "gpu", 5);
+ChestAddSpecialItem("gpu3485717804_old_rig", "btc", 30);
 
 SpriteLoad("rig loot btc", "sprite/rig_loot_btc.png", 1, 0, 16, 16);
 SpriteLoad("rig loot gpu btc", "sprite/rig_loot_gpu_btc.png", 1, 0, 16, 16);

@@ -54,7 +54,7 @@ The greeting shows the state. The game copies it to each NPC instance, so `text_
 In a raid on Zakov, one chest is created in a random ordinary room of the apartment block: 11 rooms on the ground floor, 13 upstairs. Left out are the four middle rooms of the ground floor (the boss Dvornik always appears in or between them), the quest room and the side entrance room.
 
 - Without a rig installed, in the bag or in the stash: chest `gpu3485717804_rig` with a guaranteed `miner_0`. It disappears once emptied.
-- Otherwise: chest `gpu3485717804_old_rig` with a `gpu` (10%) and a `btc` (40%), rolled separately. Its sprite shows what is still in it: `loot_generated` counts the contents, and `item_acquired` after `container_opened` on that chest updates it.
+- Otherwise: chest `gpu3485717804_old_rig` with a `gpu` (5%) and a `btc` (30%), rolled separately: card only 3.5%, BTC only 28.5%, both 1.5%, empty 66.5%. For comparison, searching every bag, safe and electronics box in Zakov (about 110) finds a card in roughly one raid of six and BTC in two of five. Its sprite shows what is still in it: `loot_generated` counts the contents, and `item_acquired` after `container_opened` on that chest updates it.
 
 It is a real game chest. Every chest object reads its kind from the instance variable `tipo` when it makes its contents, two steps after creation, so `InstanceCreate` with the object index of any existing box plus a new `tipo` is enough. `tipo` and the staircase below are undocumented.
 

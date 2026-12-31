@@ -27,7 +27,7 @@ The player searches for scarce hardware, commits money and materials to upgrades
 ## Core Features
 
 - A mining technician in the bunker who takes the rig and graphics cards and pays out BTC.
-- A guaranteed mining rig in the Zakov apartments while the player has none. Later visits find an old rig there that may hold a graphics card (10%) or BTC (40%).
+- A guaranteed mining rig in the Zakov apartments while the player has none. Later visits find an old rig there that may hold a graphics card (5%) or BTC (30%).
 - GPU, BTC, and BTC USB items, recipes, loot, values, and sprites.
 - Persistent mining time, rig level, ready output, and BTC price.
 - Dynamic BTC price between 100,000₽ and 400,000₽ after a completed cycle.
