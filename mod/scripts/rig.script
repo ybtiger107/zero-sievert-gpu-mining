@@ -16,4 +16,4 @@ while (level <= 10) {
     level += 1;
 }
 
-ChestAddSpecialItem("electronic_box", "miner_0", 2);
+ChestAddSpecialItem("electronic_box", "miner_0", 1);

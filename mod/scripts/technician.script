@@ -22,6 +22,7 @@ SpeakerAddDialogueAction("gpu3485717804_technician", Translate("gpu3485717804.op
 SpeakerAddDialogueChoice("gpu3485717804_technician", DIALOGUE_TYPE_question, Translate("gpu3485717804.ask"));
 SpeakerAddDialogueChoice("gpu3485717804_technician", DIALOGUE_TYPE_back, Translate("gpu3485717804.bye"));
 SpeakerAddQuestion("gpu3485717804_technician", Translate("gpu3485717804.find"), Translate("gpu3485717804.find_a"));
+SpeakerAddQuestion("gpu3485717804_technician", Translate("gpu3485717804.again"), Translate("gpu3485717804.again_a"));
 SpeakerAddQuestion("gpu3485717804_technician", Translate("gpu3485717804.mine"), Translate("gpu3485717804.mine_a"));
 SpeakerAddQuestion("gpu3485717804_technician", Translate("gpu3485717804.sell"), Translate("gpu3485717804.sell_a"));
 

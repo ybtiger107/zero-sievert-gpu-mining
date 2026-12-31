@@ -17,7 +17,7 @@ The player searches for scarce hardware, commits money and materials to upgrades
 
 ## Gameplay / Functional Loop
 
-1. Find a mining rig. While the player has none, one waits in the dead-end alley with the safes in north-east Zakov. Electronics boxes can also hold one (2%).
+1. Find a mining rig. While the player has none, one is in a random room of the apartment block in Zakov, on either floor. Electronics boxes can also hold one (1%).
 2. Hand it in to the mining technician in the bunker, once.
 3. Find, buy, or craft GPUs and hand them in: one card is one level, up to 10.
 4. Accumulate a mining cycle during active gameplay.
@@ -27,7 +27,7 @@ The player searches for scarce hardware, commits money and materials to upgrades
 ## Core Features
 
 - A mining technician in the bunker who takes the rig and graphics cards and pays out BTC.
-- A guaranteed mining rig in Zakov while the player has none.
+- A guaranteed mining rig in the Zakov apartments while the player has none. Later visits find an old rig there that may hold a graphics card (10%) or BTC (40%).
 - GPU, BTC, and BTC USB items, recipes, loot, values, and sprites.
 - Persistent mining time, rig level, ready output, and BTC price.
 - Dynamic BTC price between 100,000₽ and 400,000₽ after a completed cycle.

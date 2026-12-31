@@ -11,13 +11,13 @@
 ScriptExecute("scripts/item.script");
 ScriptExecute("scripts/rig.script");
 
--- Display text. Runs before the scripts that use it.
-ScriptExecute("scripts/languages.script");
-
--- The rig in the bunker, the technician who runs it, and the rig in Zakov
+-- The rig in the bunker and the one in the Zakov apartments
 ScriptExecute("scripts/hub_rig.script");
+ScriptExecute("scripts/apartment_rig.script");
+
+-- Display text of everything above, then the technician, who uses it at once
+ScriptExecute("scripts/languages.script");
 ScriptExecute("scripts/technician.script");
-ScriptExecute("scripts/zakov_rig.script");
 
 -- Initialize canonical state once from the published legacy keys. Canonical
 -- state is validated on later loads without reading legacy state again.

@@ -20,10 +20,10 @@ gpu3485717804.install,Zamontuj kartę graficzną
 gpu3485717804.full,Koparka jest pełna
 gpu3485717804.hand_in,Oddaj koparkę
 gpu3485717804.no_space,Masz za mało miejsca w torbie. Resztę dla ciebie przechowam.
-gpu3485717804.take,Weź koparkę
-gpu3485717804.rig_space,Koparka wymaga wolnego miejsca 3x3 w torbie.
 gpu3485717804.find,Gdzie znajdę koparkę?
-gpu3485717804.find_a,"Spróbuj w Zakowie. Na północnym wschodzie jest ślepa uliczka z sejfami. Dopóki nie masz koparki, jedna tam na ciebie czeka. Czasem trafia się też w skrzynkach na elektronikę."
+gpu3485717804.find_a,"Spróbuj w bloku mieszkalnym w Zakowie. W jednym z pokoi stoi koparka, ale nie wiem, w którym ani na którym piętrze. Uważaj na parterze: Dvornik kręci się ze strzelbą przy środkowych pokojach. Czasem koparka trafia się też w skrzynkach na elektronikę."
+gpu3485717804.again,Warto wracać do tego bloku?
+gpu3485717804.again_a,"Wciąż stoją tam stare koparki. Jeśli będziesz znów w okolicy, poszukaj. Przy odrobinie szczęścia została w niej karta graficzna albo bitcoin."
 gpu3485717804.mine,Jak działa wydobycie?
 gpu3485717804.mine_a,"Koparka pracuje, gdy grasz, na rajdach i w bunkrze. Cykl trwa około 45 minut, a każda zamontowana karta daje 1 BTC. Rozliczenie następuje po powrocie do bunkra. Nieodebrane bitcoiny się nie kumulują, więc odbierz je przed końcem następnego cyklu."
 gpu3485717804.sell,Co zrobić z bitcoinami?

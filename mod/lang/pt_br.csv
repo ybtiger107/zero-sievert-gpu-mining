@@ -20,10 +20,10 @@ gpu3485717804.install,Instalar placa de vídeo
 gpu3485717804.full,Máquina completa
 gpu3485717804.hand_in,Entregar máquina de mineração
 gpu3485717804.no_space,Não há espaço suficiente na sua bolsa. Eu guardo o resto para você.
-gpu3485717804.take,Pegar a máquina de mineração
-gpu3485717804.rig_space,A máquina de mineração precisa de um espaço livre de 3x3 na bolsa.
 gpu3485717804.find,Onde encontro uma máquina de mineração?
-gpu3485717804.find_a,"Tente em Zakov. No nordeste há um beco sem saída com cofres. Enquanto você não tiver uma máquina, haverá uma esperando lá. Às vezes também aparece uma nas caixas de eletrônicos."
+gpu3485717804.find_a,"Tente o bloco de apartamentos em Zakov. Há uma máquina em um dos quartos, mas não sei em qual nem em que andar. Cuidado no térreo: Dvornik ronda os quartos do meio com uma escopeta. Às vezes também aparece uma nas caixas de eletrônicos."
+gpu3485717804.again,Vale a pena voltar aos apartamentos?
+gpu3485717804.again_a,"Ainda há máquinas velhas por lá. Se passar de novo, procure uma. Com sorte, ainda tem uma placa de vídeo ou um bitcoin nela."
 gpu3485717804.mine,Como funciona a mineração?
 gpu3485717804.mine_a,"Ela minera enquanto você joga, nas incursões e no bunker. Um ciclo leva cerca de 45 minutos, e cada placa instalada rende 1 BTC. Você recebe ao voltar para o bunker. Bitcoins não coletados não se acumulam, então pegue-os antes do fim do próximo ciclo."
 gpu3485717804.sell,O que faço com os bitcoins?

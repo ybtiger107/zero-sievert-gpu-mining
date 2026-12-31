@@ -11,7 +11,7 @@ Version 2.0.0 was checked statically against game 1.5.2 (build 27653889). It has
 - `mod/scripts/rig.script`: `miner_0` through `miner_10`.
 - `mod/scripts/hub_rig.script`: the rig shown in the bunker (`btc_obj`).
 - `mod/scripts/technician.script`: technician, conversation, rig screen, hand-in and Bitcoin collection.
-- `mod/scripts/zakov_rig.script`: the guaranteed rig in Zakov.
+- `mod/scripts/apartment_rig.script`: the rig chest in the Zakov apartments.
 - `mod/scripts/languages.script`, `mod/lang/`: text in 14 languages.
 - `tools/static_check.py`: static regression checks; not part of the Workshop payload.
 
@@ -49,13 +49,20 @@ BTC does not stack, so `InventoryAdd` is called once per BTC and `pending_btc` i
 
 The greeting shows the state. The game copies it to each NPC instance, so `text_hello` of the instance is changed too.
 
-### Rig in Zakov
+### Rig in the Zakov apartments
 
-On `map_generated` for `MAP_city`, an object is spawned at `(4222, 1484)`, against the right wall of the dead-end alley with the safes in the north-east. Its first step near the player checks whether a rig is installed, in the bag or in the stash. If not, it becomes visible and adds an `InteractableAdd` row to the `[F]` prompt (radius 24) that puts `miner_0` in the bag. The rig needs 3x3 free cells; without them it stays.
+On `map_generated` for `MAP_city`, one chest is created in a random ordinary room of the apartment block: 11 rooms on the ground floor, 13 upstairs. Left out are the four middle rooms of the ground floor (the boss Dvornik always appears in or between them), the quest room and the side entrance room.
 
-Zakov is a fixed layout. Statically, the spot overlaps no placed object and is reachable: 2,384 pixels of walking from the train, 154 from the always-present fire anomaly and 133 from the nearest enemy spawner. Three more spots in the same alley are used only if `CollisionWalkable` rejects the first.
+- Without a rig installed, in the bag or in the stash: chest `gpu3485717804_rig` with a guaranteed `miner_0`. It disappears once emptied.
+- Otherwise: chest `gpu3485717804_old_rig` with a `gpu` (10%) and a `btc` (40%), rolled separately. Its sprite shows what is still in it: `loot_generated` counts the contents, and `item_acquired` after `container_opened` on that chest updates it.
 
-Mods cannot place a real chest: no `obj_chest_*` object is exposed.
+It is a real game chest. Every chest object reads its kind from the instance variable `tipo` when it makes its contents, two steps after creation, so `InstanceCreate` with the object index of any existing box plus a new `tipo` is enough. `tipo` and the staircase below are undocumented.
+
+The game packs interiors below the outdoor map in an order that is not guaranteed, so the floors are located at runtime from the staircase `obj_indoor_specific_city_block_apartment_1st_floor_stair_1` and its `tele_x`/`tele_y`. If it cannot be found, the chest goes to the dead-end alley in the north-east, `(4222, 1484)`.
+
+Rooms are furnished at random from nine variants per room type. `CollisionWalkable` always fails indoors (it only knows the outdoor grid), so each room type has four spots that were checked offline: 32x32 pixels of free floor in all nine variants, reachable from the door.
+
+`map_generated` runs before the game puts distant instances to sleep, so all instances can be found.
 
 ### Mining and price update
 
@@ -107,17 +114,17 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 ## Vanilla Dependencies
 
 - NPC template `barman`, trader `no_trader`, faction `All Friend`
-- Area `MAP_city` and its fixed layout; bunker layout around `(320, 900)`
+- Area `MAP_city`, the apartment block rooms and staircase, chest objects such as `obj_chest_electronic_box`; bunker layout around `(320, 900)`
 - Loot containers/enemies: `electronic_box`, `cabinet`, `bag`, `safe`, `bandit_boss_valentin`, `killa`
 - Trader: `bar`
 - Recipe ingredients and crafting categories listed in `item.script`
-- NPC instance variable `text_hello` (undocumented)
+- Instance variables `text_hello` (NPC), `tipo` (chest), `tele_x`/`tele_y` (stairs), all undocumented
 
 ## Custom IDs
 
 - Items: `gpu`, `btc`, `btc_usb`, `miner_0` … `miner_10`
 - NPC and speaker: `gpu3485717804_technician`
-- Objects: `btc_obj`, `gpu3485717804_zakov_rig`; interactable `gpu3485717804_rig`
+- Object: `btc_obj`; chests `gpu3485717804_rig`, `gpu3485717804_old_rig`
 - Numerous sprite names such as `gpu sprite`, `rig 10`, and `rig chest 10 btc`
 - Persistence keys listed above
 

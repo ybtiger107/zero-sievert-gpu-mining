@@ -20,10 +20,10 @@ gpu3485717804.install,Installa scheda grafica
 gpu3485717804.full,Impianto al completo
 gpu3485717804.hand_in,Consegna l'impianto
 gpu3485717804.no_space,Non hai abbastanza spazio nella borsa. Ti tengo io il resto.
-gpu3485717804.take,Prendi l'impianto di mining
-gpu3485717804.rig_space,L'impianto di mining richiede uno spazio libero di 3x3 nella borsa.
 gpu3485717804.find,Dove trovo un impianto di mining?
-gpu3485717804.find_a,"Prova a Zakov. A nord-est c'è un vicolo cieco con delle casseforti. Finché non hai un impianto, lì ce n'è uno che ti aspetta. A volte se ne trova uno anche nelle casse di componenti elettronici."
+gpu3485717804.find_a,"Prova al complesso residenziale di Zakov. In una delle stanze c'è un impianto, ma non so in quale né a che piano. Attento al piano terra: Dvornik si aggira tra le stanze centrali con un fucile a pompa. A volte se ne trova uno anche nelle casse di componenti elettronici."
+gpu3485717804.again,Vale la pena tornare agli appartamenti?
+gpu3485717804.again_a,"Lì ci sono ancora vecchi impianti. Se ripassi, cercane uno. Con un po' di fortuna c'è rimasta una scheda grafica o un bitcoin."
 gpu3485717804.mine,Come funziona il mining?
 gpu3485717804.mine_a,"Estrae mentre giochi, sia nei raid sia nel bunker. Un ciclo dura circa 45 minuti e ogni scheda installata rende 1 BTC. Vieni pagato quando torni nel bunker. I bitcoin non ritirati non si accumulano, quindi passa a prenderli prima della fine del ciclo successivo."
 gpu3485717804.sell,Cosa faccio con i bitcoin?

@@ -24,6 +24,9 @@ ScriptExpose("GpuMining3485717804ApplyLanguage", func() {
     ItemSetName("btc_usb", Translate("gpu3485717804.usb"));
     ItemSetDescription("btc_usb", Translate("gpu3485717804.usb_desc"));
 
+    ChestSetName("gpu3485717804_rig", Translate("gpu3485717804.rig"));
+    ChestSetName("gpu3485717804_old_rig", Translate("gpu3485717804.rig"));
+
     let level = 0;
     while (level <= 10) {
         let rig_id = "miner_" + String(level);

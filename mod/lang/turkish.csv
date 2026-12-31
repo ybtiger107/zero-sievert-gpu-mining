@@ -20,10 +20,10 @@ gpu3485717804.install,Ekran kartı tak
 gpu3485717804.full,Sistem dolu
 gpu3485717804.hand_in,Madencilik sistemini teslim et
 gpu3485717804.no_space,Çantanda yeterli yer yok. Kalanını senin için saklarım.
-gpu3485717804.take,Madencilik sistemini al
-gpu3485717804.rig_space,Madencilik sistemi için çantada 3x3 boş alan gerekiyor.
 gpu3485717804.find,Madencilik sistemini nerede bulabilirim?
-gpu3485717804.find_a,Zakov'u dene. Kuzeydoğuda kasaların olduğu çıkmaz bir sokak var. Sistemin olmadığı sürece orada seni bekleyen bir tane bulunur. Bazen elektronik kutularından da çıkar.
+gpu3485717804.find_a,"Zakov'daki apartman blokunu dene. Odalardan birinde bir sistem var ama hangisinde ve hangi katta olduğunu bilmiyorum. Zemin katta dikkatli ol: Dvornik, elinde av tüfeğiyle ortadaki odaların çevresinde dolaşıyor. Bazen elektronik kutularından da çıkar."
+gpu3485717804.again,Apartmanlara tekrar gitmeye değer mi?
+gpu3485717804.again_a,Orada hâlâ eski sistemler var. Yine yolun düşerse bir bak. Şansın varsa üzerinde bir ekran kartı ya da Bitcoin kalmıştır.
 gpu3485717804.mine,Madencilik nasıl işliyor?
 gpu3485717804.mine_a,"Sen oynarken hem baskınlarda hem sığınakta kazar. Bir döngü yaklaşık 45 dakika sürer ve takılı her kart 1 BTC kazandırır. Ödeme sığınağa döndüğünde yapılır. Alınmayan Bitcoin birikmez, bu yüzden sonraki döngü bitmeden gelip al."
 gpu3485717804.sell,Bitcoin ile ne yapmalıyım?

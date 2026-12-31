@@ -111,7 +111,7 @@ if GPU_MINING:
     rigs = script("rig.script")
     hub_rig = script("hub_rig.script")
     technician = script("technician.script")
-    zakov = script("zakov_rig.script")
+    apartment = script("apartment_rig.script")
 
     for needle in ("Clamp(progress_steps + 1, 0, 162000)", "progress_steps >= 162000",
                    "progress_steps < 162000"):
@@ -177,8 +177,17 @@ if GPU_MINING:
     # Verified positions: see docs/implementation.md.
     if 'NpcSpawn("gpu3485717804_technician", 551, 1018)' not in init or 'ObjectSpawn("btc_obj", 320, 900)' not in init:
         errors.append("bunker positions changed")
-    if "area_id == MAP_city" not in zakov or "[4222," not in zakov or "[1484," not in zakov:
-        errors.append("Zakov rig position changed")
+    for needle in ("area_id != MAP_city", "ground_x -= 377", "ground_y -= 434", "upper_x -= 376", "upper_y -= 364",
+                   'ChestAddSpecialItem("gpu3485717804_rig", "miner_0", 100)', "chest.tipo ="):
+        if needle not in apartment:
+            errors.append(f"apartment rig missing: {needle}")
+    rooms = re.findall(r"\[([01]), ([0-3]), (\d+), (\d+)\]", apartment)
+    if len(rooms) != 24 or len(set(rooms)) != 24 or [r[0] for r in rooms].count("0") != 11:
+        errors.append("apartment rooms are not 11 on the ground floor and 13 upstairs")
+    if len(re.findall(r"\[\[(?:\d+, \d+\]?,? ?\[?){4}\]", apartment)) != 4 or "IrandomRange(0, 23)" not in apartment:
+        errors.append("apartment spots are not four per room type")
+    if 'ChestAddSpecialItem("electronic_box", "miner_0", 1)' not in rigs:
+        errors.append("electronics box rig chance is not 1%")
     for old in ("bitcoin_npc", "bitcoin_chest", "SyncRigState", ".hp = 0"):
         if old in raw:
             errors.append(f"kill-the-NPC reward workaround reintroduced: {old}")
@@ -221,8 +230,6 @@ if GPU_MINING:
         for key, text in catalog.items():
             if sorted(re.findall(r"\{\w+\}", text)) != sorted(re.findall(r"\{\w+\}", english.get(key, ""))):
                 errors.append(f"{name}: placeholders differ in {key}")
-        if len(catalog.get("gpu3485717804.take", "")) > 64:
-            errors.append(f"{name}: the take prompt is longer than 64 characters")
     used = set(re.findall(r'Translate\("([^"]+)"\)', raw))
     if used != set(english):
         errors.append(f"text keys used and defined differ: {sorted(used ^ set(english))}")

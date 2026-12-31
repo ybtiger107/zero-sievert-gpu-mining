@@ -20,10 +20,10 @@ gpu3485717804.install,Install graphics card
 gpu3485717804.full,Rig is full
 gpu3485717804.hand_in,Hand in mining rig
 gpu3485717804.no_space,Not enough space in your bag. I'll keep the rest for you.
-gpu3485717804.take,Take the mining rig
-gpu3485717804.rig_space,The mining rig needs a free 3x3 space in your bag.
 gpu3485717804.find,Where can I find a mining rig?
-gpu3485717804.find_a,"Try Zakov. There is a dead-end alley with safes in the north-east. As long as you have no rig, one is waiting there. Electronics boxes sometimes hold one too."
+gpu3485717804.find_a,"Try the apartment block in Zakov. There is a rig in one of the rooms, but I don't know which one, or on which floor. Be careful on the ground floor: Dvornik hangs around the rooms in the middle, and he has a shotgun. Electronics boxes sometimes hold a rig too."
+gpu3485717804.again,Is it worth going back to the apartments?
+gpu3485717804.again_a,"People there still leave old rigs running. If you pass by again, look for one. With some luck, there is a graphics card or Bitcoin left in it."
 gpu3485717804.mine,How does mining work?
 gpu3485717804.mine_a,"It mines while you play, both in raids and in the bunker. A cycle takes about 45 minutes, and each installed card earns 1 BTC. You are paid when you return to the bunker. Uncollected Bitcoin does not pile up, so pick it up before the next cycle ends."
 gpu3485717804.sell,What should I do with Bitcoin?

@@ -20,10 +20,10 @@ gpu3485717804.install,Installer une carte graphique
 gpu3485717804.full,Station complète
 gpu3485717804.hand_in,Remettre la station de minage
 gpu3485717804.no_space,Pas assez de place dans ton sac. Je te garde le reste.
-gpu3485717804.take,Prendre la station de minage
-gpu3485717804.rig_space,Il faut un espace libre de 3x3 dans le sac pour la station de minage.
 gpu3485717804.find,Où trouver une station de minage ?
-gpu3485717804.find_a,"Va voir à Zakov. Au nord-est, il y a une impasse avec des coffres-forts. Tant que tu n'as pas de station, il y en a une qui t'attend là-bas. On en trouve parfois aussi dans les boîtes d'électronique."
+gpu3485717804.find_a,"Va voir l'immeuble d'appartements à Zakov. Il y a une station dans l'une des pièces, mais je ne sais ni laquelle ni à quel étage. Fais attention au rez-de-chaussée : Dvornik rôde autour des pièces du milieu avec un fusil à pompe. On en trouve parfois aussi dans les boîtes d'électronique."
+gpu3485717804.again,Ça vaut le coup de retourner aux appartements ?
+gpu3485717804.again_a,"Il y traîne encore de vieilles stations. Si tu repasses, cherche-en une. Avec un peu de chance, il y reste une carte graphique ou un bitcoin."
 gpu3485717804.mine,Comment fonctionne le minage ?
 gpu3485717804.mine_a,"La station mine pendant que tu joues, en raid comme au bunker. Un cycle dure environ 45 minutes et chaque carte installée rapporte 1 BTC. Tu es payé à ton retour au bunker. Les bitcoins non récupérés ne s'accumulent pas, alors passe avant la fin du cycle suivant."
 gpu3485717804.sell,Que faire des bitcoins ?

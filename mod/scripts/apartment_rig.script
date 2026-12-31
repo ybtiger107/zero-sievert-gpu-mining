@@ -1,0 +1,208 @@
+-- A rig in one room of the apartment block in Zakov, as a real chest. While the
+-- player has no rig it holds one. After that the rig there is an old one that
+-- may still have a graphics card or Bitcoin in it.
+ChestCreate("gpu3485717804_rig");
+ChestSetSprite("gpu3485717804_rig", "rig chest 0");
+ChestSetSoundType("gpu3485717804_rig", "box");
+ChestSetItemCount("gpu3485717804_rig", 0, 0);
+ChestSetAlwaysSeen("gpu3485717804_rig", true);
+ChestSetItemsDecay("gpu3485717804_rig", false);
+ChestSetDestroyWhenEmpty("gpu3485717804_rig", true);
+ChestAddSpecialItem("gpu3485717804_rig", "miner_0", 100);
+
+ChestCreate("gpu3485717804_old_rig");
+ChestSetSprite("gpu3485717804_old_rig", "rig chest 0");
+ChestSetSoundType("gpu3485717804_old_rig", "box");
+ChestSetItemCount("gpu3485717804_old_rig", 0, 0);
+ChestSetAlwaysSeen("gpu3485717804_old_rig", true);
+ChestSetItemsDecay("gpu3485717804_old_rig", false);
+ChestSetDestroyWhenEmpty("gpu3485717804_old_rig", false);
+ChestAddSpecialItem("gpu3485717804_old_rig", "gpu", 10);
+ChestAddSpecialItem("gpu3485717804_old_rig", "btc", 40);
+
+SpriteLoad("rig loot btc", "sprite/rig_loot_btc.png", 1, 0, 16, 16);
+SpriteLoad("rig loot gpu btc", "sprite/rig_loot_gpu_btc.png", 1, 0, 16, 16);
+
+-- True while no rig is installed, in the bag or in the stash.
+ScriptExpose("GpuMining3485717804NeedsRig", func() {
+    let is_installed = ScriptGet("GpuMining3485717804IsInstalled");
+    if (is_installed()) {
+        return false;
+    }
+    let level = 0;
+    while (level <= 10) {
+        if (InventoryAndStashItemCount("miner_" + String(level)) > 0) {
+            return false;
+        }
+        level += 1;
+    }
+    return true;
+});
+
+-- A random spot { x, y } in one of the 24 ordinary rooms of the two floors. Left
+-- out: the four middle rooms of the ground floor, where the boss Dvornik
+-- appears, and the quest and side entrance rooms of the upper floor.
+ScriptExpose("GpuMining3485717804PickApartmentSpot", func() {
+    -- The game packs interiors below the outdoor map, so the floors are located
+    -- from a staircase. It stands at (377, 434) on the ground floor and at
+    -- (376, 364) upstairs; tele_x and tele_y are the other end plus 8. Floors
+    -- start on 16 pixel cells, so the last digit tells which end was found.
+    let stairs = GetInstanceOfObject("obj_indoor_specific_city_block_apartment_1st_floor_stair_1");
+    if (stairs == -1) {
+        return undefined;
+    }
+    if (stairs.tele_x <= 0 or stairs.tele_y <= 0) {
+        return undefined;
+    }
+    let ground_x = stairs.x;
+    let ground_y = stairs.y;
+    let upper_x = stairs.tele_x - 8;
+    let upper_y = stairs.tele_y - 8;
+    if ((stairs.x - (Floor(stairs.x / 16) * 16)) != 9) {
+        ground_x = stairs.tele_x - 8;
+        ground_y = stairs.tele_y - 8;
+        upper_x = stairs.x;
+        upper_y = stairs.y;
+    }
+    ground_x -= 377;
+    ground_y -= 434;
+    upper_x -= 376;
+    upper_y -= 364;
+
+    -- { floor, room type, x, y }: where each room starts on its floor.
+    let rooms = [
+        [0, 0, 16, 336], [0, 0, 416, 336], [0, 0, 64, 1184], [0, 0, 336, 1184], [0, 0, 608, 1184],
+        [0, 1, 32, 0], [0, 1, 304, 0], [0, 1, 576, 0], [0, 1, 0, 848],
+        [0, 2, 768, 224], [0, 2, 768, 944],
+        [1, 0, 16, 336], [1, 0, 416, 336], [1, 0, 336, 1184], [1, 0, 608, 1184],
+        [1, 1, 32, 0], [1, 1, 304, 0], [1, 1, 576, 0], [1, 1, 0, 848],
+        [1, 2, 768, 224], [1, 2, 768, 464], [1, 2, 768, 704],
+        [1, 3, 416, 816], [1, 3, 416, 560]
+    ];
+    -- Per room type (v1, v2, h1, h2): spots that are free floor and can be
+    -- reached from the door in all nine furnishings the game picks from.
+    let spots = [
+        [[32, 192], [228, 112], [128, 148], [148, 80]],
+        [[32, 96], [228, 208], [80, 208], [144, 104]],
+        [[256, 176], [72, 104], [96, 192], [176, 144]],
+        [[32, 172], [212, 120], [192, 224], [112, 112]]
+    ];
+    let room = rooms[IrandomRange(0, 23)];
+    let room_spots = spots[room[1]];
+    let spot = room_spots[IrandomRange(0, 3)];
+    if (room[0] == 0) {
+        return { x : ground_x + room[2] + spot[0], y : ground_y + room[3] + spot[1] };
+    }
+    return { x : upper_x + room[2] + spot[0], y : upper_y + room[3] + spot[1] };
+});
+
+-- Show what is left in the old rig.
+ScriptExpose("GpuMining3485717804UpdateOldRig", func(chest) {
+    let sprite_id = "rig chest 0";
+    if (chest.gpu_3485717804_cards > 0) {
+        sprite_id = "rig chest 1";
+        if (chest.gpu_3485717804_btc > 0) {
+            sprite_id = "rig loot gpu btc";
+        }
+    } else {
+        if (chest.gpu_3485717804_btc > 0) {
+            sprite_id = "rig loot btc";
+        }
+    }
+    chest.sprite_index = SpriteGet(sprite_id);
+});
+
+ObjectAddScript("obj_player", "create_event", func(_inst) {
+    _inst.gpu_mining_3485717804_old_rig = undefined;
+});
+
+-- Everything is generated and still awake when this runs.
+EventAssignFunction("map_generated", func(area_id, map_generator, is_authority) {
+    if (area_id != MAP_city or is_authority == false) {
+        return;
+    }
+    -- Any box of the game can become this mod's chest: the kind of chest is
+    -- read from its variable "tipo" when the contents are made, later on.
+    let boxes = ["obj_chest_electronic_box", "obj_chest_bag", "obj_chest_medication_box", "obj_chest_safe"];
+    let box = -1;
+    let i = 0;
+    while (i < 4 and box == -1) {
+        box = GetInstanceOfObject(boxes[i]);
+        i += 1;
+    }
+    if (box == -1) {
+        return;
+    }
+    let pick_spot = ScriptGet("GpuMining3485717804PickApartmentSpot");
+    let needs_rig = ScriptGet("GpuMining3485717804NeedsRig");
+    let spot = pick_spot();
+    if (spot == undefined) {
+        -- A game update moved the building: use the dead-end alley with the
+        -- safes in the north-east, so that a rig can still be found.
+        spot = { x : 4222, y : 1484 };
+    }
+    let chest = InstanceCreate(spot.x, spot.y, box.object_index);
+    if (chest == undefined) {
+        return;
+    }
+    chest.tipo = "gpu3485717804_old_rig";
+    if (needs_rig()) {
+        chest.tipo = "gpu3485717804_rig";
+    }
+});
+
+EventAssignFunction("loot_generated", func(chest_instance, chest_id, loot_array) {
+    if (chest_id != "gpu3485717804_old_rig") {
+        return;
+    }
+    let cards = 0;
+    let btc = 0;
+    let i = 0;
+    while (i < ArrayLength(loot_array)) {
+        let loot = loot_array[i];
+        if (loot.item == "gpu") {
+            cards += 1;
+        }
+        if (loot.item == "btc") {
+            btc += 1;
+        }
+        i += 1;
+    }
+    chest_instance.gpu_3485717804_cards = cards;
+    chest_instance.gpu_3485717804_btc = btc;
+    let update_old_rig = ScriptGet("GpuMining3485717804UpdateOldRig");
+    update_old_rig(chest_instance);
+});
+
+-- Taking the card or the Bitcoin out changes the look of the old rig at once.
+EventAssignFunction("container_opened", func(chest_instance, chest_id, first_open) {
+    let player = GetInstanceOfObject("obj_player");
+    if (player == -1) {
+        return;
+    }
+    player.gpu_mining_3485717804_old_rig = undefined;
+    if (chest_id == "gpu3485717804_old_rig") {
+        player.gpu_mining_3485717804_old_rig = chest_instance;
+    }
+});
+
+EventAssignFunction("item_acquired", func(item_id, quantity) {
+    if (item_id != "gpu" and item_id != "btc") {
+        return;
+    }
+    let player = GetInstanceOfObject("obj_player");
+    if (player == -1) {
+        return;
+    }
+    let chest = player.gpu_mining_3485717804_old_rig;
+    if (chest == undefined) {
+        return;
+    }
+    if (item_id == "gpu") {
+        chest.gpu_3485717804_cards = Max(chest.gpu_3485717804_cards - quantity, 0);
+    } else {
+        chest.gpu_3485717804_btc = Max(chest.gpu_3485717804_btc - quantity, 0);
+    }
+    let update_old_rig = ScriptGet("GpuMining3485717804UpdateOldRig");
+    update_old_rig(chest);
+});
