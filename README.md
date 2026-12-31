@@ -63,7 +63,7 @@ The mod creates its items, recipes, loot entries, rig tiers, sprites, and a spec
 
 ## In-game language support
 
-Item names, descriptions, installed GPU counts and the reward chest use the game language. The original item definitions provide English on earlier API versions. The temporary NPC name is an internal lookup key. API 5 loads the 14 catalogs in [mod/lang](mod/lang), with English fallback. This translation update has been checked statically on build 27653889. In-game rendering is pending.
+Item names, descriptions, installed GPU counts and the reward chest use the game language. The original item definitions provide English on earlier API versions. The temporary NPC name is an internal lookup key. API 5 loads the 14 catalogs in [mod/lang](mod/lang), with English fallback. Version 1.1.1 includes these translations. The catalogs passed static checks and the maintainer confirmed in-game localization on ZERO Sievert 1.5.2.
 
 ## Compatibility
 
