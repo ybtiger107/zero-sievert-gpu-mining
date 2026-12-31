@@ -1,0 +1,43 @@
+-- Mod API 5 uses English as the fallback for missing rows.
+LanguageAddStrings("english","lang/english.csv");
+LanguageAddStrings("spanish_es","lang/spanish_es.csv");
+LanguageAddStrings("spanish_latam","lang/spanish_latam.csv");
+LanguageAddStrings("pt_br","lang/pt_br.csv");
+LanguageAddStrings("german","lang/german.csv");
+LanguageAddStrings("chinese_simplified","lang/chinese_simplified.csv");
+LanguageAddStrings("chinese_traditional","lang/chinese_traditional.csv");
+LanguageAddStrings("japanese","lang/japanese.csv");
+LanguageAddStrings("korean","lang/korean.csv");
+LanguageAddStrings("french","lang/french.csv");
+LanguageAddStrings("italian","lang/italian.csv");
+LanguageAddStrings("russian","lang/russian.csv");
+LanguageAddStrings("turkish","lang/turkish.csv");
+LanguageAddStrings("polish","lang/polish.csv");
+
+-- Translate display text only. The temporary NPC's internal lookup name
+-- stays constant so changing languages cannot break chest delivery.
+ScriptExpose("GpuMining3485717804ApplyLanguage", func() {
+    ItemSetName("gpu", Translate("gpu3485717804.gpu"));
+    ItemSetDescription("gpu", Translate("gpu3485717804.gpu_desc"));
+    ItemSetName("btc", Translate("gpu3485717804.btc"));
+    ItemSetDescription("btc", Translate("gpu3485717804.btc_desc"));
+    ItemSetName("btc_usb", Translate("gpu3485717804.usb"));
+    ItemSetDescription("btc_usb", Translate("gpu3485717804.usb_desc"));
+    ChestSetName("bitcoin_chest", Translate("gpu3485717804.chest"));
+
+    let level = 0;
+    while (level <= 10) {
+        let rig_id = "miner_" + String(level);
+        ItemSetName(rig_id, Translate("gpu3485717804.rig"));
+        let description = Translate("gpu3485717804.empty");
+        if (level > 0) {
+            description = StringReplaceAll(Translate("gpu3485717804.installed"), "{n}", String(level));
+        }
+        ItemSetDescription(rig_id, description);
+        level += 1;
+    }
+});
+ScriptExecute("GpuMining3485717804ApplyLanguage");
+EventAssignFunction("language_changed", func(language) {
+    ScriptExecute("GpuMining3485717804ApplyLanguage");
+});

@@ -61,9 +61,13 @@ The mod creates its items, recipes, loot entries, rig tiers, sprites, and a spec
 - Worker lifetime and duplicate behavior across every room/respawn case still require Windows verification.
 - A public “Crash with new version” report dated 2026-09-16 remains unreproduced.
 
+## In-game language support
+
+Item names, descriptions, installed GPU counts and the reward chest use the game language. The original item definitions provide English on earlier API versions. The temporary NPC name is an internal lookup key. API 5 loads the 14 catalogs in [mod/lang](mod/lang), with English fallback. This translation update has been checked statically on build 27653889. In-game rendering is pending.
+
 ## Compatibility
 
-Static dependencies and vanilla loot/trader IDs are present in the captured current game data. Phase 1 removes the direct player-step override, restores saved BTC prices, and replaces Boolean/runtime FileData writes with namespaced numeric durable state. The 2026-10-28 audit corrected a restoration defect found statically: callbacks read top-level `let` values, which Mod API 3 callbacks cannot rely on. Callbacks now use literal keys and namespaced `ScriptExpose`/`ScriptGet` helpers. The latest inspected baseline is Game 1.4.6, Mod API 3, Steam build `26249078`. Worker lifecycle, stash detection, chest collection acknowledgement, and the current crash report still require Windows testing. See [docs/compatibility.md](docs/compatibility.md).
+Static dependencies and vanilla loot/trader IDs are present in the captured current game data. Phase 1 removes the direct player-step override, restores saved BTC prices, and replaces Boolean/runtime FileData writes with namespaced numeric durable state. The 2026-10-28 audit corrected a restoration defect found statically: callbacks read top-level `let` values, which Mod API 3 callbacks cannot rely on. Callbacks now use literal keys and namespaced `ScriptExpose`/`ScriptGet` helpers. The earlier baseline was Game 1.4.6, Mod API 3, Steam build `26249078`. Worker lifecycle, stash detection, chest collection acknowledgement, and the current crash report still require Windows testing. See [docs/compatibility.md](docs/compatibility.md).
 
 ## Current Milestone
 

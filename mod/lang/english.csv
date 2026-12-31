@@ -1,0 +1,11 @@
+Descriptor,Text
+gpu3485717804.gpu,Graphics Card
+gpu3485717804.gpu_desc,A high-performance graphics card. Install it in a mining rig to mine Bitcoin.
+gpu3485717804.btc,Bitcoin
+gpu3485717804.btc_desc,The price changes when a mining cycle is settled. Store 1 BTC on a USB drive to lock in its value.
+gpu3485717804.usb,Bitcoin USB
+gpu3485717804.usb_desc,"A USB wallet holding 1 BTC at a fixed value of 250,000 rubles."
+gpu3485717804.rig,GPU Mining Rig
+gpu3485717804.empty,Install a graphics card to start mining Bitcoin.
+gpu3485717804.installed,Mines Bitcoin over time. GPUs installed: {n}/10.
+gpu3485717804.chest,Mined Bitcoin

@@ -1,0 +1,11 @@
+Descriptor,Text
+gpu3485717804.gpu,Karta graficzna
+gpu3485717804.gpu_desc,"Wydajna karta graficzna. Zamontuj ją w koparce, by wydobywać bitcoiny."
+gpu3485717804.btc,Bitcoin
+gpu3485717804.btc_desc,"Kurs zmienia się przy rozliczeniu każdego cyklu wydobycia. Zapisz 1 BTC na pendrivie, by zachować stałą wartość."
+gpu3485717804.usb,Pendrive z bitcoinem
+gpu3485717804.usb_desc,Portfel USB zawierający 1 BTC o stałej wartości 250 000 rubli.
+gpu3485717804.rig,Koparka GPU
+gpu3485717804.empty,"Zamontuj kartę graficzną, by zacząć wydobywać bitcoiny."
+gpu3485717804.installed,Z czasem wydobywa bitcoiny. Liczba kart GPU: {n}/10.
+gpu3485717804.chest,Wydobyte bitcoiny

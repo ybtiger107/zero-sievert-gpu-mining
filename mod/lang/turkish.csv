@@ -1,0 +1,11 @@
+Descriptor,Text
+gpu3485717804.gpu,Ekran kartı
+gpu3485717804.gpu_desc,Yüksek performanslı bir ekran kartı. Bitcoin kazmak için madencilik sistemine tak.
+gpu3485717804.btc,Bitcoin
+gpu3485717804.btc_desc,Her madencilik döngüsünün ödülü hesaplandığında fiyat değişir. Değeri sabitlemek için USB belleğe 1 BTC aktar.
+gpu3485717804.usb,Bitcoin USB belleği
+gpu3485717804.usb_desc,Sabit değeri 250.000 ruble olan 1 BTC içeren USB cüzdanı.
+gpu3485717804.rig,GPU madencilik sistemi
+gpu3485717804.empty,Bitcoin kazmaya başlamak için bir ekran kartı tak.
+gpu3485717804.installed,Zamanla Bitcoin kazar. Takılı GPU sayısı: {n}/10.
+gpu3485717804.chest,Kazılan Bitcoin

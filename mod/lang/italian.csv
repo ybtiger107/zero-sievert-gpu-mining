@@ -1,0 +1,11 @@
+Descriptor,Text
+gpu3485717804.gpu,Scheda grafica
+gpu3485717804.gpu_desc,Scheda grafica ad alte prestazioni. Installala in un impianto di mining per estrarre bitcoin.
+gpu3485717804.btc,Bitcoin
+gpu3485717804.btc_desc,Il prezzo cambia al saldo di ogni ciclo di mining. Salva 1 BTC su una chiavetta USB per bloccarne il valore.
+gpu3485717804.usb,Chiavetta Bitcoin
+gpu3485717804.usb_desc,Portafoglio USB con 1 BTC dal valore fisso di 250.000 rubli.
+gpu3485717804.rig,Impianto di mining GPU
+gpu3485717804.empty,Installa una scheda grafica per iniziare a estrarre bitcoin.
+gpu3485717804.installed,Estrae bitcoin nel tempo. GPU installate: {n}/10.
+gpu3485717804.chest,Bitcoin estratti

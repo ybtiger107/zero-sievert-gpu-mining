@@ -10,6 +10,11 @@ ScriptExecute("scripts/item.script");
 ScriptExecute("scripts/rig.script");
 ScriptExecute("scripts/chest.script");
 
+-- Retain the original English definitions on API 3 and 4.
+if (ModApiGetVersion() >= 5) {
+    ScriptExecute("scripts/languages.script");
+}
+
 -- Initialize canonical state once from the published legacy keys. Canonical
 -- state is validated on later loads without reading legacy state again.
 ScriptExpose("GpuMining3485717804InitializeState", func() {

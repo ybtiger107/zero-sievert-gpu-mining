@@ -1,0 +1,11 @@
+Descriptor,Text
+gpu3485717804.gpu,Tarjeta gráfica
+gpu3485717804.gpu_desc,Tarjeta gráfica de alto rendimiento. Instálala en un equipo de minería para minar bitcoins.
+gpu3485717804.btc,Bitcoin
+gpu3485717804.btc_desc,El precio cambia cuando se liquida cada ciclo de minería. Guarda 1 BTC en una memoria USB para fijar su valor.
+gpu3485717804.usb,USB de bitcoin
+gpu3485717804.usb_desc,Billetera USB con 1 BTC a un valor fijo de 250 000 rublos.
+gpu3485717804.rig,Equipo de minería con GPU
+gpu3485717804.empty,Instala una tarjeta gráfica para empezar a minar bitcoins.
+gpu3485717804.installed,Mina bitcoins con el tiempo. GPU instaladas: {n}/10.
+gpu3485717804.chest,Bitcoins minados

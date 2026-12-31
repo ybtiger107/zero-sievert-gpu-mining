@@ -1,0 +1,11 @@
+Descriptor,Text
+gpu3485717804.gpu,Carte graphique
+gpu3485717804.gpu_desc,Carte graphique haute performance. Installez-la dans une station de minage pour miner des bitcoins.
+gpu3485717804.btc,Bitcoin
+gpu3485717804.btc_desc,Le cours évolue au règlement de chaque cycle de minage. Placez 1 BTC sur une clé USB pour figer sa valeur.
+gpu3485717804.usb,Clé USB bitcoin
+gpu3485717804.usb_desc,Portefeuille USB contenant 1 BTC d’une valeur fixe de 250 000 roubles.
+gpu3485717804.rig,Station de minage GPU
+gpu3485717804.empty,Installez une carte graphique pour commencer à miner des bitcoins.
+gpu3485717804.installed,Mine des bitcoins au fil du temps. GPU installés : {n}/10.
+gpu3485717804.chest,Bitcoins minés

@@ -1,0 +1,11 @@
+Descriptor,Text
+gpu3485717804.gpu,Grafikkarte
+gpu3485717804.gpu_desc,"Eine leistungsstarke Grafikkarte. Baue sie in ein Mining-Rig ein, um Bitcoins zu schürfen."
+gpu3485717804.btc,Bitcoin
+gpu3485717804.btc_desc,"Der Kurs ändert sich bei der Abrechnung jedes Mining-Zyklus. Speichere 1 BTC auf einem USB-Stick, um den Wert zu sichern."
+gpu3485717804.usb,Bitcoin-USB-Stick
+gpu3485717804.usb_desc,USB-Wallet mit 1 BTC im festen Wert von 250.000 Rubel.
+gpu3485717804.rig,GPU-Mining-Rig
+gpu3485717804.empty,"Baue eine Grafikkarte ein, um Bitcoins zu schürfen."
+gpu3485717804.installed,Schürft mit der Zeit Bitcoins. Eingebaute GPUs: {n}/10.
+gpu3485717804.chest,Geschürfte Bitcoins

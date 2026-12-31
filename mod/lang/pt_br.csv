@@ -1,0 +1,11 @@
+Descriptor,Text
+gpu3485717804.gpu,Placa de vídeo
+gpu3485717804.gpu_desc,Placa de vídeo de alto desempenho. Instale-a em uma máquina de mineração para minerar bitcoins.
+gpu3485717804.btc,Bitcoin
+gpu3485717804.btc_desc,O preço muda no fechamento de cada ciclo de mineração. Guarde 1 BTC em um pen drive para fixar o valor.
+gpu3485717804.usb,Pen drive de bitcoin
+gpu3485717804.usb_desc,Carteira USB com 1 BTC no valor fixo de 250.000 rublos.
+gpu3485717804.rig,Máquina de mineração
+gpu3485717804.empty,Instale uma placa de vídeo para começar a minerar bitcoins.
+gpu3485717804.installed,Minera bitcoins com o tempo. GPUs instaladas: {n}/10.
+gpu3485717804.chest,Bitcoins minerados
