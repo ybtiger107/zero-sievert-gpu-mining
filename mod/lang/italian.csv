@@ -12,7 +12,7 @@ gpu3485717804.technician,Tecnico di mining
 gpu3485717804.open,Fammi vedere l'impianto di mining.
 gpu3485717804.ask,Ho qualche domanda.
 gpu3485717804.bye,Addio.
-gpu3485717804.hello_none,Portami un impianto di mining e lo installerò qui.
+gpu3485717804.hello_none,Portami un impianto di mining e lo installerò nella tua stanza.
 gpu3485717804.hello_empty,L'impianto è pronto. Portami una scheda grafica e comincerà a estrarre.
 gpu3485717804.hello,L'impianto è in funzione. Schede grafiche: {n}/10. Bitcoin da ritirare: {btc}. Prezzo: {price} rubli.
 gpu3485717804.collect,Ritira i bitcoin

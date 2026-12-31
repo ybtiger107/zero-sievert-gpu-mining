@@ -262,9 +262,9 @@ EventAssignFunction("enter_hub", func() {
 
     ObjectSpawn("btc_obj", 320, 900);
 
-    -- Left of the rig, by the player's room. Talking works within 16 pixels, so
-    -- this spot does not compete with the stash, the bed or the base slots.
-    let technician = NpcSpawn("gpu3485717804_technician", 292, 916);
+    -- West of the table in the room below the bar, chosen by the maintainer. The
+    -- rig stands in the player's room.
+    let technician = NpcSpawn("gpu3485717804_technician", 551, 1018);
     if (technician != undefined) {
         let update_greeting = ScriptGet("GpuMining3485717804UpdateGreeting");
         update_greeting(technician);

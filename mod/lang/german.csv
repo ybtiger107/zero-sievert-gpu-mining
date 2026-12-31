@@ -12,7 +12,7 @@ gpu3485717804.technician,Mining-Techniker
 gpu3485717804.open,Zeig mir das Mining-Rig.
 gpu3485717804.ask,Ich habe ein paar Fragen.
 gpu3485717804.bye,Bis dann.
-gpu3485717804.hello_none,"Bring mir ein Mining-Rig, dann baue ich es hier auf."
+gpu3485717804.hello_none,"Bring mir ein Mining-Rig, dann baue ich es in deinem Zimmer auf."
 gpu3485717804.hello_empty,"Das Rig ist bereit. Bring mir eine Grafikkarte, dann fängt es an zu schürfen."
 gpu3485717804.hello,Das Rig läuft. Grafikkarten: {n}/10. Abholbereite Bitcoins: {btc}. Kurs: {price} Rubel.
 gpu3485717804.collect,Bitcoins abholen

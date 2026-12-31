@@ -12,7 +12,7 @@ gpu3485717804.technician,Technik od koparek
 gpu3485717804.open,Pokaż mi koparkę.
 gpu3485717804.ask,Mam kilka pytań.
 gpu3485717804.bye,Na razie.
-gpu3485717804.hello_none,"Przynieś mi koparkę, a ustawię ją tutaj."
+gpu3485717804.hello_none,"Przynieś mi koparkę, a ustawię ją w twoim pokoju."
 gpu3485717804.hello_empty,"Koparka jest gotowa. Przynieś kartę graficzną, a zacznie wydobywać."
 gpu3485717804.hello,Koparka działa. Karty graficzne: {n}/10. Bitcoiny do odbioru: {btc}. Kurs: {price} rubli.
 gpu3485717804.collect,Odbierz bitcoiny

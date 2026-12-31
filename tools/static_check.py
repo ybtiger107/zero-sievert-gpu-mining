@@ -175,7 +175,7 @@ if GPU_MINING:
         if needle not in technician:
             errors.append(f"technician hand-over missing: {needle}")
     # Verified positions: see docs/implementation.md.
-    if 'NpcSpawn("gpu3485717804_technician", 292, 916)' not in init or 'ObjectSpawn("btc_obj", 320, 900)' not in init:
+    if 'NpcSpawn("gpu3485717804_technician", 551, 1018)' not in init or 'ObjectSpawn("btc_obj", 320, 900)' not in init:
         errors.append("bunker positions changed")
     if "area_id == MAP_city" not in zakov or "[4222," not in zakov or "[1484," not in zakov:
         errors.append("Zakov rig position changed")

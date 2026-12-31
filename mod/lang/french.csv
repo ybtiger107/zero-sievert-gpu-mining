@@ -12,7 +12,7 @@ gpu3485717804.technician,Technicien de minage
 gpu3485717804.open,Montre-moi la station de minage.
 gpu3485717804.ask,J'ai quelques questions.
 gpu3485717804.bye,Au revoir.
-gpu3485717804.hello_none,Apporte-moi une station de minage et je l'installerai ici.
+gpu3485717804.hello_none,Apporte-moi une station de minage et je l'installerai dans ta chambre.
 gpu3485717804.hello_empty,La station est prête. Apporte-moi une carte graphique et elle commencera à miner.
 gpu3485717804.hello,La station tourne. Cartes graphiques : {n}/10. Bitcoins à récupérer : {btc}. Cours : {price} roubles.
 gpu3485717804.collect,Récupérer les bitcoins

@@ -12,7 +12,7 @@ gpu3485717804.technician,Madencilik Teknisyeni
 gpu3485717804.open,Madencilik sistemini göster.
 gpu3485717804.ask,Birkaç sorum var.
 gpu3485717804.bye,Hoşça kal.
-gpu3485717804.hello_none,"Bana bir madencilik sistemi getir, hemen buraya kurayım."
+gpu3485717804.hello_none,"Bana bir madencilik sistemi getir, odana kurayım."
 gpu3485717804.hello_empty,"Sistem hazır. Bana bir ekran kartı getir, kazmaya başlasın."
 gpu3485717804.hello,Sistem çalışıyor. Ekran kartı: {n}/10. Hazır Bitcoin: {btc}. Fiyat: {price} ruble.
 gpu3485717804.collect,Bitcoin topla

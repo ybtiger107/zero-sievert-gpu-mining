@@ -30,7 +30,9 @@ NpcCopy("gpu3485717804_technician", "barman");
 NpcSetFaction("gpu3485717804_technician", "All Friend");
 NpcSetTraderId("gpu3485717804_technician", "no_trader");
 NpcSetSpeaker("gpu3485717804_technician", "gpu3485717804_technician");
-NpcSetSpriteIdle("gpu3485717804_technician", "s_pg_scientist_2_idle");
+-- 99PZCX armor with the HFY Backpack, drawn into one sprite.
+SpriteLoad("gpu3485717804_technician", "sprite/technician.png", 2, false, 8, 8);
+NpcSetSpriteIdle("gpu3485717804_technician", "gpu3485717804_technician");
 NpcSetImageSpeed("gpu3485717804_technician", 0.1, 0.1);
 NpcSetName("gpu3485717804_technician", Translate("gpu3485717804.technician"));
 NpcSetWeapon("gpu3485717804_technician", "no_weapon");

@@ -37,9 +37,11 @@ The level rises only through the technician: one `gpu` is one level, up to 10. T
 
 ### Technician
 
-`gpu3485717804_technician` is copied from `barman` (stands still), belongs to `All Friend`, has no trader, and is spawned at `(292, 916)` on every `enter_hub`. The rig object stays at `(320, 900)`.
+`gpu3485717804_technician` is copied from `barman` (stands still), belongs to `All Friend`, has no trader, and is spawned at `(551, 1018)` on every `enter_hub`. The rig object stays at `(320, 900)`.
 
-Talking works within 16 pixels. The spot is 48 pixels from the nearest base slot, 53 from the stash, and 72 pixels of walking from the bed, so it does not compete with other interactions.
+The spot is west of the table in the room below the bar, chosen by the maintainer from a screenshot. Talking works within 16 pixels; the nearest NPC with a conversation is The Networker, 74 pixels away.
+
+The sprite combines the vanilla 99PZCX armor (`s_pg_m3_idle`) and HFY Backpack (`s_item_backpack5_game`) in `mod/sprite/technician.png`.
 
 The first choice opens a picker showing level and cycle progress. Tiles: collect Bitcoin, install one graphics card, or hand in the rig while none is installed. The screen reopens only while something can still be done.
 
@@ -104,7 +106,7 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 
 ## Vanilla Dependencies
 
-- NPC template `barman`, sprite `s_pg_scientist_2_idle`, trader `no_trader`, faction `All Friend`
+- NPC template `barman`, trader `no_trader`, faction `All Friend`
 - Area `MAP_city` and its fixed layout; bunker layout around `(320, 900)`
 - Loot containers/enemies: `electronic_box`, `cabinet`, `bag`, `safe`, `bandit_boss_valentin`, `killa`
 - Trader: `bar`

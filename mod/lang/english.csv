@@ -12,7 +12,7 @@ gpu3485717804.technician,Mining Technician
 gpu3485717804.open,Show me the mining rig.
 gpu3485717804.ask,I have some questions.
 gpu3485717804.bye,Goodbye.
-gpu3485717804.hello_none,Bring me a mining rig and I'll set it up right here.
+gpu3485717804.hello_none,Bring me a mining rig and I'll set it up in your room.
 gpu3485717804.hello_empty,The rig is ready. Bring me a graphics card and it will start mining.
 gpu3485717804.hello,The rig is running. Graphics cards: {n}/10. Bitcoin ready: {btc}. Price: {price} rubles.
 gpu3485717804.collect,Collect Bitcoin

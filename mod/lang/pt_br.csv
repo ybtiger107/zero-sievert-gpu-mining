@@ -12,7 +12,7 @@ gpu3485717804.technician,Técnico de mineração
 gpu3485717804.open,Mostre a máquina de mineração.
 gpu3485717804.ask,Tenho algumas perguntas.
 gpu3485717804.bye,Até mais.
-gpu3485717804.hello_none,Traga uma máquina de mineração e eu instalo aqui mesmo.
+gpu3485717804.hello_none,Traga uma máquina de mineração e eu instalo no seu quarto.
 gpu3485717804.hello_empty,A máquina está pronta. Traga uma placa de vídeo e ela começa a minerar.
 gpu3485717804.hello,A máquina está funcionando. Placas de vídeo: {n}/10. Bitcoins prontos: {btc}. Preço: {price} rublos.
 gpu3485717804.collect,Coletar bitcoins
