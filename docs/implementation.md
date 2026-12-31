@@ -21,7 +21,7 @@ Version 2.0.0 was checked statically against game 1.5.2 (build 27653889). It has
 
 `init.script` defines items first, then text, then the scripts that use it, and registers hooks. Top-level code does not read FileData.
 
-Every `enter_hub` (documented to fire on new game, save load, and raid return) first runs `GpuMining3485717804InitializeState` and reapplies the saved BTC price. The mining step also initializes state through `GpuMining3485717804GetProgress` if the progress structure is missing. On the first canonical initialization of a save only, compatible values are migrated from the published legacy keys; later calls only normalize canonical values.
+Every `enter_hub` (documented to fire on new game, save load, and raid return) first runs `GpuMining3485717804InitializeState`. The mining step also initializes state through `GpuMining3485717804GetProgress` if the progress structure is missing. On the first canonical initialization of a save only, compatible values are migrated from the published legacy keys; later calls only normalize canonical values.
 
 Callbacks (events, object scripts, dialogue actions, pickers, interactables) cannot rely on variables defined outside themselves. FileData keys and constants are therefore literals inside each function, and shared helpers are exposed with namespaced names and fetched with `ScriptGet` where they are used. `tools/static_check.py` guards these rules and the core invariants.
 
@@ -77,15 +77,21 @@ Mining stops while the rig is full. In the Hub a mined BTC goes to `pending_btc`
 
 The rig in the bunker has an `InteractableAdd` row at `(320, 900)`, radius 24, that opens a picker: take all, take one, and the minutes to the next BTC. BTC does not stack, so `InventoryAdd` is called once per BTC and `pending_btc` is reduced by the number that fit.
 
-The BTC price is rolled again (100,000 to 400,000) on the first Hub entry after a BTC was mined. A redesign is planned.
+### Lights
+
+Five `gpu3485717804_rig_light` objects stand on the five cards of the second shelf, where the ready light of 1.x was: green for a stored BTC, blinking green for the one being mined, blue for a free place, blinking red for a place the current number of cards does not provide. Without a card the light sits on a dark holder. `btc_obj` works out the frames and passes them over the player instance.
+
+### Price
+
+BTC inside the rig follows the price; its value is fixed when it is taken out. The price is one of 31 steps from 100,000 to 400,000. A value belongs to an item definition, so there is one item per step, `btc3485717804_10` to `btc3485717804_40`. BTC found elsewhere (`btc`) is always worth 250,000, as is the USB wallet, which can no longer be made.
+
+The price changes on Hub entry after at least five minutes (18,000 steps) in raids, counted in `price_due`. Reloading a save or stepping in and out of a raid does not change it.
+
+This limits speculation to the 2 to 5 BTC in the rig, and waiting costs mining time once it is full. In a simulation with a new price per visit, always taking everything earned 5 to 9% less than the best possible timing, while waiting only for the top tenth of prices earned 60 to 70% less.
 
 ### Loot chances and decay
 
 The game decays the contents of 30% of the electronics boxes, cabinets and bags, and then removes each item with a chance of 60%, so 82% of all drops are left. The chances set for these three are divided by 0.82 so that the real ones are 1% for a rig (electronics box), 0.5% for a card in an electronics box, 0.1% for a card and 0.5% for BTC in a cabinet or bag. Safes, bosses and the old rig do not decay.
-
-### BTC risk choice
-
-BTC uses the persisted dynamic value, which is restored explicitly after item creation on every load. The recipe `1 btc + 1 usb -> 1 btc_usb` converts it to a fixed 250,000₽ item.
 
 ## Intent / Invariant Mapping
 
@@ -94,9 +100,8 @@ BTC uses the persisted dynamic value, which is restored explicitly after item cr
 | Rig in the bunker | `installed` and `max_rig_level` in FileData; the found rig is a barter item handed in once |
 | Active-play progress | Additive player step callback mutates the namespaced progress structure |
 | More cards yield more | Mining speed `3^((n-1)/9)` and storage of 2 to 5 BTC |
-| Cycle-based volatile price | `RandomRange(100000, 400000)` on the first Hub entry after a BTC was mined |
-| Fixed-value risk control | BTC USB recipe and 250,000₽ item value |
-| Visible ready state | Separate `rig chest ... btc` sprites and the rig screen |
+| Volatile price without hoarding | New price after raids; the value is fixed when BTC leaves the rig |
+| Visible ready state | Five lights on the rig and the rig screen |
 
 ## State and Persistence
 
@@ -137,10 +142,10 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 
 ## Custom IDs
 
-- Items: `gpu`, `btc`, `btc_usb`, `miner_0` … `miner_10`
+- Items: `gpu`, `btc`, `btc3485717804_10` … `btc3485717804_40`, `btc_usb`, `miner_0` … `miner_10`
 - NPC and speaker: `gpu3485717804_technician`
-- Objects: `btc_obj`, `gpu3485717804_rig_view`; chests `gpu3485717804_rig`, `gpu3485717804_old_rig`
-- Numerous sprite names such as `gpu sprite`, `rig 10`, and `rig chest 10 btc`
+- Objects: `btc_obj`, `gpu3485717804_rig_light`, `gpu3485717804_rig_view`; chests `gpu3485717804_rig`, `gpu3485717804_old_rig`
+- Numerous sprite names such as `gpu sprite`, `rig 10`, and `rig light`
 - Persistence keys listed above
 
 ## Cross-Mod Collision Surfaces

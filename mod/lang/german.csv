@@ -2,9 +2,10 @@ Descriptor,Text
 gpu3485717804.gpu,Grafikkarte
 gpu3485717804.gpu_desc,"Eine leistungsstarke Grafikkarte. Baue sie in ein Mining-Rig ein, um Bitcoins zu schürfen."
 gpu3485717804.btc,Bitcoin
-gpu3485717804.btc_desc,"Der Kurs ändert sich bei der Abrechnung jedes Mining-Zyklus. Speichere 1 BTC auf einem USB-Stick, um den Wert zu sichern."
+gpu3485717804.btc_desc,"Ein Bitcoin, der nicht aus deinem Rig stammt. Sein Wert ist auf 250.000 Rubel festgelegt."
+gpu3485717804.locked,Bei einem Kurs von {price} Rubel aus deinem Rig genommen. Der Wert ändert sich nicht mehr.
 gpu3485717804.usb,Bitcoin-USB-Stick
-gpu3485717804.usb_desc,USB-Wallet mit 1 BTC im festen Wert von 250.000 Rubel.
+gpu3485717804.usb_desc,Eine USB-Wallet aus einer früheren Version mit 1 BTC im Wert von 250.000 Rubel.
 gpu3485717804.rig,GPU-Mining-Rig
 gpu3485717804.empty,"Gib es dem Mining-Techniker im Bunker, damit er es aufbaut."
 gpu3485717804.installed,Ein Rig aus einer früheren Version. Seine {n} Grafikkarten sind im Rig im Bunker bereits berücksichtigt.
@@ -17,6 +18,7 @@ gpu3485717804.hello_empty,"Das Rig ist bereit. Bring mir eine Grafikkarte, dann 
 gpu3485717804.hello,"Das Rig läuft. Grafikkarten: {n}/10. Das ergibt alle {min} Minuten einen Bitcoin, und das Rig fasst bis zu {max}. Kurs: {price} Rubel."
 gpu3485717804.take_all,Alle Bitcoins nehmen
 gpu3485717804.take_one,Einen Bitcoin nehmen
+gpu3485717804.price,Bitcoin-Kurs: {price} Rubel
 gpu3485717804.next,Nächster Bitcoin in {min} Min.
 gpu3485717804.stopped,Voll. Das Mining steht still.
 gpu3485717804.no_card,Keine Grafikkarte eingebaut
@@ -31,4 +33,4 @@ gpu3485717804.again_a,"Dort stehen immer noch alte Rigs herum. Wenn du wieder vo
 gpu3485717804.mine,Wie funktioniert das Mining?
 gpu3485717804.mine_a,"Es schürft, während du spielst, im Raid und im Bunker. Eine Karte braucht etwa 45 Minuten für einen Bitcoin, zehn Karten etwa 15. Das Rig in deinem Zimmer fasst je nach Karten nur 2 bis 5 Bitcoins. Ist es voll, bleibt es stehen, also nimm ab und zu welche heraus."
 gpu3485717804.sell,Was mache ich mit Bitcoins?
-gpu3485717804.sell_a,"Der Kurs ändert sich mit jedem Zyklus und liegt zwischen 100.000 und 400.000 Rubel. Verkaufe, wenn er hoch ist, oder stelle einen Bitcoin-USB-Stick her, um 250.000 Rubel zu sichern."
+gpu3485717804.sell_a,"Solange Bitcoins im Rig sind, schwankt ihr Kurs zwischen 100.000 und 400.000 Rubel. Nimmst du einen heraus, wird sein Wert zum aktuellen Kurs festgelegt. Der Kurs ändert sich, während du auf Raids bist. Warte nicht zu lange auf den perfekten Kurs: Ein volles Rig hört auf zu schürfen. Anderswo gefundene Bitcoins sind immer 250.000 wert."

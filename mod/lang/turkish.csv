@@ -2,9 +2,10 @@ Descriptor,Text
 gpu3485717804.gpu,Ekran kartı
 gpu3485717804.gpu_desc,Yüksek performanslı bir ekran kartı. Bitcoin kazmak için madencilik sistemine tak.
 gpu3485717804.btc,Bitcoin
-gpu3485717804.btc_desc,Her madencilik döngüsünün ödülü hesaplandığında fiyat değişir. Değeri sabitlemek için USB belleğe 1 BTC aktar.
+gpu3485717804.btc_desc,Sisteminin dışında bulunan bir Bitcoin. Değeri 250.000 rublede sabittir.
+gpu3485717804.locked,Fiyat {price} rubleyken sisteminden alındı. Değeri artık değişmez.
 gpu3485717804.usb,Bitcoin USB belleği
-gpu3485717804.usb_desc,Sabit değeri 250.000 ruble olan 1 BTC içeren USB cüzdanı.
+gpu3485717804.usb_desc,Eski bir sürümden kalma USB cüzdan. İçinde 250.000 ruble değerinde 1 BTC var.
 gpu3485717804.rig,GPU madencilik sistemi
 gpu3485717804.empty,Kurdurmak için sığınaktaki madencilik teknisyenine ver.
 gpu3485717804.installed,Eski bir sürümden kalma sistem. {n} ekran kartı sığınaktaki sisteme zaten sayıldı.
@@ -17,6 +18,7 @@ gpu3485717804.hello_empty,"Sistem hazır. Bana bir ekran kartı getir, kazmaya b
 gpu3485717804.hello,Sistem çalışıyor. Ekran kartı: {n}/10. Her {min} dakikada bir Bitcoin çıkarıyor ve sistemde en fazla {max} tane birikiyor. Fiyat: {price} ruble.
 gpu3485717804.take_all,Tüm Bitcoin'leri al
 gpu3485717804.take_one,Bir Bitcoin al
+gpu3485717804.price,Bitcoin fiyatı: {price} ruble
 gpu3485717804.next,Sonraki Bitcoin: {min} dk
 gpu3485717804.stopped,Dolu. Madencilik durdu.
 gpu3485717804.no_card,Takılı ekran kartı yok
@@ -31,4 +33,4 @@ gpu3485717804.again_a,Orada hâlâ eski sistemler var. Yine yolun düşerse bir 
 gpu3485717804.mine,Madencilik nasıl işliyor?
 gpu3485717804.mine_a,"Sen oynarken hem baskınlarda hem sığınakta kazar. Bir kart bir Bitcoin'i yaklaşık 45 dakikada, on kart yaklaşık 15 dakikada çıkarır. Odandaki sistem kart sayısına göre yalnızca 2 ila 5 Bitcoin tutar. Dolunca durur, bu yüzden ara sıra boşalt."
 gpu3485717804.sell,Bitcoin ile ne yapmalıyım?
-gpu3485717804.sell_a,Fiyat her döngüde 100.000 ile 400.000 ruble arasında değişir. Yüksekken sat ya da 250.000 rubleyi sabitlemek için Bitcoin USB üret.
+gpu3485717804.sell_a,"Bitcoin sistemdeyken fiyatı 100.000 ile 400.000 ruble arasında değişir. Birini aldığın anda değeri o anki fiyattan sabitlenir. Fiyat, sen baskındayken değişir. Kusursuz fiyatı çok bekleme: dolu sistem kazmayı bırakır. Başka yerde bulduğun Bitcoin her zaman 250.000 eder."

@@ -15,9 +15,9 @@ ItemSetSpriteIngame("gpu","gpu sprite");
 --Bitcoin base
 ItemBarterCreate("btc");
 ItemSetName("btc", "Bitcoin");
-ItemSetDescription("btc" , "A digital currency whose price updates at the time of mining and stays constant until the next cycle. Store it in a USB wallet to secure a stable exchange value." );
+ItemSetDescription("btc" , "A Bitcoin found outside your rig, worth 250,000 rubles." );
 ItemSetWeight("btc" , 0 );
-ItemSetPriceValue("btc", 100000);
+ItemSetPriceValue("btc", 250000);
 ItemSetStackLimit("btc", 1);
 
 --btc sprite
@@ -25,7 +25,23 @@ SpriteLoad("btc sprite","sprite/btc.png",1,0,0,0);
 ItemSetSpriteInventory("btc","btc sprite");
 ItemSetSpriteIngame("btc","btc sprite");
 
---Bitcoin usb base
+-- Bitcoin taken out of the rig: one item per price from 100,000 to 400,000 in
+-- steps of 10,000, because the value belongs to the item.
+let price_step = 10;
+while (price_step <= 40) {
+    let locked_id = "btc3485717804_" + String(price_step);
+    ItemBarterCreate(locked_id);
+    ItemSetName(locked_id, "Bitcoin (" + String(price_step * 10) + ",000)");
+    ItemSetDescription(locked_id, "Bitcoin from your rig.");
+    ItemSetWeight(locked_id, 0);
+    ItemSetPriceValue(locked_id, price_step * 10000);
+    ItemSetStackLimit(locked_id, 1);
+    ItemSetSpriteInventory(locked_id, "btc sprite");
+    ItemSetSpriteIngame(locked_id, "btc sprite");
+    price_step += 1;
+}
+
+--Bitcoin usb base. Cannot be made since 2.0.0; kept for older saves.
 ItemBarterCreate("btc_usb");
 ItemSetName("btc_usb", "Bitcoin USB");
 ItemSetDescription("btc_usb" , "A secure USB device that stores 1 BTC at a fixed value. Once stored, the bitcoin's price will no longer fluctuate. Stability is ensured by the Bunker network.");
@@ -72,7 +88,3 @@ CraftingRecipeCreate(CraftingType_Extras,Base_Module_None,0,[
     ["gameboy",10],
     ["gamestation",10]
 ],["gpu",1]);
-CraftingRecipeCreate(CraftingType_Extras,Base_Module_None,0,[
-    ["btc",1],
-    ["usb",1],
-],["btc_usb",1]);

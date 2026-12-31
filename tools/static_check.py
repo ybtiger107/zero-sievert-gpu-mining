@@ -120,8 +120,15 @@ if GPU_MINING:
         errors.append("mining speeds are not 3^((n-1)/9)")
     if "let capacities = [0, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5]" not in init:
         errors.append("rig capacities changed")
-    if "RandomRange(100000, 400000)" not in init:
-        errors.append("BTC settlement price range is not 100000..400000")
+    if "IrandomRange(10, 40) * 10000" not in init or "progress.price_due >= 18000" not in init:
+        errors.append("BTC price is not 100000..400000 in steps of 10000 after five minutes in raids")
+    # The value of a BTC is fixed when it leaves the rig; a found one is 250000.
+    if 'ItemSetPriceValue("btc"' in init or 'ItemSetPriceValue("btc", 250000)' not in items:
+        errors.append("the value of found BTC is not fixed at 250000")
+    if "while (price_step <= 40)" not in items or "ItemSetPriceValue(locked_id, price_step * 10000)" not in items:
+        errors.append("BTC items with fixed prices missing")
+    if '"btc_usb",1]' in items.replace(" ", ""):
+        errors.append("btc_usb recipe reintroduced")
     if 'ItemSetPriceValue("btc_usb", 250000)' not in items:
         errors.append("btc_usb fixed value is not 250000")
     # Older saves hold miner_0..miner_10, so all of them must stay defined.
@@ -164,7 +171,7 @@ if GPU_MINING:
             if needle not in body:
                 errors.append(f"step checkpoint policy missing: {needle}")
         # Nothing may be written in a raid.
-        guard = body.find("if (GameIsInRaid()) {\n        return;")
+        guard = body.find("if (GameIsInRaid()) {\n        StructSet(progress, \"price_due\", progress.price_due + 1);\n        return;")
         if guard < 0 or guard > min(body.find("FileDataWrite"), body.find("store_mined(progress)")):
             errors.append("step callback can write in a raid")
     # Pending BTC is the rig's store: never cleared on Hub entry, only
@@ -175,7 +182,7 @@ if GPU_MINING:
                if re.search(r'FileDataWrite\(\s*"gpu_mining_3485717804_pending_btc"', p.read_text(encoding="utf-8"))]
     if sorted(writers) != ["hub_rig.script", "init.script"]:
         errors.append(f"pending BTC is written in {writers}")
-    for needle in ('has_space = InventoryAdd({ item : "btc", quantity : 1 })',
+    for needle in ('has_space = InventoryAdd({ item : item_id, quantity : 1 })',
                    'FileDataWrite("gpu_mining_3485717804_pending_btc", Clamp(stored - taken, 0, 100))'):
         if needle not in hub_rig:
             errors.append(f"taking BTC out of the rig missing: {needle}")
@@ -184,7 +191,7 @@ if GPU_MINING:
         if needle not in technician:
             errors.append(f"technician hand-over missing: {needle}")
     # Verified positions: see docs/implementation.md.
-    if 'NpcSpawn("gpu3485717804_technician", 551, 1018)' not in init or 'ObjectSpawn("btc_obj", 320, 900)' not in init:
+    if 'NpcSpawn("gpu3485717804_technician", 551, 1018)' not in init or 'ObjectSpawn("btc_obj", 320, 900)' not in hub_rig:
         errors.append("bunker positions changed")
     for needle in ("[[377, 434], [376, 1121], [337, 965], undefined]", "[[376, 364], [377, 1002], undefined, [1017, 1030]]",
                    "CoopIsAuthority()",
@@ -220,7 +227,7 @@ if GPU_MINING:
 
     # Sprites named with a level must exist for every level.
     for level in range(11):
-        for name in (f"rig_{level}.png", f"rig_chest_{level}.png") + ((f"rig_chest_{level}_btc.png",) if level else ()):
+        for name in (f"rig_{level}.png", f"rig_chest_{level}.png"):
             if not (MOD / "sprite" / name).is_file():
                 errors.append(f"sprite {name} missing")
     for name in re.findall(r'SpriteLoad\([^;]*?"(sprite/[^"]+\.png)"', raw):

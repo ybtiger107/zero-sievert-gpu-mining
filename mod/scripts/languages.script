@@ -27,6 +27,15 @@ ScriptExpose("GpuMining3485717804ApplyLanguage", func() {
     ChestSetName("gpu3485717804_rig", Translate("gpu3485717804.rig"));
     ChestSetName("gpu3485717804_old_rig", Translate("gpu3485717804.rig"));
 
+    let price_step = 10;
+    while (price_step <= 40) {
+        let locked_id = "btc3485717804_" + String(price_step);
+        let price = String(price_step * 10) + ",000";
+        ItemSetName(locked_id, Translate("gpu3485717804.btc") + " (" + price + ")");
+        ItemSetDescription(locked_id, StringReplaceAll(Translate("gpu3485717804.locked"), "{price}", price));
+        price_step += 1;
+    }
+
     let level = 0;
     while (level <= 10) {
         let rig_id = "miner_" + String(level);

@@ -192,7 +192,7 @@ ScriptExpose("GpuMining3485717804UpdateGreeting", func(npc) {
             let rig_capacity = ScriptGet("GpuMining3485717804RigCapacity");
             line = StringReplaceAll(line, "{min}", String(Round(45 / rig_speed(level))));
             line = StringReplaceAll(line, "{max}", String(rig_capacity(level)));
-            line = StringReplaceAll(line, "{price}", String(FileDataRead("gpu_mining_3485717804_btc_price")));
+            line = StringReplaceAll(line, "{price}", String(Round(FileDataRead("gpu_mining_3485717804_btc_price") / 1000)) + ",000");
         }
     }
     SpeakerAddHello("gpu3485717804_technician", line);

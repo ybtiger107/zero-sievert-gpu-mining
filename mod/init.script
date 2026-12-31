@@ -163,7 +163,7 @@ ScriptExpose("GpuMining3485717804InitializeState", func() {
     }
 
     -- Added in 2.0.0: "mined" is BTC mined in a raid and not yet moved to
-    -- pending_btc, "price_due" asks for a new price on the next Hub entry. An
+    -- pending_btc, "price_due" counts raid steps since the last price. An
     -- older save with a completed cycle still gets that cycle's old reward.
     progress = FileDataRead("gpu_mining_3485717804_progress");
     if (StructExists(progress, "mined") == false) {
@@ -262,12 +262,12 @@ ObjectAddScript("obj_player", "step_normal_event", func(_inst) {
         if (next_steps >= 162000) {
             next_steps -= 162000;
             StructSet(progress, "mined", progress.mined + 1);
-            StructSet(progress, "price_due", 1);
         }
         StructSet(progress, "steps", next_steps);
         StructSet(progress, "unsaved", progress.unsaved + 1);
     }
     if (GameIsInRaid()) {
+        StructSet(progress, "price_due", progress.price_due + 1);
         return;
     }
     if (progress.mined > 0) {
@@ -294,13 +294,15 @@ EventAssignFunction("enter_hub", func() {
         store_mined(progress);
         progress = get_progress();
     }
-    if (progress.price_due == 1) {
+    -- The market moves while the player is away: a new price after at least five
+    -- minutes in raids, in steps of 10,000. Loading a save or walking in and out
+    -- of a raid does not change it.
+    if (progress.price_due >= 18000) {
         StructSet(progress, "price_due", 0);
-        FileDataWrite("gpu_mining_3485717804_btc_price", Round(RandomRange(100000, 400000)));
+        FileDataWrite("gpu_mining_3485717804_btc_price", IrandomRange(10, 40) * 10000);
         FileDataWrite("gpu_mining_3485717804_progress", progress);
         progress = get_progress();
     }
-    ItemSetPriceValue("btc", FileDataRead("gpu_mining_3485717804_btc_price"));
 
     -- Hub-entry checkpoint and numeric compatibility mirror for older mod
     -- versions. Whole steps only: loading rounds the mirror, and a difference
@@ -314,7 +316,8 @@ EventAssignFunction("enter_hub", func() {
         FileDataWrite("gpu_mining_3485717804_progress", progress);
     }
 
-    ObjectSpawn("btc_obj", 320, 900);
+    let spawn_hub_rig = ScriptGet("GpuMining3485717804SpawnHubRig");
+    spawn_hub_rig();
     let add_rig_prompt = ScriptGet("GpuMining3485717804AddRigPrompt");
     add_rig_prompt();
 

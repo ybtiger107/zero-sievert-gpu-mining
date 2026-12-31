@@ -1,12 +1,9 @@
--- The rig in the player's room. It shows the installed cards and whether it holds
--- Bitcoin, and is used with the [F] prompt like a person: it opens a screen to
--- take the Bitcoin out. Cards are installed by the technician.
+-- The rig in the player's room. It shows the installed cards and five lights, one
+-- per Bitcoin it can hold, and is used with the [F] prompt like a person: it
+-- opens a screen to take the Bitcoin out. Cards are installed by the technician.
 let level = 0;
 while (level <= 10) {
     SpriteLoad("rig chest " + String(level), "sprite/rig_chest_" + String(level) + ".png", 1, 0, 16, 16);
-    if (level > 0) {
-        SpriteLoad("rig chest " + String(level) + " btc", "sprite/rig_chest_" + String(level) + "_btc.png", 1, 0, 16, 16);
-    }
     level += 1;
 }
 
@@ -16,21 +13,107 @@ ObjectSetScript("btc_obj", "create_event", func(_inst) {
     _inst.y = 900;
     _inst.depth = -910;
     _inst.visible = false;
+    _inst.gpu_clock = 0;
 });
 
+-- Lights on the five cards of the second shelf, from the left:
+--   green         a Bitcoin is stored
+--   green, blinks the next Bitcoin is being mined
+--   blue          free, mined after that
+--   red, blinks   not available with this number of cards
+-- The rig works out what they show; the light objects read it from the player.
 ObjectSetScript("btc_obj", "step_normal_event", func(_inst) {
+    let player = GetInstanceOfObject("obj_player");
+    if (player == -1) {
+        return;
+    }
     let is_installed = ScriptGet("GpuMining3485717804IsInstalled");
     if (is_installed() == false) {
         _inst.visible = false;
+        player.gpu_mining_3485717804_lights = undefined;
         return;
     }
     let rig_level = FileDataRead("gpu_mining_3485717804_max_rig_level");
-    let sprite_id = "rig chest " + String(rig_level);
-    if (rig_level > 0 and FileDataRead("gpu_mining_3485717804_pending_btc") > 0) {
-        sprite_id = sprite_id + " btc";
-    }
-    _inst.sprite_index = SpriteGet(sprite_id);
+    _inst.sprite_index = SpriteGet("rig chest " + String(rig_level));
     _inst.visible = true;
+
+    let rig_capacity = ScriptGet("GpuMining3485717804RigCapacity");
+    let capacity = rig_capacity(rig_level);
+    let stored = FileDataRead("gpu_mining_3485717804_pending_btc");
+    _inst.gpu_clock += 1;
+    if (_inst.gpu_clock >= 240) {
+        _inst.gpu_clock = 0;
+    }
+    -- Mining blinks one and a half times a second, red once in two seconds.
+    let mining_on = _inst.gpu_clock - (Floor(_inst.gpu_clock / 40) * 40) < 24;
+    let red_on = _inst.gpu_clock - (Floor(_inst.gpu_clock / 120) * 120) < 70;
+
+    let lights = [];
+    let i = 0;
+    while (i < 5) {
+        -- Frames: 0 red, 1 red dim, 2 blue, 3 green, 4 green dim. Five more with
+        -- a holder, for places without a card.
+        let frame = 1;
+        if (red_on) {
+            frame = 0;
+        }
+        if (i < capacity) {
+            frame = 2;
+            if (i == stored) {
+                frame = 4;
+                if (mining_on) {
+                    frame = 3;
+                }
+            }
+        }
+        if (i < stored) {
+            frame = 3;
+        }
+        if (i >= rig_level) {
+            frame += 5;
+        }
+        ArrayPush(lights, frame);
+        i += 1;
+    }
+    player.gpu_mining_3485717804_lights = lights;
+});
+
+SpriteLoad("rig light", "sprite/rig_light.png", 10, 0, 0, 0);
+ObjectAddScript("obj_player", "create_event", func(_inst) {
+    _inst.gpu_mining_3485717804_lights = undefined;
+});
+
+ObjectCreate("gpu3485717804_rig_light");
+ObjectSetScript("gpu3485717804_rig_light", "create_event", func(_inst) {
+    _inst.sprite_index = SpriteGet("rig light");
+    _inst.image_speed = 0;
+    _inst.image_index = 0;
+    _inst.depth = -911;
+    _inst.visible = false;
+    _inst.gpu_place = Round((_inst.x - 309) / 5);
+});
+ObjectSetScript("gpu3485717804_rig_light", "step_normal_event", func(_inst) {
+    let player = GetInstanceOfObject("obj_player");
+    if (player == -1) {
+        return;
+    }
+    let lights = player.gpu_mining_3485717804_lights;
+    if (lights == undefined) {
+        _inst.visible = false;
+        return;
+    }
+    _inst.image_index = lights[_inst.gpu_place];
+    _inst.visible = true;
+});
+
+-- The rig and its lights. The cards of the second shelf are 5 pixels apart.
+ScriptExpose("GpuMining3485717804SpawnHubRig", func() {
+    ObjectSpawn("btc_obj", 320, 900);
+    let i = 0;
+    while (i < 5) {
+        ObjectSpawn("gpu3485717804_rig_light", 309 + i * 5, 895);
+        i += 1;
+    }
 });
 
 -- The prompt belongs to the room, so it is added on every Hub entry and when the
@@ -48,7 +131,8 @@ ScriptExpose("GpuMining3485717804AddRigPrompt", func() {
 
 ScriptExpose("GpuMining3485717804OpenStore", func() {
     let level = FileDataRead("gpu_mining_3485717804_max_rig_level");
-    let title = Translate("gpu3485717804.rig") + " " + String(level) + "/10";
+    let price = FileDataRead("gpu_mining_3485717804_btc_price");
+    let title = StringReplaceAll(Translate("gpu3485717804.price"), "{price}", String(Round(price / 1000)) + ",000");
     let tiles = [];
     if (level <= 0) {
         ArrayPush(tiles, { id : "status", name : Translate("gpu3485717804.no_card"), sprite : "rig 0", locked : true });
@@ -98,15 +182,19 @@ ScriptExpose("GpuMining3485717804OpenStore", func() {
     });
 });
 
--- Takes up to count BTC out of the rig. BTC does not stack, so it goes into the
--- bag one by one; what does not fit stays in the rig. Returns false then.
+-- Takes up to count BTC out of the rig. Each becomes the item whose fixed value is
+-- the price of this moment, so only the few in the rig can wait for a better one.
+-- BTC does not stack, so it goes into the bag one by one; what does not fit stays
+-- in the rig. Returns false then.
 ScriptExpose("GpuMining3485717804TakeBtc", func(count) {
     let stored = FileDataRead("gpu_mining_3485717804_pending_btc");
     let wanted = Min(count, stored);
+    let price = FileDataRead("gpu_mining_3485717804_btc_price");
+    let item_id = "btc3485717804_" + String(Clamp(Round(price / 10000), 10, 40));
     let taken = 0;
     let has_space = true;
     while (taken < wanted and has_space) {
-        has_space = InventoryAdd({ item : "btc", quantity : 1 });
+        has_space = InventoryAdd({ item : item_id, quantity : 1 });
         if (has_space) {
             taken += 1;
         }

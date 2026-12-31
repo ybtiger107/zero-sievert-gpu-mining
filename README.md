@@ -8,12 +8,12 @@ Add a long-term, risk-based cryptocurrency economy built around finding a rare m
 
 - Adds a passive progression loop alongside raids and ordinary bunker activity.
 - Turns rare electronics into a ten-level upgrade path.
-- Combines uncertain BTC prices with a fixed-value USB conversion choice.
+- Lets the player choose when to take BTC out at a changing price.
 - Provides visible rig states and a bunker collection point.
 
 ## Intended Player Experience
 
-The player searches for scarce hardware, commits money and materials to upgrades, lets the rig progress during normal play, and periodically collects BTC. The reward is intentionally slow and uncertain: higher rig levels increase output, while price volatility and the fixed-value USB create a risk decision.
+The player searches for scarce hardware, commits money and materials to upgrades, lets the rig progress during normal play, and periodically collects BTC. The reward is intentionally slow and uncertain: higher rig levels increase output, while the changing price creates a light risk decision.
 
 ## Gameplay / Functional Loop
 
@@ -22,7 +22,7 @@ The player searches for scarce hardware, commits money and materials to upgrades
 3. Find, buy, or craft GPUs and hand them in: one card is one level, up to 10.
 4. Mine during active gameplay: a BTC takes 45 minutes with one card and 15 with ten.
 5. Take the BTC out of the rig in the player's room, all at once or one by one. The rig stops when it is full.
-6. Sell BTC at its current variable value or craft one BTC plus one USB into a fixed-value BTC USB.
+6. Taking BTC out fixes its value at the current price. Sell it any time after that.
 
 ## Core Features
 
@@ -30,8 +30,8 @@ The player searches for scarce hardware, commits money and materials to upgrades
 - A guaranteed mining rig in the Zakov apartments while the player has none. Later visits find an old rig there that may hold a graphics card (3%) or BTC (20%).
 - GPU, BTC, and BTC USB items, recipes, loot, values, and sprites.
 - Persistent mining time, rig level, ready output, and BTC price.
-- Dynamic BTC price between 100,000₽ and 400,000₽ after a completed cycle.
-- BTC USB fixed at 250,000₽.
+- BTC in the rig follows a price between 100,000₽ and 400,000₽ that changes while the player raids; taking it out fixes its value.
+- BTC found elsewhere is worth 250,000₽.
 - The bunker rig shows its cards, holds 2 to 5 BTC and is emptied by the player.
 
 ## Core Invariants
@@ -39,14 +39,13 @@ The player searches for scarce hardware, commits money and materials to upgrades
 - The mining rig is found as an item and stands in the bunker once handed in. It is not a hideout module.
 - Progress requires an installed rig with at least one GPU and accumulated active play; offline real time is not promised.
 - More cards mine faster and let the rig hold more BTC.
-- BTC price changes only at cycle completion and remains stable until the next cycle.
-- BTC USB trades upside for a fixed value; it is a risk-control choice, not always the most profitable choice.
+- The price only matters for the 2 to 5 BTC in the rig, so it cannot be beaten by hoarding, and taking everything at once is never far from the best choice.
 - Hardware and direct BTC drops remain rare enough to support a long-term progression loop.
 - Level, progress, uncollected BTC and price of earlier versions carry over.
 
 ## Balance and Progression
 
-The published implementation uses ten GPU upgrades, 15 to 45 minutes per BTC, rare loot chances, a 2,000,000₽ GPU value, variable BTC, and a 250,000₽ BTC USB. These numbers are balance choices and may be tuned after compatibility is restored.
+The published implementation uses ten GPU upgrades, 15 to 45 minutes per BTC, rare loot chances, a 2,000,000₽ GPU value, variable BTC, and 250,000₽ for found BTC. These numbers are balance choices and may be tuned after compatibility is restored.
 
 ## Current Implementation Summary
 

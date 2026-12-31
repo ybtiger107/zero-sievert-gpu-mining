@@ -2,9 +2,10 @@ Descriptor,Text
 gpu3485717804.gpu,Karta graficzna
 gpu3485717804.gpu_desc,"Wydajna karta graficzna. Zamontuj ją w koparce, by wydobywać bitcoiny."
 gpu3485717804.btc,Bitcoin
-gpu3485717804.btc_desc,"Kurs zmienia się przy rozliczeniu każdego cyklu wydobycia. Zapisz 1 BTC na pendrivie, by zachować stałą wartość."
+gpu3485717804.btc_desc,Bitcoin znaleziony poza twoją koparką. Ma stałą wartość 250 000 rubli.
+gpu3485717804.locked,Wyjęty z twojej koparki po kursie {price} rubli. Jego wartość już się nie zmienia.
 gpu3485717804.usb,Pendrive z bitcoinem
-gpu3485717804.usb_desc,Portfel USB zawierający 1 BTC o stałej wartości 250 000 rubli.
+gpu3485717804.usb_desc,"Portfel USB z wcześniejszej wersji, zawierający 1 BTC o wartości 250 000 rubli."
 gpu3485717804.rig,Koparka GPU
 gpu3485717804.empty,"Oddaj ją technikowi od koparek w bunkrze, a ją zamontuje."
 gpu3485717804.installed,Koparka z wcześniejszej wersji. Jej karty graficzne ({n}) są już wliczone do koparki w bunkrze.
@@ -17,6 +18,7 @@ gpu3485717804.hello_empty,"Koparka jest gotowa. Przynieś kartę graficzną, a z
 gpu3485717804.hello,"Koparka działa. Karty graficzne: {n}/10. To jeden bitcoin co {min} min, a w koparce mieści się ich do {max}. Kurs: {price} rubli."
 gpu3485717804.take_all,Weź wszystkie bitcoiny
 gpu3485717804.take_one,Weź jednego bitcoina
+gpu3485717804.price,Kurs bitcoina: {price} rubli
 gpu3485717804.next,Następny bitcoin za {min} min
 gpu3485717804.stopped,Pełna. Wydobycie stoi.
 gpu3485717804.no_card,Brak karty graficznej
@@ -31,4 +33,4 @@ gpu3485717804.again_a,"Wciąż stoją tam stare koparki. Jeśli będziesz znów 
 gpu3485717804.mine,Jak działa wydobycie?
 gpu3485717804.mine_a,"Koparka pracuje, gdy grasz, na rajdach i w bunkrze. Jedna karta potrzebuje około 45 minut na bitcoina, dziesięć kart około 15. Koparka w twoim pokoju mieści tylko od 2 do 5 bitcoinów, zależnie od kart. Pełna przestaje pracować, więc co jakiś czas ją opróżniaj."
 gpu3485717804.sell,Co zrobić z bitcoinami?
-gpu3485717804.sell_a,"Kurs zmienia się co cykl, od 100 000 do 400 000 rubli. Sprzedaj, gdy jest wysoki, albo wytwórz pendrive z bitcoinem, by zapewnić sobie 250 000 rubli."
+gpu3485717804.sell_a,"Dopóki bitcoiny są w koparce, ich kurs waha się od 100 000 do 400 000 rubli. Gdy któregoś wyjmiesz, jego wartość zostaje ustalona po kursie z tej chwili. Kurs zmienia się, gdy jesteś na rajdach. Nie czekaj zbyt długo na idealny: pełna koparka przestaje pracować. Bitcoiny znalezione gdzie indziej są zawsze warte 250 000."

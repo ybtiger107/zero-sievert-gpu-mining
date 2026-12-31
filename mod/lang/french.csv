@@ -2,9 +2,10 @@ Descriptor,Text
 gpu3485717804.gpu,Carte graphique
 gpu3485717804.gpu_desc,Carte graphique haute performance. Installez-la dans une station de minage pour miner des bitcoins.
 gpu3485717804.btc,Bitcoin
-gpu3485717804.btc_desc,Le cours évolue au règlement de chaque cycle de minage. Placez 1 BTC sur une clé USB pour figer sa valeur.
+gpu3485717804.btc_desc,Un bitcoin trouvé hors de votre station. Sa valeur est fixée à 250 000 roubles.
+gpu3485717804.locked,Retiré de votre station au cours de {price} roubles. Sa valeur ne change plus.
 gpu3485717804.usb,Clé USB bitcoin
-gpu3485717804.usb_desc,Portefeuille USB contenant 1 BTC d’une valeur fixe de 250 000 roubles.
+gpu3485717804.usb_desc,Un portefeuille USB d'une version précédente contenant 1 BTC d'une valeur de 250 000 roubles.
 gpu3485717804.rig,Station de minage GPU
 gpu3485717804.empty,Confiez-la au technicien de minage du bunker pour l'installer.
 gpu3485717804.installed,Une station d'une version précédente. Ses {n} cartes graphiques sont déjà prises en compte dans la station du bunker.
@@ -17,6 +18,7 @@ gpu3485717804.hello_empty,La station est prête. Apporte-moi une carte graphique
 gpu3485717804.hello,"La station tourne. Cartes graphiques : {n}/10. Ça fait un bitcoin toutes les {min} minutes, et la station en contient jusqu'à {max}. Cours : {price} roubles."
 gpu3485717804.take_all,Prendre tous les bitcoins
 gpu3485717804.take_one,Prendre un bitcoin
+gpu3485717804.price,Cours du bitcoin : {price} roubles
 gpu3485717804.next,Prochain bitcoin dans {min} min
 gpu3485717804.stopped,Pleine. Le minage est arrêté.
 gpu3485717804.no_card,Aucune carte graphique installée
@@ -31,4 +33,4 @@ gpu3485717804.again_a,"Il y traîne encore de vieilles stations. Si tu repasses,
 gpu3485717804.mine,Comment fonctionne le minage ?
 gpu3485717804.mine_a,"La station mine pendant que tu joues, en raid comme au bunker. Une carte met environ 45 minutes pour un bitcoin, dix cartes environ 15. La station dans ta chambre ne contient que 2 à 5 bitcoins selon les cartes. Une fois pleine, elle s'arrête, alors vide-la de temps en temps."
 gpu3485717804.sell,Que faire des bitcoins ?
-gpu3485717804.sell_a,"Le cours change à chaque cycle, entre 100 000 et 400 000 roubles. Vends quand il est haut, ou fabrique une clé USB Bitcoin pour garantir 250 000 roubles."
+gpu3485717804.sell_a,"Tant que les bitcoins sont dans la station, leur cours varie entre 100 000 et 400 000 roubles. Quand tu en retires un, sa valeur est fixée au cours du moment. Le cours change pendant que tu es en raid. N'attends pas trop le cours parfait : une station pleine cesse de miner. Les bitcoins trouvés ailleurs valent toujours 250 000."
