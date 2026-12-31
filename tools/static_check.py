@@ -4,11 +4,12 @@
 Usage: python3 tools/static_check.py [mod_dir]
 
 Without an argument the GPU Mining payload is checked, including its gameplay
-invariants. With a mod directory only the generic Mod API 3 checks run.
+invariants. With a mod directory only the generic Mod API checks run.
 
 These are string-level checks. They reject known failure patterns; they do
 not prove Catspeak runtime behavior.
 """
+import csv
 import pathlib
 import re
 import sys
@@ -50,7 +51,7 @@ def top_level_text(src):
 
 
 scripts = sorted(MOD.rglob("*.script"))
-codes = {path: strip(path.read_text(errors="replace")) for path in scripts}
+codes = {path: strip(path.read_text(encoding="utf-8", errors="replace")) for path in scripts}
 
 for path, code in codes.items():
     name = path.relative_to(MOD)
@@ -76,11 +77,11 @@ for path, code in codes.items():
 # ScriptGet names must be exposed by this mod or be one of its script files.
 # A ScriptGet outside any func runs immediately, so its ScriptExpose must
 # come earlier in the same file.
-raw = "\n".join(p.read_text(errors="replace") for p in scripts)
+raw = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in scripts)
 exposed = re.findall(r'ScriptExpose\(\s*"([^"]+)"', raw)
 script_files = {str(p.relative_to(MOD)) for p in scripts} | {p.name for p in scripts}
 for path in scripts:
-    text = path.read_text(errors="replace")
+    text = path.read_text(encoding="utf-8", errors="replace")
     blanked = top_level_text(re.sub(r"--[^\n]*", "", text))
     for m in re.finditer(r'ScriptGet\(\s*"([^"]+)"', blanked):
         expose = re.search(r'ScriptExpose\(\s*"%s"' % re.escape(m.group(1)), text)
@@ -102,9 +103,15 @@ for dest in re.findall(r'NpcCopy\(\s*"([^"]+)"', raw):
         errors.append(f"NpcCopy destination '{dest}' was already created by NpcCreate")
 
 if GPU_MINING:
-    init = (MOD / "init.script").read_text()
-    items = (MOD / "scripts" / "item.script").read_text()
-    rigs = (MOD / "scripts" / "rig.script").read_text()
+    def script(name):
+        return (MOD / "scripts" / name).read_text(encoding="utf-8")
+
+    init = (MOD / "init.script").read_text(encoding="utf-8")
+    items = script("item.script")
+    rigs = script("rig.script")
+    hub_rig = script("hub_rig.script")
+    technician = script("technician.script")
+    zakov = script("zakov_rig.script")
 
     for needle in ("Clamp(progress_steps + 1, 0, 162000)", "progress_steps >= 162000",
                    "progress_steps < 162000"):
@@ -114,9 +121,16 @@ if GPU_MINING:
         errors.append("BTC settlement price range is not 100000..400000")
     if 'ItemSetPriceValue("btc_usb", 250000)' not in items:
         errors.append("btc_usb fixed value is not 250000")
-    for level in range(11):
-        if f'ItemBarterCreate("miner_{level}")' not in rigs:
-            errors.append(f"miner_{level} missing")
+    # Older saves hold miner_0..miner_10, so all of them must stay defined.
+    # Their levels carry over to the bunker rig, so they must not be worth
+    # money or be craftable as well.
+    if "while (level <= 10)" not in rigs or 'let rig_id = "miner_" + String(level);' not in rigs \
+            or "ItemBarterCreate(rig_id)" not in rigs:
+        errors.append("miner_0..miner_10 are not all defined")
+    if "ItemSetPriceValue(rig_id, 0)" not in rigs:
+        errors.append("rig items have a value")
+    if re.search(r'"miner_\d*"[^;]*CraftingRecipe|CraftingRecipe[^;]*miner_', raw, re.S):
+        errors.append("rig recipe reintroduced")
     for key in ("state_version", "progress_steps", "rig_seen", "max_rig_level",
                 "pending_btc", "btc_price"):
         if f'"gpu_mining_3485717804_{key}"' not in init:
@@ -146,13 +160,72 @@ if GPU_MINING:
                        'StructSet(progress, "steps", next_progress_steps)'):
             if needle not in body:
                 errors.append(f"step checkpoint policy missing: {needle}")
-    # Pending BTC is an entitlement: never cleared on Hub entry, only reduced
-    # by acknowledged collection through the reward ledger events.
-    if re.search(r'FileDataWrite\(\s*"gpu_mining_3485717804_pending_btc",\s*0\s*\)', init):
+    # Pending BTC is held by the technician: never cleared on Hub entry, only
+    # reduced by what went into the bag.
+    if re.search(r'FileDataWrite\(\s*"gpu_mining_3485717804_pending_btc",\s*0\s*\)', raw):
         errors.append("pending BTC is cleared unconditionally")
-    for event in ("loot_generated", "container_opened", "dialogue_started", "item_acquired", "item_dropped"):
-        if f'EventAssignFunction("{event}"' not in init:
-            errors.append(f"reward ledger event {event} missing")
+    writers = [p.name for p in scripts
+               if re.search(r'FileDataWrite\(\s*"gpu_mining_3485717804_pending_btc"', p.read_text(encoding="utf-8"))]
+    if sorted(writers) != ["init.script", "technician.script"]:
+        errors.append(f"pending BTC is written in {writers}")
+    for needle in ('has_space = InventoryAdd({ item : "btc", quantity : 1 })',
+                   'FileDataWrite("gpu_mining_3485717804_pending_btc", Clamp(remaining_btc, 0, 100))',
+                   'FileDataWrite("gpu_mining_3485717804_max_rig_level", Clamp(level + 1, 0, 10))',
+                   'FileDataWrite("gpu_mining_3485717804_installed", 1)'):
+        if needle not in technician:
+            errors.append(f"technician hand-over missing: {needle}")
+    # Verified positions: see docs/implementation.md.
+    if 'NpcSpawn("gpu3485717804_technician", 292, 916)' not in init or 'ObjectSpawn("btc_obj", 320, 900)' not in init:
+        errors.append("bunker positions changed")
+    if "area_id == MAP_city" not in zakov or "[4222," not in zakov or "[1484," not in zakov:
+        errors.append("Zakov rig position changed")
+    for old in ("bitcoin_npc", "bitcoin_chest", "SyncRigState", ".hp = 0"):
+        if old in raw:
+            errors.append(f"kill-the-NPC reward workaround reintroduced: {old}")
+    # An event keeps one callback per mod; a second one replaces the first.
+    events = re.findall(r'EventAssignFunction\(\s*"([^"]+)"', raw)
+    for event in sorted({e for e in events if events.count(e) > 1}):
+        errors.append(f"event {event} is assigned more than once")
+    if re.search(r"LOCAL TEST|KeyboardCheck", raw):
+        errors.append("local test code in the payload")
+
+    # Sprites named with a level must exist for every level.
+    for level in range(11):
+        for name in (f"rig_{level}.png", f"rig_chest_{level}.png") + ((f"rig_chest_{level}_btc.png",) if level else ()):
+            if not (MOD / "sprite" / name).is_file():
+                errors.append(f"sprite {name} missing")
+    for name in re.findall(r'SpriteLoad\([^;]*?"(sprite/[^"]+\.png)"', raw):
+        if not (MOD / name).is_file():
+            errors.append(f"{name} missing")
+
+    # Text: every catalog has the same keys and placeholders, and the scripts
+    # use exactly those keys.
+    catalogs = {}
+    for path in sorted((MOD / "lang").glob("*.csv")):
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.reader(handle))
+        if rows[0] != ["Descriptor", "Text"] or any(len(row) != 2 or not row[1].strip() for row in rows):
+            errors.append(f"{path.name}: malformed row")
+            continue
+        catalogs[path.stem] = dict(rows[1:])
+        if len(catalogs[path.stem]) != len(rows) - 1:
+            errors.append(f"{path.name}: duplicate key")
+    english = catalogs.get("english", {})
+    if len(catalogs) != 14:
+        errors.append(f"{len(catalogs)} language catalogs, expected 14")
+    for name, catalog in catalogs.items():
+        if f'LanguageAddStrings("{name}","lang/{name}.csv")' not in raw:
+            errors.append(f"{name}: catalog is not loaded")
+        if set(catalog) != set(english):
+            errors.append(f"{name}: keys differ from English: {sorted(set(catalog) ^ set(english))}")
+        for key, text in catalog.items():
+            if sorted(re.findall(r"\{\w+\}", text)) != sorted(re.findall(r"\{\w+\}", english.get(key, ""))):
+                errors.append(f"{name}: placeholders differ in {key}")
+        if len(catalog.get("gpu3485717804.take", "")) > 64:
+            errors.append(f"{name}: the take prompt is longer than 64 characters")
+    used = set(re.findall(r'Translate\("([^"]+)"\)', raw))
+    if used != set(english):
+        errors.append(f"text keys used and defined differ: {sorted(used ^ set(english))}")
     if "Clamp(Max(outstanding_btc, active_mining_level), 0, 100)" not in init:
         errors.append("settlement does not refill the outstanding reward to the active level")
     if "{ version : 1, steps : numeric_steps, mirror : numeric_steps, unsaved : 0 }" not in init:

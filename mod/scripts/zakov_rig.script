@@ -1,0 +1,83 @@
+-- A guaranteed rig in Zakov while the player has none: in the dead-end alley with
+-- the safes in the north-east, against its right wall. Mods cannot place a real
+-- chest, so this is an object with a row on the game's [F] prompt.
+
+-- True while no rig is installed, in the bag or in the stash.
+ScriptExpose("GpuMining3485717804NeedsRig", func() {
+    let is_installed = ScriptGet("GpuMining3485717804IsInstalled");
+    if (is_installed()) {
+        return false;
+    }
+    let level = 0;
+    while (level <= 10) {
+        if (InventoryAndStashItemCount("miner_" + String(level)) > 0) {
+            return false;
+        }
+        level += 1;
+    }
+    return true;
+});
+
+ObjectAddScript("obj_player", "create_event", func(_inst) {
+    _inst.gpu_mining_3485717804_rig_taken = false;
+});
+
+ObjectCreate("gpu3485717804_zakov_rig");
+ObjectSetScript("gpu3485717804_zakov_rig", "create_event", func(_inst) {
+    _inst.sprite_index = SpriteGet("rig chest 0");
+    _inst.visible = false;
+    _inst.gpu_checked = false;
+    _inst.gpu_available = false;
+});
+
+-- Runs only near the player: the game pauses objects outside the active region.
+ObjectSetScript("gpu3485717804_zakov_rig", "step_normal_event", func(_inst) {
+    let player = GetInstanceOfObject("obj_player");
+    if (player == -1) {
+        return;
+    }
+    if (_inst.gpu_checked == false) {
+        _inst.gpu_checked = true;
+        let needs_rig = ScriptGet("GpuMining3485717804NeedsRig");
+        if (needs_rig() == false) {
+            return;
+        }
+        -- The street layout is fixed. The other spots, down the same alley, are
+        -- only for a game update that blocks the first one.
+        let spots_x = [4222, 4160, 4222, 4160];
+        let spots_y = [1484, 1560, 1640, 1700];
+        let spot = 0;
+        let i = 0;
+        while (i < 4) {
+            if (CollisionWalkable(spots_x[i], spots_y[i])) {
+                spot = i;
+                break;
+            }
+            i += 1;
+        }
+        _inst.x = spots_x[spot];
+        _inst.y = spots_y[spot];
+        _inst.depth = 0 - _inst.y - 10;
+        _inst.gpu_available = true;
+        _inst.visible = true;
+        InteractableAdd("gpu3485717804_rig", _inst.x, _inst.y, 24, Translate("gpu3485717804.take"), func(_id, _player) {
+            if (InventoryAdd({ item : "miner_0", quantity : 1 })) {
+                InteractableRemove("gpu3485717804_rig");
+                _player.gpu_mining_3485717804_rig_taken = true;
+            } else {
+                ShowMessage(Translate("gpu3485717804.rig_space"));
+            }
+        });
+        return;
+    }
+    if (_inst.gpu_available and player.gpu_mining_3485717804_rig_taken) {
+        _inst.gpu_available = false;
+        _inst.visible = false;
+    }
+});
+
+EventAssignFunction("map_generated", func(area_id, map_generator, is_authority) {
+    if (area_id == MAP_city) {
+        ObjectSpawn("gpu3485717804_zakov_rig", 4222, 1484);
+    }
+});

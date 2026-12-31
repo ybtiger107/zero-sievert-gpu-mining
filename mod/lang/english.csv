@@ -6,6 +6,25 @@ gpu3485717804.btc_desc,The price changes when a mining cycle is settled. Store 1
 gpu3485717804.usb,Bitcoin USB
 gpu3485717804.usb_desc,"A USB wallet holding 1 BTC at a fixed value of 250,000 rubles."
 gpu3485717804.rig,GPU Mining Rig
-gpu3485717804.empty,Install a graphics card to start mining Bitcoin.
-gpu3485717804.installed,Mines Bitcoin over time. GPUs installed: {n}/10.
-gpu3485717804.chest,Mined Bitcoin
+gpu3485717804.empty,Hand it to the mining technician in the bunker to set it up.
+gpu3485717804.installed,A rig from an earlier version. Its {n} graphics cards already count for the rig in the bunker.
+gpu3485717804.technician,Mining Technician
+gpu3485717804.open,Show me the mining rig.
+gpu3485717804.ask,I have some questions.
+gpu3485717804.bye,Goodbye.
+gpu3485717804.hello_none,Bring me a mining rig and I'll set it up right here.
+gpu3485717804.hello_empty,The rig is ready. Bring me a graphics card and it will start mining.
+gpu3485717804.hello,The rig is running. Graphics cards: {n}/10. Bitcoin ready: {btc}. Price: {price} rubles.
+gpu3485717804.collect,Collect Bitcoin
+gpu3485717804.install,Install graphics card
+gpu3485717804.full,Rig is full
+gpu3485717804.hand_in,Hand in mining rig
+gpu3485717804.no_space,Not enough space in your bag. I'll keep the rest for you.
+gpu3485717804.take,Take the mining rig
+gpu3485717804.rig_space,The mining rig needs a free 3x3 space in your bag.
+gpu3485717804.find,Where can I find a mining rig?
+gpu3485717804.find_a,"Try Zakov. There is a dead-end alley with safes in the north-east. As long as you have no rig, one is waiting there. Electronics boxes sometimes hold one too."
+gpu3485717804.mine,How does mining work?
+gpu3485717804.mine_a,"It mines while you play, both in raids and in the bunker. A cycle takes about 45 minutes, and each installed card earns 1 BTC. You are paid when you return to the bunker. Uncollected Bitcoin does not pile up, so pick it up before the next cycle ends."
+gpu3485717804.sell,What should I do with Bitcoin?
+gpu3485717804.sell_a,"The price changes every cycle, from 100,000 to 400,000 rubles. Sell when it is high, or craft a Bitcoin USB to lock in 250,000 rubles."

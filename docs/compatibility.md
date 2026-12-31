@@ -1,5 +1,7 @@
 # Compatibility Audit
 
+> **Version 2.0.0:** requires Mod API 5. The inventory scan, the NPC-kill reward chest, the reward ledger and the rig upgrade recipes discussed below no longer exist. Current design and the static checks against game 1.5.2 are in [implementation.md](implementation.md). The audit below is kept as the record for 1.x.
+
 Static audit updated for Compatibility Restoration Phase 1 on 2026-10-06 and re-audited on 2026-10-28. No Windows runtime result is claimed.
 
 ## Game Baseline

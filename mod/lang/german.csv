@@ -6,6 +6,25 @@ gpu3485717804.btc_desc,"Der Kurs ändert sich bei der Abrechnung jedes Mining-Zy
 gpu3485717804.usb,Bitcoin-USB-Stick
 gpu3485717804.usb_desc,USB-Wallet mit 1 BTC im festen Wert von 250.000 Rubel.
 gpu3485717804.rig,GPU-Mining-Rig
-gpu3485717804.empty,"Baue eine Grafikkarte ein, um Bitcoins zu schürfen."
-gpu3485717804.installed,Schürft mit der Zeit Bitcoins. Eingebaute GPUs: {n}/10.
-gpu3485717804.chest,Geschürfte Bitcoins
+gpu3485717804.empty,"Gib es dem Mining-Techniker im Bunker, damit er es aufbaut."
+gpu3485717804.installed,Ein Rig aus einer früheren Version. Seine {n} Grafikkarten sind im Rig im Bunker bereits berücksichtigt.
+gpu3485717804.technician,Mining-Techniker
+gpu3485717804.open,Zeig mir das Mining-Rig.
+gpu3485717804.ask,Ich habe ein paar Fragen.
+gpu3485717804.bye,Bis dann.
+gpu3485717804.hello_none,"Bring mir ein Mining-Rig, dann baue ich es hier auf."
+gpu3485717804.hello_empty,"Das Rig ist bereit. Bring mir eine Grafikkarte, dann fängt es an zu schürfen."
+gpu3485717804.hello,Das Rig läuft. Grafikkarten: {n}/10. Abholbereite Bitcoins: {btc}. Kurs: {price} Rubel.
+gpu3485717804.collect,Bitcoins abholen
+gpu3485717804.install,Grafikkarte einbauen
+gpu3485717804.full,Rig ist voll
+gpu3485717804.hand_in,Mining-Rig abgeben
+gpu3485717804.no_space,Nicht genug Platz in deiner Tasche. Den Rest bewahre ich für dich auf.
+gpu3485717804.take,Mining-Rig nehmen
+gpu3485717804.rig_space,Für das Mining-Rig brauchst du 3x3 freie Felder in der Tasche.
+gpu3485717804.find,Wo finde ich ein Mining-Rig?
+gpu3485717804.find_a,"Versuch es in Sakow. Im Nordosten gibt es eine Sackgasse mit Tresoren. Solange du kein Rig hast, wartet dort eines. Manchmal steckt auch eines in Elektronikkisten."
+gpu3485717804.mine,Wie funktioniert das Mining?
+gpu3485717804.mine_a,"Es schürft, während du spielst, im Raid und im Bunker. Ein Zyklus dauert etwa 45 Minuten, und jede eingebaute Karte bringt 1 BTC. Abgerechnet wird, wenn du in den Bunker zurückkehrst. Nicht abgeholte Bitcoins sammeln sich nicht an, also hole sie vor dem Ende des nächsten Zyklus ab."
+gpu3485717804.sell,Was mache ich mit Bitcoins?
+gpu3485717804.sell_a,"Der Kurs ändert sich mit jedem Zyklus und liegt zwischen 100.000 und 400.000 Rubel. Verkaufe, wenn er hoch ist, oder stelle einen Bitcoin-USB-Stick her, um 250.000 Rubel zu sichern."

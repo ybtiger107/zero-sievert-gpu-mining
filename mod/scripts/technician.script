@@ -1,0 +1,231 @@
+-- The mining technician in the bunker. The player hands in a rig once, then
+-- graphics cards, and collects the mined Bitcoin here.
+--
+-- Functions given to dialogue choices and pickers cannot use outside variables.
+-- The technician spoken to is kept on the player for the greeting.
+
+ObjectAddScript("obj_player", "create_event", func(_inst) {
+    _inst.gpu_mining_3485717804_technician = undefined;
+});
+
+SpeakerCreate("gpu3485717804_technician");
+SpeakerSetMoves("gpu3485717804_technician", false);
+SpeakerAddHello("gpu3485717804_technician", Translate("gpu3485717804.hello_none"));
+SpeakerAddDialogueAction("gpu3485717804_technician", Translate("gpu3485717804.open"), func(npc) {
+    let player = GetInstanceOfObject("obj_player");
+    if (player != -1) {
+        player.gpu_mining_3485717804_technician = npc;
+    }
+    let open_rig = ScriptGet("GpuMining3485717804OpenRig");
+    open_rig();
+});
+SpeakerAddDialogueChoice("gpu3485717804_technician", DIALOGUE_TYPE_question, Translate("gpu3485717804.ask"));
+SpeakerAddDialogueChoice("gpu3485717804_technician", DIALOGUE_TYPE_back, Translate("gpu3485717804.bye"));
+SpeakerAddQuestion("gpu3485717804_technician", Translate("gpu3485717804.find"), Translate("gpu3485717804.find_a"));
+SpeakerAddQuestion("gpu3485717804_technician", Translate("gpu3485717804.mine"), Translate("gpu3485717804.mine_a"));
+SpeakerAddQuestion("gpu3485717804_technician", Translate("gpu3485717804.sell"), Translate("gpu3485717804.sell_a"));
+
+-- Copied from the barman, who stands still. He is friendly to everyone.
+NpcCopy("gpu3485717804_technician", "barman");
+NpcSetFaction("gpu3485717804_technician", "All Friend");
+NpcSetTraderId("gpu3485717804_technician", "no_trader");
+NpcSetSpeaker("gpu3485717804_technician", "gpu3485717804_technician");
+NpcSetSpriteIdle("gpu3485717804_technician", "s_pg_scientist_2_idle");
+NpcSetImageSpeed("gpu3485717804_technician", 0.1, 0.1);
+NpcSetName("gpu3485717804_technician", Translate("gpu3485717804.technician"));
+NpcSetWeapon("gpu3485717804_technician", "no_weapon");
+
+-- The highest rig in the bag as { loot, level }, or undefined.
+ScriptExpose("GpuMining3485717804FindRig", func() {
+    let items = InventoryGetItems();
+    let level = 10;
+    while (level >= 0) {
+        let rig_id = "miner_" + String(level);
+        let i = 0;
+        while (i < ArrayLength(items)) {
+            let loot = items[i];
+            if (loot.item == rig_id) {
+                return { loot : loot, level : level };
+            }
+            i += 1;
+        }
+        level -= 1;
+    }
+    return undefined;
+});
+
+-- Rig screen. Shows only what can be handed in or taken at this stage.
+ScriptExpose("GpuMining3485717804OpenRig", func() {
+    let is_installed = ScriptGet("GpuMining3485717804IsInstalled");
+    let find_rig = ScriptGet("GpuMining3485717804FindRig");
+    let installed = is_installed();
+    let level = FileDataRead("gpu_mining_3485717804_max_rig_level");
+    let rig = find_rig();
+    let title = Translate("gpu3485717804.rig");
+    let tiles = [];
+
+    if (installed) {
+        let get_progress = ScriptGet("GpuMining3485717804GetProgress");
+        let progress = get_progress();
+        title = title + " " + String(level) + "/10 - " + String(Floor(progress.steps * 100 / 162000)) + "%";
+
+        let pending_btc = FileDataRead("gpu_mining_3485717804_pending_btc");
+        ArrayPush(tiles, {
+            id : "collect",
+            name : Translate("gpu3485717804.collect") + " (" + String(pending_btc) + ")",
+            sprite : "btc sprite",
+            locked : pending_btc <= 0
+        });
+
+        let gpu_count = InventoryItemCount("gpu");
+        let gpu_name = Translate("gpu3485717804.install") + " (" + String(gpu_count) + ")";
+        if (level >= 10) {
+            gpu_name = Translate("gpu3485717804.full");
+        }
+        ArrayPush(tiles, {
+            id : "gpu",
+            name : gpu_name,
+            sprite : "gpu sprite",
+            locked : gpu_count <= 0 or level >= 10
+        });
+    }
+
+    -- An installed rig can only be replaced by an older save's higher one.
+    let rig_useful = false;
+    if (rig != undefined) {
+        rig_useful = installed == false or rig.level > level;
+    }
+    if (installed == false or rig_useful) {
+        ArrayPush(tiles, {
+            id : "rig",
+            name : Translate("gpu3485717804.hand_in"),
+            sprite : "rig 0",
+            locked : rig_useful == false
+        });
+    }
+
+    PickerOpen({
+        title : title,
+        tiles : tiles,
+        on_pick : func(tile_id, tab_id, coat_id) {
+            let action = undefined;
+            if (tile_id == "collect") {
+                action = ScriptGet("GpuMining3485717804CollectBtc");
+            }
+            if (tile_id == "gpu") {
+                action = ScriptGet("GpuMining3485717804InstallGpu");
+            }
+            if (tile_id == "rig") {
+                action = ScriptGet("GpuMining3485717804HandInRig");
+            }
+            if (action == undefined) {
+                return;
+            }
+            let done = action();
+
+            let player = GetInstanceOfObject("obj_player");
+            if (player != -1) {
+                if (player.gpu_mining_3485717804_technician != undefined) {
+                    let update_greeting = ScriptGet("GpuMining3485717804UpdateGreeting");
+                    update_greeting(player.gpu_mining_3485717804_technician);
+                }
+            }
+
+            -- Show the rig again only while something can still be done.
+            if (done) {
+                let level = FileDataRead("gpu_mining_3485717804_max_rig_level");
+                if (FileDataRead("gpu_mining_3485717804_pending_btc") > 0 or
+                        (InventoryItemCount("gpu") > 0 and level < 10)) {
+                    let open_rig = ScriptGet("GpuMining3485717804OpenRig");
+                    open_rig();
+                }
+            }
+        }
+    });
+});
+
+-- Each action returns true when it finished, false when it had to stop.
+ScriptExpose("GpuMining3485717804HandInRig", func() {
+    let find_rig = ScriptGet("GpuMining3485717804FindRig");
+    let rig = find_rig();
+    if (rig == undefined) {
+        return false;
+    }
+    if (InventoryRemove(rig.loot) == false) {
+        return false;
+    }
+    FileDataWrite("gpu_mining_3485717804_installed", 1);
+    FileDataWrite("gpu_mining_3485717804_rig_seen", 1);
+    if (rig.level > FileDataRead("gpu_mining_3485717804_max_rig_level")) {
+        FileDataWrite("gpu_mining_3485717804_max_rig_level", rig.level);
+    }
+    return true;
+});
+
+ScriptExpose("GpuMining3485717804InstallGpu", func() {
+    let is_installed = ScriptGet("GpuMining3485717804IsInstalled");
+    let level = FileDataRead("gpu_mining_3485717804_max_rig_level");
+    if (is_installed() == false or level >= 10) {
+        return false;
+    }
+    let items = InventoryGetItems();
+    let i = 0;
+    while (i < ArrayLength(items)) {
+        let loot = items[i];
+        if (loot.item == "gpu") {
+            if (InventoryRemove(loot)) {
+                -- Graphics cards do not stack; return any extra to be safe.
+                if (loot.quantity > 1) {
+                    InventoryAdd({ item : "gpu", quantity : loot.quantity - 1 });
+                }
+                FileDataWrite("gpu_mining_3485717804_max_rig_level", Clamp(level + 1, 0, 10));
+                return true;
+            }
+        }
+        i += 1;
+    }
+    return false;
+});
+
+-- Bitcoin does not stack, so it is handed over one by one. What does not fit
+-- stays with the technician.
+ScriptExpose("GpuMining3485717804CollectBtc", func() {
+    let pending_btc = FileDataRead("gpu_mining_3485717804_pending_btc");
+    let remaining_btc = pending_btc;
+    let has_space = true;
+    while (remaining_btc > 0 and has_space) {
+        has_space = InventoryAdd({ item : "btc", quantity : 1 });
+        if (has_space) {
+            remaining_btc -= 1;
+        }
+    }
+    if (remaining_btc != pending_btc) {
+        FileDataWrite("gpu_mining_3485717804_pending_btc", Clamp(remaining_btc, 0, 100));
+    }
+    if (remaining_btc > 0) {
+        ShowMessage(Translate("gpu3485717804.no_space"));
+        return false;
+    }
+    return true;
+});
+
+-- Greeting beside the choices. The game copies it to each NPC when the NPC is
+-- created, so the copy (text_hello) is changed as well.
+ScriptExpose("GpuMining3485717804UpdateGreeting", func(npc) {
+    let is_installed = ScriptGet("GpuMining3485717804IsInstalled");
+    let level = FileDataRead("gpu_mining_3485717804_max_rig_level");
+    let line = Translate("gpu3485717804.hello_none");
+    if (is_installed()) {
+        line = Translate("gpu3485717804.hello_empty");
+        if (level > 0) {
+            line = Translate("gpu3485717804.hello");
+            line = StringReplaceAll(line, "{n}", String(level));
+            line = StringReplaceAll(line, "{btc}", String(FileDataRead("gpu_mining_3485717804_pending_btc")));
+            line = StringReplaceAll(line, "{price}", String(FileDataRead("gpu_mining_3485717804_btc_price")));
+        }
+    }
+    SpeakerAddHello("gpu3485717804_technician", line);
+    let greetings = npc.text_hello;
+    greetings[SpeakerGetIndex("gpu3485717804_technician")] = line;
+    npc.text_hello = greetings;
+});

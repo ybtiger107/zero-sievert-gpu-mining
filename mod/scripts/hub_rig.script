@@ -1,0 +1,33 @@
+-- The rig in the bunker. It only shows the installed level and whether Bitcoin
+-- is ready; everything is done with the technician beside it.
+let level = 0;
+while (level <= 10) {
+    SpriteLoad("rig chest " + String(level), "sprite/rig_chest_" + String(level) + ".png", 1, 0, 16, 16);
+    if (level > 0) {
+        SpriteLoad("rig chest " + String(level) + " btc", "sprite/rig_chest_" + String(level) + "_btc.png", 1, 0, 16, 16);
+    }
+    level += 1;
+}
+
+ObjectCreate("btc_obj");
+ObjectSetScript("btc_obj", "create_event", func(_inst) {
+    _inst.x = 320;
+    _inst.y = 900;
+    _inst.depth = -910;
+    _inst.visible = false;
+});
+
+ObjectSetScript("btc_obj", "step_normal_event", func(_inst) {
+    let is_installed = ScriptGet("GpuMining3485717804IsInstalled");
+    if (is_installed() == false) {
+        _inst.visible = false;
+        return;
+    }
+    let rig_level = FileDataRead("gpu_mining_3485717804_max_rig_level");
+    let sprite_id = "rig chest " + String(rig_level);
+    if (rig_level > 0 and FileDataRead("gpu_mining_3485717804_pending_btc") > 0) {
+        sprite_id = sprite_id + " btc";
+    }
+    _inst.sprite_index = SpriteGet(sprite_id);
+    _inst.visible = true;
+});

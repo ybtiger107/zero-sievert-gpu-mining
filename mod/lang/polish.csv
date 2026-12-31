@@ -6,6 +6,25 @@ gpu3485717804.btc_desc,"Kurs zmienia się przy rozliczeniu każdego cyklu wydoby
 gpu3485717804.usb,Pendrive z bitcoinem
 gpu3485717804.usb_desc,Portfel USB zawierający 1 BTC o stałej wartości 250 000 rubli.
 gpu3485717804.rig,Koparka GPU
-gpu3485717804.empty,"Zamontuj kartę graficzną, by zacząć wydobywać bitcoiny."
-gpu3485717804.installed,Z czasem wydobywa bitcoiny. Liczba kart GPU: {n}/10.
-gpu3485717804.chest,Wydobyte bitcoiny
+gpu3485717804.empty,"Oddaj ją technikowi od koparek w bunkrze, a ją zamontuje."
+gpu3485717804.installed,Koparka z wcześniejszej wersji. Jej karty graficzne ({n}) są już wliczone do koparki w bunkrze.
+gpu3485717804.technician,Technik od koparek
+gpu3485717804.open,Pokaż mi koparkę.
+gpu3485717804.ask,Mam kilka pytań.
+gpu3485717804.bye,Na razie.
+gpu3485717804.hello_none,"Przynieś mi koparkę, a ustawię ją tutaj."
+gpu3485717804.hello_empty,"Koparka jest gotowa. Przynieś kartę graficzną, a zacznie wydobywać."
+gpu3485717804.hello,Koparka działa. Karty graficzne: {n}/10. Bitcoiny do odbioru: {btc}. Kurs: {price} rubli.
+gpu3485717804.collect,Odbierz bitcoiny
+gpu3485717804.install,Zamontuj kartę graficzną
+gpu3485717804.full,Koparka jest pełna
+gpu3485717804.hand_in,Oddaj koparkę
+gpu3485717804.no_space,Masz za mało miejsca w torbie. Resztę dla ciebie przechowam.
+gpu3485717804.take,Weź koparkę
+gpu3485717804.rig_space,Koparka wymaga wolnego miejsca 3x3 w torbie.
+gpu3485717804.find,Gdzie znajdę koparkę?
+gpu3485717804.find_a,"Spróbuj w Zakowie. Na północnym wschodzie jest ślepa uliczka z sejfami. Dopóki nie masz koparki, jedna tam na ciebie czeka. Czasem trafia się też w skrzynkach na elektronikę."
+gpu3485717804.mine,Jak działa wydobycie?
+gpu3485717804.mine_a,"Koparka pracuje, gdy grasz, na rajdach i w bunkrze. Cykl trwa około 45 minut, a każda zamontowana karta daje 1 BTC. Rozliczenie następuje po powrocie do bunkra. Nieodebrane bitcoiny się nie kumulują, więc odbierz je przed końcem następnego cyklu."
+gpu3485717804.sell,Co zrobić z bitcoinami?
+gpu3485717804.sell_a,"Kurs zmienia się co cykl, od 100 000 do 400 000 rubli. Sprzedaj, gdy jest wysoki, albo wytwórz pendrive z bitcoinem, by zapewnić sobie 250 000 rubli."

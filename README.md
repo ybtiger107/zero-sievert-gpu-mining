@@ -17,31 +17,32 @@ The player searches for scarce hardware, commits money and materials to upgrades
 
 ## Gameplay / Functional Loop
 
-1. Loot a Mining Rig from an electronics chest and keep it in inventory or stash.
-2. Find, buy, or craft GPUs.
-3. Upgrade `miner_0` through ten sequential rig levels at the crafting table.
+1. Find a mining rig. While the player has none, one waits in the dead-end alley with the safes in north-east Zakov. Electronics boxes can also hold one (2%).
+2. Hand it in to the mining technician in the bunker, once.
+3. Find, buy, or craft GPUs and hand them in: one card is one level, up to 10.
 4. Accumulate a mining cycle during active gameplay.
-5. Re-enter the hub to finalize the cycle, then collect BTC from the bunker rig/chest interaction.
+5. Return to the bunker to finalize the cycle and collect the BTC from the technician.
 6. Sell BTC at its current variable value or craft one BTC plus one USB into a fixed-value BTC USB.
 
 ## Core Features
 
-- Mining Rig items from level 0 through 10.
+- A mining technician in the bunker who takes the rig and graphics cards and pays out BTC.
+- A guaranteed mining rig in Zakov while the player has none.
 - GPU, BTC, and BTC USB items, recipes, loot, values, and sprites.
-- Persistent mining time, historical Rig level, ready output, and BTC price.
+- Persistent mining time, rig level, ready output, and BTC price.
 - Dynamic BTC price between 100,000₽ and 400,000₽ after a completed cycle.
 - BTC USB fixed at 250,000₽.
-- Bunker visual and loot feedback when BTC is ready.
+- The bunker rig shows its level and whether BTC is ready.
 
 ## Core Invariants
 
-- The Mining Rig is an inventory/stash item, not a hideout module.
-- Progress requires an active upgraded rig and accumulated active play; offline real time is not promised.
+- The mining rig is found as an item and stands in the bunker once handed in. It is not a hideout module.
+- Progress requires an installed rig with at least one GPU and accumulated active play; offline real time is not promised.
 - Higher rig level yields more BTC per completed cycle.
 - BTC price changes only at cycle completion and remains stable until the next cycle.
 - BTC USB trades upside for a fixed value; it is a risk-control choice, not always the most profitable choice.
 - Hardware and direct BTC drops remain rare enough to support a long-term progression loop.
-- Dropping the rig on the ground is unsupported until its pick-up behavior is made safe.
+- Level, progress, uncollected BTC and price of earlier versions carry over.
 
 ## Balance and Progression
 
@@ -49,34 +50,30 @@ The published implementation uses ten GPU upgrades, a nominal 45-minute cycle, o
 
 ## Current Implementation Summary
 
-The mod creates its items, recipes, loot entries, rig tiers, sprites, and a special BTC chest. Mining now runs on a namespaced mod-owned worker spawned from `player_spawn` instead of replacing `obj_player.step_normal_event`. Namespaced numeric state is initialized and normalized on Hub entry (with a worker fallback), migrating compatible published-save keys once, and the saved BTC price is reapplied on every Hub entry. Hub settlement and the temporary NPC-to-chest delivery workaround remain in place. See [docs/implementation.md](docs/implementation.md).
+Version 2.0.0 replaces the crafting-table upgrades and the kill-an-NPC reward chest with a technician. Mining runs in an additive player step callback, state lives in namespaced FileData keys, and Hub entry settles a completed cycle. It requires Mod API 5 (game 1.5). See [docs/implementation.md](docs/implementation.md).
 
 ## Known Limitations
 
-- The rig can become unpickable or be lost if dropped; keep it in inventory/stash.
-- BTC should be collected before another status transition; the historical page warns it may disappear.
-- The system still uses the published 162,000-step cycle and a complex NPC/object workaround rather than an elapsed-time timer and persistent container.
-- The active mining level remains the historically discovered maximum. Losing or selling the physical Rig may therefore leave mining active until ownership and stash behavior can be verified.
-- The game API does not expose a reliable chest-collection acknowledgement, so pending-BTC clearing remains the main runtime blocker.
-- Worker lifetime and duplicate behavior across every room/respawn case still require Windows verification.
-- A public “Crash with new version” report dated 2026-09-16 remains unreproduced.
+- Version 2.0.0 passed static checks only. In-game verification is pending.
+- Uncollected BTC does not stack beyond one cycle's quantity.
+- Rigs upgraded in earlier versions (`miner_1` to `miner_10`) lose their sale value, because their level already counts for the bunker rig.
+- Mining counts game steps during active play, not elapsed time.
 
 ## In-game language support
 
-Item names, descriptions, installed GPU counts and the reward chest use the game language. The original item definitions provide English on earlier API versions. The temporary NPC name is an internal lookup key. API 5 loads the 14 catalogs in [mod/lang](mod/lang), with English fallback. Version 1.1.1 includes these translations. The catalogs passed static checks and the maintainer confirmed in-game localization on ZERO Sievert 1.5.2.
+All text uses the game language. The 14 catalogs are in [mod/lang](mod/lang), with English fallback. After changing the language, restart the game to update the technician's name and conversation. Item names and descriptions change at once.
 
 ## Compatibility
 
-Static dependencies and vanilla loot/trader IDs are present in the captured current game data. Phase 1 removes the direct player-step override, restores saved BTC prices, and replaces Boolean/runtime FileData writes with namespaced numeric durable state. The 2026-10-28 audit corrected a restoration defect found statically: callbacks read top-level `let` values, which Mod API 3 callbacks cannot rely on. Callbacks now use literal keys and namespaced `ScriptExpose`/`ScriptGet` helpers. The earlier baseline was Game 1.4.6, Mod API 3, Steam build `26249078`. Worker lifecycle, stash detection, chest collection acknowledgement, and the current crash report still require Windows testing. See [docs/compatibility.md](docs/compatibility.md).
+Requires Mod API 5. Positions, IDs and API calls were checked statically against game 1.5.2 (build 27653889). See [docs/compatibility.md](docs/compatibility.md).
 
 ## Current Milestone
 
-**Compatibility Restoration** — restore the intended published behavior on the current ZERO Sievert version before redesigning or expanding features.
+**Version 2.0.0** — verify the technician, the carry-over of earlier saves, and the rig in Zakov in the game.
 
 ## Future Direction
 
-- **Compatibility Hardening:** stabilize load, persistence, timing, collection, dropped-item behavior, and coexistence with other player/item script mods.
-- **Feature Evolution:** consider in-game-day timing, safer rig representation, and balance tuning only after the published loop works reliably.
+- **Feature Evolution:** consider in-game-day timing and balance tuning only after 2.0.0 works reliably.
 
 ## Steam Workshop
 

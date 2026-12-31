@@ -6,6 +6,25 @@ gpu3485717804.btc_desc,El precio cambia al cobrar cada ciclo de minería. Guarda
 gpu3485717804.usb,USB de bitcoin
 gpu3485717804.usb_desc,Monedero USB con 1 BTC de valor fijo: 250 000 rublos.
 gpu3485717804.rig,Equipo de minería con GPU
-gpu3485717804.empty,Instala una tarjeta gráfica para empezar a minar bitcoines.
-gpu3485717804.installed,Mina bitcoines con el tiempo. GPU instaladas: {n}/10.
-gpu3485717804.chest,Bitcoines minados
+gpu3485717804.empty,Entrégaselo al técnico de minería del búnker para que lo instale.
+gpu3485717804.installed,Un equipo de una versión anterior. Sus {n} tarjetas gráficas ya cuentan en el equipo del búnker.
+gpu3485717804.technician,Técnico de minería
+gpu3485717804.open,Enséñame el equipo de minería.
+gpu3485717804.ask,Tengo algunas preguntas.
+gpu3485717804.bye,Adiós.
+gpu3485717804.hello_none,Tráeme un equipo de minería y lo instalaré aquí mismo.
+gpu3485717804.hello_empty,El equipo está listo. Tráeme una tarjeta gráfica y empezará a minar.
+gpu3485717804.hello,El equipo está en marcha. Tarjetas gráficas: {n}/10. Bitcoines listos: {btc}. Precio: {price} rublos.
+gpu3485717804.collect,Recoger bitcoines
+gpu3485717804.install,Instalar tarjeta gráfica
+gpu3485717804.full,Equipo completo
+gpu3485717804.hand_in,Entregar equipo de minería
+gpu3485717804.no_space,No tienes suficiente espacio en la bolsa. Te guardo el resto.
+gpu3485717804.take,Coger el equipo de minería
+gpu3485717804.rig_space,El equipo de minería necesita un espacio libre de 3x3 en la bolsa.
+gpu3485717804.find,¿Dónde encuentro un equipo de minería?
+gpu3485717804.find_a,"Prueba en Zakov. Al noreste hay un callejón sin salida con cajas fuertes. Mientras no tengas un equipo, habrá uno esperándote allí. A veces también hay alguno en las cajas de componentes electrónicos."
+gpu3485717804.mine,¿Cómo funciona la minería?
+gpu3485717804.mine_a,"Mina mientras juegas, tanto en las incursiones como en el búnker. Un ciclo dura unos 45 minutos y cada tarjeta instalada da 1 BTC. Cobras al volver al búnker. Los bitcoines sin recoger no se acumulan, así que recógelos antes de que acabe el siguiente ciclo."
+gpu3485717804.sell,¿Qué hago con los bitcoines?
+gpu3485717804.sell_a,"El precio cambia en cada ciclo, entre 100.000 y 400.000 rublos. Vende cuando esté alto o fabrica un USB de Bitcoin para asegurar 250.000 rublos."

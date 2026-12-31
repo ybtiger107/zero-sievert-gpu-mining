@@ -14,8 +14,8 @@ LanguageAddStrings("russian","lang/russian.csv");
 LanguageAddStrings("turkish","lang/turkish.csv");
 LanguageAddStrings("polish","lang/polish.csv");
 
--- Translate display text only. The temporary NPC's internal lookup name
--- stays constant so changing languages cannot break chest delivery.
+-- Item text follows a language change at once. The technician's name and
+-- conversation are registered at load, so they change after a restart.
 ScriptExpose("GpuMining3485717804ApplyLanguage", func() {
     ItemSetName("gpu", Translate("gpu3485717804.gpu"));
     ItemSetDescription("gpu", Translate("gpu3485717804.gpu_desc"));
@@ -23,7 +23,6 @@ ScriptExpose("GpuMining3485717804ApplyLanguage", func() {
     ItemSetDescription("btc", Translate("gpu3485717804.btc_desc"));
     ItemSetName("btc_usb", Translate("gpu3485717804.usb"));
     ItemSetDescription("btc_usb", Translate("gpu3485717804.usb_desc"));
-    ChestSetName("bitcoin_chest", Translate("gpu3485717804.chest"));
 
     let level = 0;
     while (level <= 10) {

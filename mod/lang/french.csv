@@ -6,6 +6,25 @@ gpu3485717804.btc_desc,Le cours évolue au règlement de chaque cycle de minage.
 gpu3485717804.usb,Clé USB bitcoin
 gpu3485717804.usb_desc,Portefeuille USB contenant 1 BTC d’une valeur fixe de 250 000 roubles.
 gpu3485717804.rig,Station de minage GPU
-gpu3485717804.empty,Installez une carte graphique pour commencer à miner des bitcoins.
-gpu3485717804.installed,Mine des bitcoins au fil du temps. GPU installés : {n}/10.
-gpu3485717804.chest,Bitcoins minés
+gpu3485717804.empty,Confiez-la au technicien de minage du bunker pour l'installer.
+gpu3485717804.installed,Une station d'une version précédente. Ses {n} cartes graphiques sont déjà prises en compte dans la station du bunker.
+gpu3485717804.technician,Technicien de minage
+gpu3485717804.open,Montre-moi la station de minage.
+gpu3485717804.ask,J'ai quelques questions.
+gpu3485717804.bye,Au revoir.
+gpu3485717804.hello_none,Apporte-moi une station de minage et je l'installerai ici.
+gpu3485717804.hello_empty,La station est prête. Apporte-moi une carte graphique et elle commencera à miner.
+gpu3485717804.hello,La station tourne. Cartes graphiques : {n}/10. Bitcoins à récupérer : {btc}. Cours : {price} roubles.
+gpu3485717804.collect,Récupérer les bitcoins
+gpu3485717804.install,Installer une carte graphique
+gpu3485717804.full,Station complète
+gpu3485717804.hand_in,Remettre la station de minage
+gpu3485717804.no_space,Pas assez de place dans ton sac. Je te garde le reste.
+gpu3485717804.take,Prendre la station de minage
+gpu3485717804.rig_space,Il faut un espace libre de 3x3 dans le sac pour la station de minage.
+gpu3485717804.find,Où trouver une station de minage ?
+gpu3485717804.find_a,"Va voir à Zakov. Au nord-est, il y a une impasse avec des coffres-forts. Tant que tu n'as pas de station, il y en a une qui t'attend là-bas. On en trouve parfois aussi dans les boîtes d'électronique."
+gpu3485717804.mine,Comment fonctionne le minage ?
+gpu3485717804.mine_a,"La station mine pendant que tu joues, en raid comme au bunker. Un cycle dure environ 45 minutes et chaque carte installée rapporte 1 BTC. Tu es payé à ton retour au bunker. Les bitcoins non récupérés ne s'accumulent pas, alors passe avant la fin du cycle suivant."
+gpu3485717804.sell,Que faire des bitcoins ?
+gpu3485717804.sell_a,"Le cours change à chaque cycle, entre 100 000 et 400 000 roubles. Vends quand il est haut, ou fabrique une clé USB Bitcoin pour garantir 250 000 roubles."

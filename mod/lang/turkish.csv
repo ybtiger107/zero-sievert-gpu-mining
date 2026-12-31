@@ -6,6 +6,25 @@ gpu3485717804.btc_desc,Her madencilik döngüsünün ödülü hesaplandığında
 gpu3485717804.usb,Bitcoin USB belleği
 gpu3485717804.usb_desc,Sabit değeri 250.000 ruble olan 1 BTC içeren USB cüzdanı.
 gpu3485717804.rig,GPU madencilik sistemi
-gpu3485717804.empty,Bitcoin kazmaya başlamak için bir ekran kartı tak.
-gpu3485717804.installed,Zamanla Bitcoin kazar. Takılı GPU sayısı: {n}/10.
-gpu3485717804.chest,Kazılan Bitcoin
+gpu3485717804.empty,Kurdurmak için sığınaktaki madencilik teknisyenine ver.
+gpu3485717804.installed,Eski bir sürümden kalma sistem. {n} ekran kartı sığınaktaki sisteme zaten sayıldı.
+gpu3485717804.technician,Madencilik Teknisyeni
+gpu3485717804.open,Madencilik sistemini göster.
+gpu3485717804.ask,Birkaç sorum var.
+gpu3485717804.bye,Hoşça kal.
+gpu3485717804.hello_none,"Bana bir madencilik sistemi getir, hemen buraya kurayım."
+gpu3485717804.hello_empty,"Sistem hazır. Bana bir ekran kartı getir, kazmaya başlasın."
+gpu3485717804.hello,Sistem çalışıyor. Ekran kartı: {n}/10. Hazır Bitcoin: {btc}. Fiyat: {price} ruble.
+gpu3485717804.collect,Bitcoin topla
+gpu3485717804.install,Ekran kartı tak
+gpu3485717804.full,Sistem dolu
+gpu3485717804.hand_in,Madencilik sistemini teslim et
+gpu3485717804.no_space,Çantanda yeterli yer yok. Kalanını senin için saklarım.
+gpu3485717804.take,Madencilik sistemini al
+gpu3485717804.rig_space,Madencilik sistemi için çantada 3x3 boş alan gerekiyor.
+gpu3485717804.find,Madencilik sistemini nerede bulabilirim?
+gpu3485717804.find_a,Zakov'u dene. Kuzeydoğuda kasaların olduğu çıkmaz bir sokak var. Sistemin olmadığı sürece orada seni bekleyen bir tane bulunur. Bazen elektronik kutularından da çıkar.
+gpu3485717804.mine,Madencilik nasıl işliyor?
+gpu3485717804.mine_a,"Sen oynarken hem baskınlarda hem sığınakta kazar. Bir döngü yaklaşık 45 dakika sürer ve takılı her kart 1 BTC kazandırır. Ödeme sığınağa döndüğünde yapılır. Alınmayan Bitcoin birikmez, bu yüzden sonraki döngü bitmeden gelip al."
+gpu3485717804.sell,Bitcoin ile ne yapmalıyım?
+gpu3485717804.sell_a,Fiyat her döngüde 100.000 ile 400.000 ruble arasında değişir. Yüksekken sat ya da 250.000 rubleyi sabitlemek için Bitcoin USB üret.

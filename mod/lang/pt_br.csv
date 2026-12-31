@@ -6,6 +6,25 @@ gpu3485717804.btc_desc,O preço muda no fechamento de cada ciclo de mineração.
 gpu3485717804.usb,Pen drive de bitcoin
 gpu3485717804.usb_desc,Carteira USB com 1 BTC no valor fixo de 250.000 rublos.
 gpu3485717804.rig,Máquina de mineração
-gpu3485717804.empty,Instale uma placa de vídeo para começar a minerar bitcoins.
-gpu3485717804.installed,Minera bitcoins com o tempo. GPUs instaladas: {n}/10.
-gpu3485717804.chest,Bitcoins minerados
+gpu3485717804.empty,Entregue ao técnico de mineração do bunker para instalar.
+gpu3485717804.installed,Uma máquina de uma versão anterior. As {n} placas de vídeo dela já contam na máquina do bunker.
+gpu3485717804.technician,Técnico de mineração
+gpu3485717804.open,Mostre a máquina de mineração.
+gpu3485717804.ask,Tenho algumas perguntas.
+gpu3485717804.bye,Até mais.
+gpu3485717804.hello_none,Traga uma máquina de mineração e eu instalo aqui mesmo.
+gpu3485717804.hello_empty,A máquina está pronta. Traga uma placa de vídeo e ela começa a minerar.
+gpu3485717804.hello,A máquina está funcionando. Placas de vídeo: {n}/10. Bitcoins prontos: {btc}. Preço: {price} rublos.
+gpu3485717804.collect,Coletar bitcoins
+gpu3485717804.install,Instalar placa de vídeo
+gpu3485717804.full,Máquina completa
+gpu3485717804.hand_in,Entregar máquina de mineração
+gpu3485717804.no_space,Não há espaço suficiente na sua bolsa. Eu guardo o resto para você.
+gpu3485717804.take,Pegar a máquina de mineração
+gpu3485717804.rig_space,A máquina de mineração precisa de um espaço livre de 3x3 na bolsa.
+gpu3485717804.find,Onde encontro uma máquina de mineração?
+gpu3485717804.find_a,"Tente em Zakov. No nordeste há um beco sem saída com cofres. Enquanto você não tiver uma máquina, haverá uma esperando lá. Às vezes também aparece uma nas caixas de eletrônicos."
+gpu3485717804.mine,Como funciona a mineração?
+gpu3485717804.mine_a,"Ela minera enquanto você joga, nas incursões e no bunker. Um ciclo leva cerca de 45 minutos, e cada placa instalada rende 1 BTC. Você recebe ao voltar para o bunker. Bitcoins não coletados não se acumulam, então pegue-os antes do fim do próximo ciclo."
+gpu3485717804.sell,O que faço com os bitcoins?
+gpu3485717804.sell_a,"O preço muda a cada ciclo, entre 100.000 e 400.000 rublos. Venda quando estiver alto ou fabrique um USB de Bitcoin para garantir 250.000 rublos."
