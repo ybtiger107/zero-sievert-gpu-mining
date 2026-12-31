@@ -138,19 +138,23 @@ ScriptExpose("GpuMining3485717804UpdateOldRig", func(chest) {
 ObjectCreate("gpu3485717804_rig_view");
 ObjectSetScript("gpu3485717804_rig_view", "create_event", func(_inst) {
     _inst.visible = false;
-    _inst.gpu_chest = undefined;
 });
 ObjectSetScript("gpu3485717804_rig_view", "step_normal_event", func(_inst) {
     _inst.visible = false;
-    if (_inst.gpu_chest == undefined) {
+    let player = GetInstanceOfObject("obj_player");
+    if (player == -1) {
+        return;
+    }
+    let chest = player.gpu_mining_3485717804_rig_chest;
+    if (chest == undefined) {
         return;
     }
     -- The chest is gone once the rig was taken out.
-    if (InstanceExists(_inst.gpu_chest) == false) {
+    if (InstanceExists(chest) == false) {
         return;
     }
-    _inst.sprite_index = _inst.gpu_chest.sprite_index;
-    _inst.depth = _inst.gpu_chest.depth + 1;
+    _inst.sprite_index = chest.sprite_index;
+    _inst.depth = chest.depth + 1;
     _inst.visible = true;
 });
 
@@ -160,9 +164,10 @@ ObjectAddScript("obj_player", "create_event", func(_inst) {
     _inst.gpu_mining_3485717804_rig_wait = 30;
     _inst.gpu_mining_3485717804_rig_target = undefined;
     _inst.gpu_mining_3485717804_rig_box = undefined;
+    _inst.gpu_mining_3485717804_rig_chest = undefined;
 });
 
--- Puts the chest into the apartments. Returns false while that is not possible.
+-- Puts the chest into the apartments, or does nothing while that is not possible.
 -- The room is chosen once per raid, whichever way the player comes in.
 ScriptExpose("GpuMining3485717804PlaceApartmentRig", func(player) {
     -- Any box of the game can become this mod's chest: the kind of chest is
@@ -178,7 +183,7 @@ ScriptExpose("GpuMining3485717804PlaceApartmentRig", func(player) {
             i += 1;
         }
         if (box == -1) {
-            return false;
+            return;
         }
         player.gpu_mining_3485717804_rig_box = box.object_index;
     }
@@ -190,24 +195,22 @@ ScriptExpose("GpuMining3485717804PlaceApartmentRig", func(player) {
     let find_floor = ScriptGet("GpuMining3485717804FindApartmentFloor");
     let start = find_floor(target.floor_id);
     if (start == undefined) {
-        return false;
+        return;
     }
     let spot = { x : start.x + target.x, y : start.y + target.y };
     let chest = InstanceCreate(spot.x, spot.y, player.gpu_mining_3485717804_rig_box);
     if (chest == undefined) {
-        return false;
+        return;
     }
+    -- Marked at once, so that nothing after this can create a second chest.
+    player.gpu_mining_3485717804_rig_placed = true;
+    player.gpu_mining_3485717804_rig_chest = chest;
     chest.tipo = "gpu3485717804_old_rig";
     let needs_rig = ScriptGet("GpuMining3485717804NeedsRig");
     if (needs_rig()) {
         chest.tipo = "gpu3485717804_rig";
     }
     ObjectSpawn("gpu3485717804_rig_view", spot.x, spot.y);
-    let view = GetInstanceOfObject("gpu3485717804_rig_view");
-    if (view != -1) {
-        view.gpu_chest = chest;
-    }
-    return true;
 });
 
 -- The game puts everything more than 480 x 270 pixels from the view to sleep,
@@ -227,9 +230,7 @@ ObjectAddScript("obj_player", "step_normal_event", func(_inst) {
         return;
     }
     let place_rig = ScriptGet("GpuMining3485717804PlaceApartmentRig");
-    if (place_rig(_inst)) {
-        _inst.gpu_mining_3485717804_rig_placed = true;
-    }
+    place_rig(_inst);
 });
 
 EventAssignFunction("loot_generated", func(chest_instance, chest_id, loot_array) {

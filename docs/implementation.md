@@ -58,7 +58,7 @@ In a raid on Zakov, one chest is created in a random ordinary room of the apartm
 
 It is a real game chest. Every chest object reads its kind from the instance variable `tipo` when it makes its contents, two steps after creation, so `InstanceCreate` with the object index of any existing box plus a new `tipo` is enough. `tipo` and the staircase below are undocumented.
 
-The game fades chests out without line of sight (`obj_chest_general` step). The object `gpu3485717804_rig_view` draws the chest's current sprite behind it at all times, so the rig is visible through walls.
+The game fades chests out without line of sight (`obj_chest_general` step). The object `gpu3485717804_rig_view` draws the chest's current sprite behind it at all times, so the rig is visible through walls. It reads the chest from the player instance: `GetInstanceOfObject` fails for objects made with `ObjectCreate` on game 1.5.2 ("I32 argument is unset"), although the documentation allows them.
 
 The game packs interiors below the outdoor map in an order that is not guaranteed, so a floor is located at runtime from any way onto it: the two staircases, the second entrance (ground floor) or the side entrance (upper floor). The main entrance is 57 pixels from the first staircase. Each of these consists of two objects whose `tele_x`/`tele_y` give the other end, so one end is enough, even the outdoor one.
 

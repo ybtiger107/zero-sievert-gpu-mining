@@ -203,6 +203,12 @@ if GPU_MINING:
     if 'EventAssignFunction("map_generated"' in raw:
         errors.append("placement on map_generated reintroduced")
 
+    # GetInstanceOfObject fails in the game (1.5.2) for objects made with
+    # ObjectCreate, although its documentation allows them.
+    for name in re.findall(r'GetInstanceOfObject\(\s*"([^"]+)"', raw):
+        if not name.startswith("obj_"):
+            errors.append(f"GetInstanceOfObject on the mod's own object {name}")
+
     # Sprites named with a level must exist for every level.
     for level in range(11):
         for name in (f"rig_{level}.png", f"rig_chest_{level}.png") + ((f"rig_chest_{level}_btc.png",) if level else ()):
