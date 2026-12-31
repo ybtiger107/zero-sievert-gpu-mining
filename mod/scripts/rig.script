@@ -16,4 +16,5 @@ while (level <= 10) {
     level += 1;
 }
 
-ChestAddSpecialItem("electronic_box", "miner_0", 1);
+-- 1% after decay, see item.script.
+ChestAddSpecialItem("electronic_box", "miner_0", 1.22);

@@ -42,17 +42,20 @@ ItemSetSpriteIngame("btc_usb","btc usb sprite");
 
 
 -- loot system
-ChestAddSpecialItem("electronic_box","gpu",0.5);
+-- In electronics boxes, cabinets and bags, 30% of the contents are decayed, which
+-- removes each item with a chance of 60%. So 82% of the drops are left; their
+-- chances here are the intended 0.5% and 0.1% divided by 0.82.
+ChestAddSpecialItem("electronic_box","gpu",0.61);
 ChestAddSpecialItem("bandit_boss_valentin","gpu",1);
 ChestAddSpecialItem("killa","gpu",1);
-ChestAddSpecialItem("cabinet","gpu",0.1);
-ChestAddSpecialItem("bag","gpu",0.1);
+ChestAddSpecialItem("cabinet","gpu",0.122);
+ChestAddSpecialItem("bag","gpu",0.122);
 
 ChestAddSpecialItem("bandit_boss_valentin","btc",1.5);
 ChestAddSpecialItem("killa","btc",1.5);
-ChestAddSpecialItem("cabinet","btc",0.5);
+ChestAddSpecialItem("cabinet","btc",0.61);
 ChestAddSpecialItem("safe","btc",1);
-ChestAddSpecialItem("bag","btc",0.5);
+ChestAddSpecialItem("bag","btc",0.61);
 -- Trader add Items
 TraderAddItem( "bar", "gpu", 1, 0)
 

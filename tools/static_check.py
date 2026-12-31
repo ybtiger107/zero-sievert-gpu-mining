@@ -187,8 +187,8 @@ if GPU_MINING:
         errors.append("apartment rooms are not 11 on the ground floor and 13 upstairs")
     if len(re.findall(r"\[\[\d+, \d+\](?:, \[\d+, \d+\]){3}\]", apartment)) != 4 or "IrandomRange(0, 23)" not in apartment:
         errors.append("apartment spots are not four per room type")
-    if 'ChestAddSpecialItem("electronic_box", "miner_0", 1)' not in rigs:
-        errors.append("electronics box rig chance is not 1%")
+    if 'ChestAddSpecialItem("electronic_box", "miner_0", 1.22)' not in rigs:
+        errors.append("electronics box rig chance is not 1% after decay")
     for old in ("bitcoin_npc", "bitcoin_chest", "SyncRigState", ".hp = 0"):
         if old in raw:
             errors.append(f"kill-the-NPC reward workaround reintroduced: {old}")

@@ -54,7 +54,7 @@ The greeting shows the state. The game copies it to each NPC instance, so `text_
 In a raid on Zakov, one chest is created in a random ordinary room of the apartment block: 11 rooms on the ground floor, 13 upstairs. Left out are the four middle rooms of the ground floor (the boss Dvornik always appears in or between them), the quest room and the side entrance room.
 
 - Without a rig installed, in the bag or in the stash: chest `gpu3485717804_rig` with a guaranteed `miner_0`. It disappears once emptied.
-- Otherwise: chest `gpu3485717804_old_rig` with a `gpu` (5%) and a `btc` (30%), rolled separately: card only 3.5%, BTC only 28.5%, both 1.5%, empty 66.5%. For comparison, searching every bag, safe and electronics box in Zakov (about 110) finds a card in roughly one raid of six and BTC in two of five. Its sprite shows what is still in it: `loot_generated` counts the contents, and `item_acquired` after `container_opened` on that chest updates it.
+- Otherwise: chest `gpu3485717804_old_rig` with a `gpu` (3%) and a `btc` (20%), rolled separately: card only 2.4%, BTC only 19.4%, both 0.6%, empty 77.6%. For comparison, searching every bag, safe and electronics box in Zakov (about 110) finds a card in roughly one raid of five and BTC in two of five. Its sprite shows what is still in it: `loot_generated` counts the contents, and `item_acquired` after `container_opened` on that chest updates it.
 
 It is a real game chest. Every chest object reads its kind from the instance variable `tipo` when it makes its contents, two steps after creation, so `InstanceCreate` with the object index of any existing box plus a new `tipo` is enough. `tipo` and the staircase below are undocumented.
 
@@ -69,6 +69,10 @@ The game puts instances more than 480x270 pixels from the view to sleep, startin
 ### Mining and price update
 
 While the rig level is above zero, the mining step increments the authoritative progress once per player normal step until 162,000. The increment only mutates the in-memory progress structure (see State and Persistence). On `enter_hub`, 162,000 steps marks output equal to the active level, resets the structure, the mirror and the numeric key to 0, randomizes BTC price from 100,000 to 400,000, saves it, and applies it immediately. The cycle reset is made in memory before the first settlement write, so that write commits the reset and the reward together. `pending_btc` is set to `Max(outstanding, active level)`: uncollected BTC is kept, and a completed cycle refills the reward to the active level instead of stacking. Hub entry without a completed cycle no longer clears it.
+
+### Loot chances and decay
+
+The game decays the contents of 30% of the electronics boxes, cabinets and bags, and then removes each item with a chance of 60%, so 82% of all drops are left. The chances set for these three are divided by 0.82 so that the real ones are 1% for a rig (electronics box), 0.5% for a card in an electronics box, 0.1% for a card and 0.5% for BTC in a cabinet or bag. Safes, bosses and the old rig do not decay.
 
 ### BTC risk choice
 
