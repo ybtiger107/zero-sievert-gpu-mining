@@ -11,4 +11,4 @@
 
 The dated files under [docs/reference/workshop/2026-10-06](docs/reference/workshop/2026-10-06/metadata.md) preserve the public Steam record as historical evidence. They are immutable after capture and must not be rewritten to match later code or product decisions.
 
-The current product specification lives in [README.md](README.md). Current implementation and compatibility findings live in [docs/implementation.md](docs/implementation.md) and [docs/compatibility.md](docs/compatibility.md).
+The current product specification lives in [docs/design.md](docs/design.md). Current implementation and compatibility findings live in [docs/implementation.md](docs/implementation.md) and [docs/compatibility.md](docs/compatibility.md).
