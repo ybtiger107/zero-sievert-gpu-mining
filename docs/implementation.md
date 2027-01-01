@@ -144,7 +144,8 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 
 - NPC template `barman`, trader `no_trader`, faction `All Friend`
 - The Zakov apartment block rooms and staircase, chest objects such as `obj_chest_electronic_box`; bunker layout around `(320, 900)`
-- Loot containers/enemies: `electronic_box`, `cabinet`, `bag`, `safe`, `bandit_boss_valentin`, `killa`
+- Loot containers/enemies: `electronic_box`, `cabinet`, `bag`, `safe`, and the boss chests below
+- Bosses (since 2.0.0 all nine with their own loot; no decay): graphics card 1% and BTC 1.5% for `bandit_boss_valentin`, `killa` (shown as Kibba), `boss_condo` (Dvornik), `rotking`, `phantom`, `commander_voss`; 0.5% and 1% for the early bosses `bandit_boss_lazar`, `arman`, `bandit_boss_outpost` (Orel). The groups follow the experience in `npc.json`: 70 or more, and 50. Left out: Krampus (seasonal), and the Devil and the Outer Deity, whose chests are shared with ordinary enemies or anomalies
 - Trader: `bar`
 - Recipe ingredients and crafting categories listed in `item.script`
 - Instance variables `text_hello` (NPC), `tipo` (chest), `tele_x`/`tele_y` (stairs), all undocumented
