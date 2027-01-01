@@ -53,7 +53,7 @@ Version 2.0.0 replaces the crafting-table upgrades and the kill-an-NPC reward ch
 
 ## Known Limitations
 
-- Version 2.0.0 passed static checks only. In-game verification is pending.
+- Co-op is not tested. The boss loot of 2.0.0 passed static checks and a simulated load only.
 - The rig stops mining when it is full.
 - Rigs upgraded in earlier versions (`miner_1` to `miner_10`) lose their sale value, because their level already counts for the bunker rig.
 - Mining counts game steps during raids, not elapsed time.
@@ -68,7 +68,7 @@ Requires Mod API 5. Positions, IDs and API calls were checked statically against
 
 ## Current Milestone
 
-**Version 2.0.0** — verify the technician, the carry-over of earlier saves, and the rig in Zakov in the game.
+**Version 2.0.0** — released after the maintainer verified the technician, mining, the carry-over of earlier saves and the rig in Zakov on game 1.5.2.
 
 ## Future Direction
 
