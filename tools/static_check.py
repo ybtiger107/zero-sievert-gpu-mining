@@ -59,11 +59,11 @@ for path, code in codes.items():
         if code.count(a) != code.count(b):
             errors.append(f"{name}: unbalanced {a}{b}")
 
-    # Mod API 3: a function given to an event, object script, timer or
-    # ScriptExpose cannot rely on variables defined outside itself. Reject
-    # any top-level binding (let or plain assignment) used inside a func.
+    # A function cannot see the let variables around it. Reject any top-level
+    # let used inside a func. Names set without let are mod variables, which
+    # the Mod API 5 documentation (Catspeak, Pitfalls) shares with callbacks.
     top = top_level_text(code)
-    top_names = set(re.findall(rf"^\s*(?:let\s+)?({IDENT})\s*(?:[-+*/]?=)(?!=)", top, re.M))
+    top_names = set(re.findall(rf"^\s*let\s+({IDENT})", top, re.M))
     for params, start, end in func_spans(code):
         body = code[start:end]
         local = set(re.findall(IDENT, params))
