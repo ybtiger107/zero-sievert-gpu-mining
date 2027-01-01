@@ -1,4 +1,4 @@
--- The rig in the player's room. It shows the installed cards and five lights, one
+-- The rig in the player's quarters. It shows the installed cards and five lights, one
 -- per Bitcoin it can hold, and is used with the [F] prompt like a person: it
 -- opens a screen to take the Bitcoin out. Cards are installed by the technician.
 let level = 0;
@@ -7,11 +7,13 @@ while (level <= 10) {
     level += 1;
 }
 
+-- It stands in the room left of the stash, at (192, 928), in line
+-- with the door on the right (y 912-944) and the way down (x 176-208). The pet bed and bowl of the Underdogs DLC are in the room of the stash.
 ObjectCreate("btc_obj");
 ObjectSetScript("btc_obj", "create_event", func(_inst) {
-    _inst.x = 320;
-    _inst.y = 900;
-    _inst.depth = -910;
+    _inst.x = 192;
+    _inst.y = 928;
+    _inst.depth = -938;
     _inst.visible = false;
     _inst.gpu_clock = 0;
 });
@@ -88,9 +90,9 @@ ObjectSetScript("gpu3485717804_rig_light", "create_event", func(_inst) {
     _inst.sprite_index = SpriteGet("rig light");
     _inst.image_speed = 0;
     _inst.image_index = 0;
-    _inst.depth = -911;
+    _inst.depth = -939;
     _inst.visible = false;
-    _inst.gpu_place = Round((_inst.x - 309) / 5);
+    _inst.gpu_place = Round((_inst.x - 181) / 5);
 });
 ObjectSetScript("gpu3485717804_rig_light", "step_normal_event", func(_inst) {
     let player = GetInstanceOfObject("obj_player");
@@ -108,10 +110,10 @@ ObjectSetScript("gpu3485717804_rig_light", "step_normal_event", func(_inst) {
 
 -- The rig and its lights. The cards of the second shelf are 5 pixels apart.
 ScriptExpose("GpuMining3485717804SpawnHubRig", func() {
-    ObjectSpawn("btc_obj", 320, 900);
+    ObjectSpawn("btc_obj", 192, 928);
     let i = 0;
     while (i < 5) {
-        ObjectSpawn("gpu3485717804_rig_light", 309 + i * 5, 895);
+        ObjectSpawn("gpu3485717804_rig_light", 181 + i * 5, 923);
         i += 1;
     }
 });
@@ -123,7 +125,7 @@ ScriptExpose("GpuMining3485717804AddRigPrompt", func() {
     if (is_installed() == false) {
         return;
     }
-    InteractableAdd("gpu3485717804_hub_rig", 320, 900, 24, Translate("gpu3485717804.rig"), func(_id, _player) {
+    InteractableAdd("gpu3485717804_hub_rig", 192, 928, 24, Translate("gpu3485717804.rig"), func(_id, _player) {
         let open_store = ScriptGet("GpuMining3485717804OpenStore");
         open_store();
     });

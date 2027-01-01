@@ -37,7 +37,7 @@ The level rises only through the technician: one `gpu` is one level, up to 10. T
 
 ### Technician
 
-`gpu3485717804_technician` is copied from `barman` (stands still), belongs to `All Friend`, has no trader, and is spawned at `(551, 1018)` on every `enter_hub`. The rig object stays at `(320, 900)`.
+`gpu3485717804_technician` is copied from `barman` (stands still), belongs to `All Friend`, has no trader, and is spawned at `(551, 1018)` on every `enter_hub`. The rig object stands at `(192, 928)` since 2.0.1. Until 2.0.0 it was at `(320, 900)`, where the pet bed of the Underdogs DLC overlapped it.
 
 The spot is west of the table in the room below the bar, chosen by the maintainer from a screenshot. Talking works within 16 pixels; the nearest NPC with a conversation is The Networker, 74 pixels away.
 
@@ -75,7 +75,7 @@ One BTC takes 162,000 points of progress. The mining step adds `3^((n-1)/9)` poi
 
 The rig only mines during raids (versions 1.x also mined in the bunker) and stops while it is full. A mined BTC is counted in memory (`mined` in the progress structure) and moved to `pending_btc` on the next Hub entry, because nothing may be written during a raid. An older save with a completed, unsettled cycle still gets that cycle's old reward once.
 
-The rig in the bunker has an `InteractableAdd` row at `(320, 900)`, radius 24, that opens a picker: take all, take one, and the minutes to the next BTC. BTC does not stack, so `InventoryAdd` is called once per BTC and `pending_btc` is reduced by the number that fit.
+The rig in the bunker has an `InteractableAdd` row at `(192, 928)`, radius 24, that opens a picker: take all, take one, and the minutes to the next BTC. BTC does not stack, so `InventoryAdd` is called once per BTC and `pending_btc` is reduced by the number that fit.
 
 ### Lights
 
@@ -143,7 +143,7 @@ On first initialization, defined `Time BTC`, `Rig level`, and `Rig has` values a
 ## Vanilla Dependencies
 
 - NPC template `barman`, trader `no_trader`, faction `All Friend`
-- The Zakov apartment block rooms and staircase, chest objects such as `obj_chest_electronic_box`; bunker layout around `(320, 900)`
+- The Zakov apartment block rooms and staircase, chest objects such as `obj_chest_electronic_box`; bunker layout around `(192, 928)`
 - Loot containers/enemies: `electronic_box`, `cabinet`, `bag`, `safe`, and the boss chests below
 - Bosses (since 2.0.0 all nine with their own loot; no decay): graphics card 1% and BTC 1.5% for `bandit_boss_valentin`, `killa` (shown as Kibba), `boss_condo` (Dvornik), `rotking`, `phantom`, `commander_voss`; 0.5% and 1% for the early bosses `bandit_boss_lazar`, `arman`, `bandit_boss_outpost` (Orel). The groups follow the experience in `npc.json`: 70 or more, and 50. Left out: Krampus (seasonal), and the Devil and the Outer Deity, whose chests are shared with ordinary enemies or anomalies
 - Trader: `bar`

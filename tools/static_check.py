@@ -193,7 +193,7 @@ if GPU_MINING:
         if needle not in technician:
             errors.append(f"technician hand-over missing: {needle}")
     # Verified positions: see docs/implementation.md.
-    if 'NpcSpawn("gpu3485717804_technician", 551, 1018)' not in init or 'ObjectSpawn("btc_obj", 320, 900)' not in hub_rig:
+    if 'NpcSpawn("gpu3485717804_technician", 551, 1018)' not in init or 'ObjectSpawn("btc_obj", 192, 928)' not in hub_rig:
         errors.append("bunker positions changed")
     for needle in ("[[377, 434], [376, 1121], [337, 965], undefined]", "[[376, 364], [377, 1002], undefined, [1017, 1030]]",
                    "CoopIsAuthority()",
